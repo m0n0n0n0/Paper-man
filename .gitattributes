@@ -1,0 +1,9 @@
+﻿# Auto detect text files and perform LF normalization
+* text=auto
+
+# Unity
+*.cs text diff=csharp
+*.unity text merge=unity
+*.prefab text merge=unity
+*.asset text merge=unity
+*.meta text
