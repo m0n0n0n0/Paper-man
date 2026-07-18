@@ -13,6 +13,7 @@ public class WallWalker : MonoBehaviour
 
     private float velocity = 0f;
     private float radius;
+    private float halfWall = 5.5f;
 
     void Start()
     {
@@ -31,28 +32,23 @@ public class WallWalker : MonoBehaviour
 
         if (isActive)
         {
-            // 左右
             float h = 0;
             if (Input.GetKey(KeyCode.A)) h = -1;
             if (Input.GetKey(KeyCode.D)) h = 1;
             transform.position += Vector3.right * h * moveSpeed * Time.deltaTime;
 
-            // 跳跃（只在按下的瞬间触发一次，用 GetKeyDown）
             if (Input.GetKeyDown(KeyCode.W) && IsGrounded())
                 velocity = jumpForce;
 
-            // S 踩空
             if (Input.GetKeyDown(KeyCode.S))
             {
                 transform.position += Vector3.down * 0.3f;
                 velocity = -1f;
             }
 
-            // 重力（始终作用）
             velocity -= gravity * Time.deltaTime;
             transform.position += Vector3.up * velocity * Time.deltaTime;
 
-            // 落地吸附——只在向下落时执行
             if (velocity <= 0)
                 SnapToPlatform();
         }
@@ -67,6 +63,11 @@ public class WallWalker : MonoBehaviour
             }
         }
 
+        // 空气墙：左右不超出墙面边界
+        Vector3 p = transform.position;
+        p.x = Mathf.Clamp(p.x, -halfWall, halfWall);
+        transform.position = p;
+
         if (transform.position.y <= fallThresholdY)
             Respawn();
     }
@@ -75,6 +76,8 @@ public class WallWalker : MonoBehaviour
     {
         GameObject wall = GameObject.Find("Wall");
         Transform parent = wall != null ? wall.transform : null;
+
+        isActive = true;
 
         GameObject newWalker = GameObject.CreatePrimitive(PrimitiveType.Cube);
         newWalker.name = "WallWalker";
@@ -98,7 +101,6 @@ public class WallWalker : MonoBehaviour
         if (parent != null)
             newWalker.transform.SetParent(parent, true);
 
-        isActive = true;
         DestroyImmediate(gameObject);
     }
 

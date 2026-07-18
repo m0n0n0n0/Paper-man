@@ -63,11 +63,9 @@ public class SceneCreatorTool : EditorWindow
         Debug.Log("Done!");
     }
 
-            [MenuItem("Tools/Setup Drawing & Walker")]
+                    [MenuItem("Tools/Setup Drawing & Walker")]
     static void SetupDrawingAndWalker()
     {
-        // 精准清理：遍历场景中所有 GameObject，只删名字叫 WallWalker 的
-        // 在 Hierarchy 中遍历
         WallWalker[] walkers = GameObject.FindObjectsOfType<WallWalker>();
         while (walkers.Length > 0)
         {
@@ -92,7 +90,7 @@ public class SceneCreatorTool : EditorWindow
         wdc.mainCamera = cam;
         wdc.wallTransform = wall != null ? wall.transform : null;
 
-        // 创建唯一的 Walker
+        // 创建红色方块 Walker
         GameObject walker = GameObject.CreatePrimitive(PrimitiveType.Cube);
         walker.name = "WallWalker";
         walker.transform.position = new Vector3(0, 10, 7.9f);
@@ -116,9 +114,8 @@ public class SceneCreatorTool : EditorWindow
             walker.transform.SetParent(wall.transform, true);
 
         Selection.activeGameObject = walker;
-        Debug.Log("✅ 已清理所有旧 Walker，创建唯一 Walker");
-    }
-    [MenuItem("Tools/Resize Wall (Height x2)")]
+        Debug.Log("✅ 已清理所有旧 Walker，创建红色方块 Walker");
+    }[MenuItem("Tools/Resize Wall (Height x2)")]
     static void ResizeWall()
     {
         GameObject wall = GameObject.Find("Wall");
@@ -149,7 +146,7 @@ static GameObject CreateStickMan(string name)
         body.name = "Body";
         body.transform.SetParent(root.transform);
         body.transform.localPosition = new Vector3(0, 0.9f, 0);
-        body.transform.localScale = new Vector3(0.06f, 0.9f, 0.06f);
+        body.transform.localScale = new Vector3(0.2f, 0.5f, 0.2f);
         DestroyImmediate(body.GetComponent<Collider>());
         SetColor(body, c);
 
@@ -201,6 +198,13 @@ static GameObject CreateStickMan(string name)
         }
     }
 }
+
+
+
+
+
+
+
 
 
 
