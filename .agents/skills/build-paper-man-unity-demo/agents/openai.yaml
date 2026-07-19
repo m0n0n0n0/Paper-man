@@ -1,0 +1,5 @@
+interface:
+  display_name: "Paper Man Unity Demo"
+  short_description: "Unity 五分钟双线协作 Demo 的实现、集成、测试与构建"
+  default_prompt: "Use $build-paper-man-unity-demo to implement the next verified Paper Man demo milestone."
+
