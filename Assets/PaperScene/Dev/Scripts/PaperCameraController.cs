@@ -79,7 +79,7 @@ public class PaperCameraController : MonoBehaviour
     }
 
     /// <summary>
-    /// 切换回艺术家：同步 cameraPitch 后重新启用 FPS 控制器。
+    /// 切换回艺术家：同步相机状态后重新启用 FPS 控制器，镜头不跳变。
     /// </summary>
     private IEnumerator TransitionToArtist()
     {
@@ -87,7 +87,7 @@ public class PaperCameraController : MonoBehaviour
 
         if (fpsController != null)
         {
-            SyncCameraPitch();
+            SyncCameraState();
             fpsController.enabled = true;
         }
 
@@ -122,22 +122,31 @@ public class PaperCameraController : MonoBehaviour
     }
 
     /// <summary>
-    /// 用反射同步 FirstPersonController3D 的 cameraPitch 字段，
-    /// 避免切换回艺术家时镜头垂直角度跳变。
+    /// 同步相机状态到 FPS 控制器：先对齐玩家身体 yaw，再对齐相机 pitch。
+    /// 避免切换回艺术家时镜头跳变。
     /// </summary>
-    private void SyncCameraPitch()
+    private void SyncCameraState()
     {
         if (targetCamera == null || fpsController == null) return;
 
+        // 1. 对齐玩家身体水平旋转：让玩家面向相机当前看向的方向
+        Vector3 cameraForward = targetCamera.transform.forward;
+        cameraForward.y = 0f;
+        if (cameraForward.sqrMagnitude > 0.001f)
+        {
+            fpsController.transform.rotation = Quaternion.LookRotation(cameraForward);
+        }
+
+        // 2. 对齐相机俯仰角
         FieldInfo pitchField = typeof(FirstPersonController3D).GetField(
             "cameraPitch",
             BindingFlags.NonPublic | BindingFlags.Instance
         );
-
-        if (pitchField == null) return;
-
-        float currentPitch = targetCamera.transform.localRotation.eulerAngles.x;
-        if (currentPitch > 180f) currentPitch -= 360f;
-        pitchField.SetValue(fpsController, currentPitch);
+        if (pitchField != null)
+        {
+            float currentPitch = targetCamera.transform.localRotation.eulerAngles.x;
+            if (currentPitch > 180f) currentPitch -= 360f;
+            pitchField.SetValue(fpsController, currentPitch);
+        }
     }
 }
