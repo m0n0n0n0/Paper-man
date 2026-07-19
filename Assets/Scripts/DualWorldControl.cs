@@ -41,5 +41,8 @@ public class DualWorldControl : MonoBehaviour
         {
             paperController.SetInputEnabled(controlPaper);
         }
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 }
