@@ -8,6 +8,7 @@ public class PaperLinePlatform : MonoBehaviour
     [SerializeField] private float lineWidth = 0.04f;
 
     private LineRenderer lineRenderer;
+    private static Material fallbackMaterial;
 
     private void Awake()
     {
@@ -31,9 +32,70 @@ public class PaperLinePlatform : MonoBehaviour
         RefreshRenderer();
     }
 
+    public bool TryGetSupportHeightAtX(float surfaceLocalX, out float height)
+    {
+        if (!TryGetSurfaceAtX(
+                surfaceLocalX,
+                out height,
+                out _,
+                out _))
+        {
+            return false;
+        }
+
+        height += lineWidth * 0.5f;
+        return true;
+    }
+
+    public bool TryGetSupportAtX(
+        float surfaceLocalX,
+        out float height,
+        out float slopeAngle,
+        out float downhillDirection)
+    {
+        if (!TryGetSurfaceAtX(
+                surfaceLocalX,
+                out height,
+                out slopeAngle,
+                out downhillDirection))
+        {
+            return false;
+        }
+
+        height += lineWidth * 0.5f;
+        return true;
+    }
+
+    public bool TryGetCeilingHeightAtX(float surfaceLocalX, out float height)
+    {
+        if (!TryGetHeightAtX(surfaceLocalX, out height))
+        {
+            return false;
+        }
+
+        height -= lineWidth * 0.5f;
+        return true;
+    }
+
     public bool TryGetHeightAtX(float surfaceLocalX, out float height)
     {
+        return TryGetSurfaceAtX(
+            surfaceLocalX,
+            out height,
+            out _,
+            out _
+        );
+    }
+
+    private bool TryGetSurfaceAtX(
+        float surfaceLocalX,
+        out float height,
+        out float slopeAngle,
+        out float downhillDirection)
+    {
         height = 0f;
+        slopeAngle = 0f;
+        downhillDirection = 0f;
 
         if (transform.parent == null)
         {
@@ -57,6 +119,10 @@ public class PaperLinePlatform : MonoBehaviour
         }
 
         height = Mathf.Lerp(start.y, end.y, t);
+        slopeAngle = Mathf.Abs(
+            Mathf.Atan2(end.y - start.y, deltaX) * Mathf.Rad2Deg
+        );
+        downhillDirection = end.y > start.y ? -1f : 1f;
         return true;
     }
 
@@ -78,7 +144,12 @@ public class PaperLinePlatform : MonoBehaviour
 
         if (lineRenderer == null)
         {
-            return;
+            lineRenderer = gameObject.AddComponent<LineRenderer>();
+        }
+
+        if (lineRenderer.sharedMaterial == null)
+        {
+            lineRenderer.sharedMaterial = GetFallbackMaterial();
         }
 
         lineRenderer.useWorldSpace = false;
@@ -90,6 +161,35 @@ public class PaperLinePlatform : MonoBehaviour
         lineRenderer.numCapVertices = 4;
         lineRenderer.startColor = Color.black;
         lineRenderer.endColor = Color.black;
+    }
+
+    public void SetLineColor(Color color)
+    {
+        RefreshRenderer();
+        lineRenderer.startColor = color;
+        lineRenderer.endColor = color;
+    }
+
+    private static Material GetFallbackMaterial()
+    {
+        if (fallbackMaterial != null)
+        {
+            return fallbackMaterial;
+        }
+
+        Shader shader = Shader.Find("Sprites/Default");
+        if (shader == null)
+        {
+            shader = Shader.Find("Universal Render Pipeline/Unlit");
+        }
+
+        if (shader == null)
+        {
+            return null;
+        }
+
+        fallbackMaterial = new Material(shader);
+        return fallbackMaterial;
     }
 
     private void OnDrawGizmos()

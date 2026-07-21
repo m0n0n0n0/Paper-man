@@ -1,0 +1,354 @@
+﻿MaterialName,TextureFileName,TexturePath,Usage
+binder_notebook,binder_notebook_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\binder_notebook_diff_2k.jpg,BASE_MAP
+binder_notebook,binder_notebook_metal_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\binder_notebook_metal_2k.exr,METALLIC
+binder_notebook,binder_notebook_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\binder_notebook_rough_2k.exr,ROUGHNESS
+binder_notebook,binder_notebook_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\binder_notebook_nor_gl_2k.exr,NORMAL
+cardboard_box_01,cardboard_box_01_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\cardboard_box_01_diff_2k.jpg,BASE_MAP
+cardboard_box_01,cardboard_box_01_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\cardboard_box_01_rough_2k.exr,ROUGHNESS
+cardboard_box_01,cardboard_box_01_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\cardboard_box_01_nor_gl_2k.exr,NORMAL
+cigarette_pack,cigarette_pack_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\cigarette_pack_diff_2k.jpg,BASE_MAP
+cigarette_pack,cigarette_pack_metal_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\cigarette_pack_metal_2k.exr,METALLIC
+cigarette_pack,cigarette_pack_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\cigarette_pack_rough_2k.exr,ROUGHNESS
+cigarette_pack,cigarette_pack_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\cigarette_pack_nor_gl_2k.exr,NORMAL
+classic_laptop,classic_laptop_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\classic_laptop_diff_2k.jpg,BASE_MAP
+classic_laptop,classic_laptop_metal_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\classic_laptop_metal_2k.exr,METALLIC
+classic_laptop,classic_laptop_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\classic_laptop_rough_2k.exr,ROUGHNESS
+classic_laptop,classic_laptop_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\classic_laptop_nor_gl_2k.exr,NORMAL
+classic_laptop_screen,插画7.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\插画7.png,UNKNOWN
+Dots Stroke,,,NO_IMAGE
+fishermans_hat,fishermans_hat_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\fishermans_hat_diff_2k.jpg,BASE_MAP
+fishermans_hat,fishermans_hat_metal_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\fishermans_hat_metal_2k.exr,METALLIC
+fishermans_hat,fishermans_hat_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\fishermans_hat_rough_2k.exr,ROUGHNESS
+fishermans_hat,fishermans_hat_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\fishermans_hat_nor_gl_2k.exr,NORMAL
+glass,,,NO_IMAGE
+long_life_food,long_life_food_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\long_life_food_diff_2k.jpg,BASE_MAP
+long_life_food,long_life_food_metal_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\long_life_food_metal_2k.exr,METALLIC
+long_life_food,long_life_food_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\long_life_food_rough_2k.exr,ROUGHNESS
+long_life_food,long_life_food_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\long_life_food_nor_gl_2k.exr,NORMAL
+mat_101.001,0000021A5D1A4A30.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A5D1A4A30.png,UNKNOWN
+mat_101.001,0000021A5D19BE20.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A5D19BE20.png,UNKNOWN
+mat_101.001,0000021A5D1A0BF0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A5D1A0BF0.png,UNKNOWN
+mat_106.001,0000021A9B1A0560.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9B1A0560.png,UNKNOWN
+mat_106.001,0000021A9B1A1770.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9B1A1770.png,UNKNOWN
+mat_106.001,0000021A9EA3E440.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9EA3E440.png,UNKNOWN
+mat_11.009,000002C73176D6D0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C73176D6D0.png,UNKNOWN
+mat_11.009,000002C731771F10.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C731771F10.png,UNKNOWN
+mat_11.009,000002C73176C4C0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C73176C4C0.png,UNKNOWN
+mat_111,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_111,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_111,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_111,e735be7212350f29f7723551f2399acb.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\e735be7212350f29f7723551f2399acb.jpg,UNKNOWN
+mat_111.001,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_111.001,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_111.001,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_111.001,33131c0e9eed2430f6a99e19cd1bda1c.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\33131c0e9eed2430f6a99e19cd1bda1c.jpg,UNKNOWN
+mat_12.001,0000021AA31DA6D0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021AA31DA6D0.png,UNKNOWN
+mat_12.001,0000021AA2E246D0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021AA2E246D0.png,UNKNOWN
+mat_12.001,0000021AA2E16AE0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021AA2E16AE0.png,UNKNOWN
+mat_120.001,0000021A9EDCA4A0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9EDCA4A0.png,UNKNOWN
+mat_120.001,0000021A9B195FA0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9B195FA0.png,UNKNOWN
+mat_120.001,0000021A9B18E130.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9B18E130.png,UNKNOWN
+mat_128,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_128,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_128,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_128,09b5b40030e3ca3d91c7de84601b6b04.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\09b5b40030e3ca3d91c7de84601b6b04.jpg,UNKNOWN
+mat_128.001,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_128.001,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_128.001,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_128.001,8aae7185f88a41c9334b3ece4d69ad5d.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\8aae7185f88a41c9334b3ece4d69ad5d.jpg,UNKNOWN
+mat_128.002,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_128.002,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_128.002,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_128.002,669b0603c0e5849b66ae676f2778ab02.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\669b0603c0e5849b66ae676f2778ab02.jpg,UNKNOWN
+mat_128.003,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_128.003,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_128.003,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_128.003,1bec5a76d48514916a4a2ceb343d5000.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\1bec5a76d48514916a4a2ceb343d5000.jpg,UNKNOWN
+mat_128.004,rocky_terrain_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\rocky_terrain_diff_2k.jpg,BASE_MAP
+mat_128.004,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_128.004,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_128.004,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_129.001,0000021A5CC2B2A0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A5CC2B2A0.png,UNKNOWN
+mat_129.001,0000021A5CC1C3C0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A5CC1C3C0.png,UNKNOWN
+mat_129.001,0000021A5CC1E5E0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A5CC1E5E0.png,UNKNOWN
+mat_130,0000022FB389F4E0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000022FB389F4E0.png,UNKNOWN
+mat_130,0000022FB3895B50.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000022FB3895B50.png,UNKNOWN
+mat_130,0000022FB388F4F0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000022FB388F4F0.png,UNKNOWN
+mat_130,0000022FB389D2C0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000022FB389D2C0.png,UNKNOWN
+mat_15.004,00000219F0F55550.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\00000219F0F55550.png,UNKNOWN
+mat_15.004,000002192549CBE0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002192549CBE0.png,UNKNOWN
+mat_15.004,00000219F0F61FA0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\00000219F0F61FA0.png,UNKNOWN
+mat_15.009,000002C6E4FD7C40.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C6E4FD7C40.png,UNKNOWN
+mat_15.009,000002C6E4FDE2A0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C6E4FDE2A0.png,UNKNOWN
+mat_15.009,000002C6E4FD8D50.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C6E4FD8D50.png,UNKNOWN
+mat_15.009,000002C6E4FCE2B0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C6E4FCE2B0.png,UNKNOWN
+mat_157.001,0000021A9F3F4A50.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9F3F4A50.png,UNKNOWN
+mat_157.001,0000021A9F0D2500.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9F0D2500.png,UNKNOWN
+mat_157.001,0000021A85CC9630.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A85CC9630.png,UNKNOWN
+mat_16.009,000002C6D8423390.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C6D8423390.png,UNKNOWN
+mat_16.009,000002C73178BE80.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C73178BE80.png,UNKNOWN
+mat_16.009,000002C6D841EF50.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C6D841EF50.png,UNKNOWN
+mat_169.002,0000026D9D880120.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000026D9D880120.webp,UNKNOWN
+mat_169.002,00000271650192E0.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\00000271650192E0.webp,UNKNOWN
+mat_169.002,0000027123DBDED0.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000027123DBDED0.webp,UNKNOWN
+mat_193,00000270F42A08D0.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\00000270F42A08D0.webp,UNKNOWN
+mat_193,00000270F429A0D0.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\00000270F429A0D0.webp,UNKNOWN
+mat_193,00000270F42A3AD0.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\00000270F42A3AD0.webp,UNKNOWN
+mat_23.009,000002C6E4FDC080.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C6E4FDC080.png,UNKNOWN
+mat_23.009,000002C6DEEAFC80.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C6DEEAFC80.png,UNKNOWN
+mat_23.009,000002C6F99902E0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C6F99902E0.png,UNKNOWN
+mat_267,0000022FED5BDB20.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000022FED5BDB20.png,UNKNOWN
+mat_267,0000022F87919920.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000022F87919920.png,UNKNOWN
+mat_267,0000022FED5BB900.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000022FED5BB900.png,UNKNOWN
+mat_27.002,0000021A9EDCFEF0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9EDCFEF0.png,UNKNOWN
+mat_27.002,0000021A9F7A8D40.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9F7A8D40.png,UNKNOWN
+mat_27.002,0000021A32977330.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A32977330.png,UNKNOWN
+mat_28.002,00000219F105D500.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\00000219F105D500.png,UNKNOWN
+mat_28.002,0000021A9B1983C0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9B1983C0.png,UNKNOWN
+mat_28.002,0000021A56AAAAF0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A56AAAAF0.png,UNKNOWN
+mat_3.001,000002C7159D82A0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C7159D82A0.png,UNKNOWN
+mat_3.001,000002C7159E1320.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C7159E1320.png,UNKNOWN
+mat_3.001,000002C7159DB8D0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C7159DB8D0.png,UNKNOWN
+mat_3.008,000002C7159D82A0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C7159D82A0.png,UNKNOWN
+mat_3.008,000002C7159E1320.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C7159E1320.png,UNKNOWN
+mat_3.008,000002C7159DB8D0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C7159DB8D0.png,UNKNOWN
+mat_36.005,000002199B0C4BF0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002199B0C4BF0.png,UNKNOWN
+mat_36.005,0000021AA2BB32E0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021AA2BB32E0.png,UNKNOWN
+mat_36.005,00000219A99C2AE0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\00000219A99C2AE0.png,UNKNOWN
+mat_37.003,0000021A9F75C2A0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9F75C2A0.png,UNKNOWN
+mat_37.003,0000021A329706D0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A329706D0.png,UNKNOWN
+mat_37.003,0000021A9F2E5890.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9F2E5890.png,UNKNOWN
+mat_37.004,0000021A9F75C2A0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9F75C2A0.png,UNKNOWN
+mat_37.004,0000021A329706D0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A329706D0.png,UNKNOWN
+mat_37.004,0000021A9F2E5890.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9F2E5890.png,UNKNOWN
+mat_38.004,0000021A9A20F540.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9A20F540.png,UNKNOWN
+mat_38.004,0000021AA33B46D0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021AA33B46D0.png,UNKNOWN
+mat_38.004,0000021AA31E4960.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021AA31E4960.png,UNKNOWN
+mat_41.007,000002C731778B70.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C731778B70.png,UNKNOWN
+mat_41.007,000002C731781BF0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C731781BF0.png,UNKNOWN
+mat_41.007,000002C731770D00.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C731770D00.png,UNKNOWN
+mat_42.002,00000219F10577A0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\00000219F10577A0.png,UNKNOWN
+mat_42.002,0000021A9EA31550.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9EA31550.png,UNKNOWN
+mat_42.002,0000021A56AAAAF0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A56AAAAF0.png,UNKNOWN
+mat_54,000002301D5FD4B0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002301D5FD4B0.png,UNKNOWN
+mat_55,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_55,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_55,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_55,879c694b1a404230016bb8dfc83fa750.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\879c694b1a404230016bb8dfc83fa750.jpg,UNKNOWN
+mat_56,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_56,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_56,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_56,97b456393b5a7354da5cab7e322f118b.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\97b456393b5a7354da5cab7e322f118b.jpg,UNKNOWN
+mat_56.001,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_56.001,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_56.001,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_56.001,437a6cabc5f593004f512ab460bce659.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\437a6cabc5f593004f512ab460bce659.jpg,UNKNOWN
+mat_57,15dc8252ae61ad447d10c9287bff4925.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\15dc8252ae61ad447d10c9287bff4925.jpg,UNKNOWN
+mat_57,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_57,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_57,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_58,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_58,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_58,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_58,插画6.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\插画6.png,UNKNOWN
+mat_58.001,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_58.001,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_58.001,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_58.001,76650f52f55154da53a7c4ff450037db.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\76650f52f55154da53a7c4ff450037db.png,UNKNOWN
+mat_58.002,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_58.002,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_58.002,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_58.002,rocky_terrain_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\rocky_terrain_diff_2k.jpg,BASE_MAP
+mat_58.003,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_58.003,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_58.003,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_58.003,rocky_terrain_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\rocky_terrain_diff_2k.jpg,BASE_MAP
+mat_58.004,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_58.004,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_58.004,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_58.004,rocky_terrain_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\rocky_terrain_diff_2k.jpg,BASE_MAP
+mat_60,6fecb9a8688cd7df1cf946192990b5e9.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\6fecb9a8688cd7df1cf946192990b5e9.jpg,UNKNOWN
+mat_60,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_60,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_60,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_60.001,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_60.001,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_60.001,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_60.001,1e16b2ed62a2563e4db7ab8d4cb35631.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\1e16b2ed62a2563e4db7ab8d4cb35631.jpg,UNKNOWN
+mat_60.002,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_60.002,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_60.002,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_60.002,62d9e6bd8f4fdbd00b2182a65c2543c9.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\62d9e6bd8f4fdbd00b2182a65c2543c9.jpg,UNKNOWN
+mat_60.003,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_60.003,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_60.003,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_60.003,42e2b09303502d5ef8454425d73ab98f.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\42e2b09303502d5ef8454425d73ab98f.jpg,UNKNOWN
+mat_60.004,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_60.004,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_60.004,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_60.004,2f1baad66bac1f29bb95d117719bc675.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\2f1baad66bac1f29bb95d117719bc675.jpg,UNKNOWN
+mat_60.005,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_60.005,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_60.005,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_60.005,1786ecd917785966bc7358750d8238fd.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\1786ecd917785966bc7358750d8238fd.jpg,UNKNOWN
+mat_60.006,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_60.006,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_60.006,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_60.006,ada3aa09ef6add4119640d32c80000cf.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\ada3aa09ef6add4119640d32c80000cf.jpg,UNKNOWN
+mat_62,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_62,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_62,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_62,c5d0252564316a784af4cb0d92e6e44b.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\c5d0252564316a784af4cb0d92e6e44b.jpg,UNKNOWN
+mat_63,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+mat_63,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+mat_63,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+mat_63,0b4cf2a5961ede10c263cd0e623802d4.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0b4cf2a5961ede10c263cd0e623802d4.jpg,UNKNOWN
+mat_63.002,00000271403D10D0.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\00000271403D10D0.webp,UNKNOWN
+mat_63.002,0000027148B442D0.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000027148B442D0.webp,UNKNOWN
+mat_63.002,00000270CA7442C0.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\00000270CA7442C0.webp,UNKNOWN
+mat_63.002,0000027123DBDCD0.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000027123DBDCD0.webp,UNKNOWN
+mat_76.001,0000021A70AB4F50.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A70AB4F50.png,UNKNOWN
+mat_76.001,0000021A70AB2D30.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A70AB2D30.png,UNKNOWN
+mat_76.001,0000021A70AAC6D0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A70AAC6D0.png,UNKNOWN
+mat_9.009,000002C6E5007C10.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C6E5007C10.png,UNKNOWN
+mat_9.009,000002C6E50004A0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C6E50004A0.png,UNKNOWN
+mat_9.009,000002C6E4FFF390.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002C6E4FFF390.png,UNKNOWN
+mat_96.001,0000021A9EDCB6B0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9EDCB6B0.png,UNKNOWN
+mat_96.001,0000021A3B5F29F0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A3B5F29F0.png,UNKNOWN
+mat_96.001,0000021A9B1971B0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9B1971B0.png,UNKNOWN
+mat_96.002,0000021A9EDCB6B0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9EDCB6B0.png,UNKNOWN
+mat_96.002,0000021A3B5F29F0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A3B5F29F0.png,UNKNOWN
+mat_96.002,0000021A9B1971B0.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\0000021A9B1971B0.png,UNKNOWN
+mat_98.001,000001B059F201B0.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000001B059F201B0.webp,UNKNOWN
+mat_98.001,000001B146393CE0.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000001B146393CE0.webp,UNKNOWN
+mat_98.001,000001B146E076D0.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000001B146E076D0.webp,UNKNOWN
+Material.008,os_desktopfan_01_n.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\os_desktopfan_01_n.texture copy.webp,NORMAL
+Material.008,os_desktopfan_01_c.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\os_desktopfan_01_c.texture copy.webp,BASE_MAP
+Material.008,000002DC14A84540.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000002DC14A84540.webp,UNKNOWN
+Material.008,os_desktopfan_01_g.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\os_desktopfan_01_g.texture copy.webp,UNKNOWN
+Material.011,gm_gbl_prop_Plastic_Tub_c.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\gm_gbl_prop_Plastic_Tub_c.texture copy.webp,BASE_MAP
+Material.011,gm_gbl_prop_Plastic_Tub_n.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\gm_gbl_prop_Plastic_Tub_n.texture copy.webp,NORMAL
+Material.011,gm_gbl_prop_Plastic_Tub_g.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\gm_gbl_prop_Plastic_Tub_g.texture copy.webp,UNKNOWN
+plastic trim.003,cp_plastic_trim_01_g.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\cp_plastic_trim_01_g.texture copy.webp,UNKNOWN
+plastic trim.003,cp_plastic_trim_01_c.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\cp_plastic_trim_01_c.texture copy.webp,BASE_MAP
+plastic trim.003,cp_plastic_trim_01_n.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\cp_plastic_trim_01_n.texture copy.webp,NORMAL
+polished wood trim,miles_mo_polished_wood_trim_01_g.texture.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\miles_mo_polished_wood_trim_01_g.texture.webp,UNKNOWN
+polished wood trim,miles_mo_polished_wood_trim_01_n.texture.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\miles_mo_polished_wood_trim_01_n.texture.webp,NORMAL
+polished wood trim,miles_mo_polished_wood_trim_01_c.texture.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\miles_mo_polished_wood_trim_01_c.texture.webp,BASE_MAP
+polished wood trim.001,miles_mo_polished_wood_trim_01_g.texture.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\miles_mo_polished_wood_trim_01_g.texture.webp,UNKNOWN
+polished wood trim.001,miles_mo_polished_wood_trim_01_n.texture.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\miles_mo_polished_wood_trim_01_n.texture.webp,NORMAL
+polished wood trim.001,miles_mo_polished_wood_trim_01_c.texture.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\miles_mo_polished_wood_trim_01_c.texture.webp,BASE_MAP
+polished wood trim.002,miles_mo_polished_wood_trim_01_g.texture.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\miles_mo_polished_wood_trim_01_g.texture.webp,UNKNOWN
+polished wood trim.002,miles_mo_polished_wood_trim_01_n.texture.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\miles_mo_polished_wood_trim_01_n.texture.webp,NORMAL
+polished wood trim.002,miles_mo_polished_wood_trim_01_c.texture.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\miles_mo_polished_wood_trim_01_c.texture.webp,BASE_MAP
+polished wood trim.003,miles_mo_polished_wood_trim_01_g.texture.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\miles_mo_polished_wood_trim_01_g.texture.webp,UNKNOWN
+polished wood trim.003,miles_mo_polished_wood_trim_01_n.texture.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\miles_mo_polished_wood_trim_01_n.texture.webp,NORMAL
+polished wood trim.003,miles_mo_polished_wood_trim_01_c.texture.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\miles_mo_polished_wood_trim_01_c.texture.webp,BASE_MAP
+shiny metal trim,jn_shiny_metal_trim_01_n.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\jn_shiny_metal_trim_01_n.texture copy.webp,NORMAL
+shiny metal trim,jn_shiny_metal_trim_01_g.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\jn_shiny_metal_trim_01_g.texture copy.webp,METALLIC
+shiny metal trim.001,jn_shiny_metal_trim_01_n.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\jn_shiny_metal_trim_01_n.texture copy.webp,NORMAL
+shiny metal trim.001,jn_shiny_metal_trim_01_g.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\jn_shiny_metal_trim_01_g.texture copy.webp,METALLIC
+sm_0.011,os_officechairs_01_c.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\os_officechairs_01_c.texture copy.webp,BASE_MAP
+sm_0.011,os_officechairs_01_g.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\os_officechairs_01_g.texture copy.webp,UNKNOWN
+sm_0.011,os_officechairs_01_n.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\os_officechairs_01_n.texture copy.webp,NORMAL
+sm_13.001,mj_apt_calendar_c.texture.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\mj_apt_calendar_c.texture.webp,BASE_MAP
+sm_21,os_chinese_takeout_01_c.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\os_chinese_takeout_01_c.texture copy.webp,BASE_MAP
+sm_21,os_chinese_takeout_01_n.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\os_chinese_takeout_01_n.texture copy.webp,NORMAL
+sm_21,os_chinese_takeout_01_g.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\os_chinese_takeout_01_g.texture copy.webp,UNKNOWN
+sm_21.001,os_chinese_takeout_01_c.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\os_chinese_takeout_01_c.texture copy.webp,BASE_MAP
+sm_21.001,os_chinese_takeout_01_n.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\os_chinese_takeout_01_n.texture copy.webp,NORMAL
+sm_21.001,os_chinese_takeout_01_g.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\os_chinese_takeout_01_g.texture copy.webp,UNKNOWN
+sm_250,,,NO_IMAGE
+sm_345,cine_prop_mjlaptop_16b_n.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\cine_prop_mjlaptop_16b_n.texture copy.webp,NORMAL
+sm_345,cine_prop_mjlaptop_g.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\cine_prop_mjlaptop_g.texture copy.webp,UNKNOWN
+sm_345,cine_prop_mjlaptop_c.texture.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\cine_prop_mjlaptop_c.texture.webp,BASE_MAP
+sm_574,os_pizzaboxes_01_c.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\os_pizzaboxes_01_c.texture copy.webp,BASE_MAP
+sm_610,os_clothing_folded_c.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\os_clothing_folded_c.texture copy.webp,BASE_MAP
+sm_610,os_clothing_folded_n.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\os_clothing_folded_n.texture copy.webp,NORMAL
+sm_610,os_clothing_folded_g.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\os_clothing_folded_g.texture copy.webp,UNKNOWN
+tape,jk_gbl_prop_tape_01_c.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\jk_gbl_prop_tape_01_c.texture copy.webp,BASE_MAP
+tape,jk_gbl_prop_tape_01_n.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\jk_gbl_prop_tape_01_n.texture copy.webp,NORMAL
+tape,jk_gbl_prop_tape_01_g.texture copy.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\jk_gbl_prop_tape_01_g.texture copy.webp,UNKNOWN
+wall_clock,wall_clock_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\wall_clock_diff_2k.jpg,BASE_MAP
+wall_clock,wall_clock_metal_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\wall_clock_metal_2k.exr,METALLIC
+wall_clock,wall_clock_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\wall_clock_rough_2k.exr,ROUGHNESS
+wall_clock,wall_clock_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\wall_clock_nor_gl_2k.exr,NORMAL
+wall_clock_glass,wall_clock_glass_rough_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\wall_clock_glass_rough_2k.png,ROUGHNESS
+wall_clock_glass,wall_clock_glass_alpha_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\wall_clock_glass_alpha_2k.png,UNKNOWN
+wood trim chestnut,000001E28AA16350.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000001E28AA16350.webp,UNKNOWN
+wood trim chestnut,000001E171995050.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000001E171995050.webp,UNKNOWN
+wood trim chestnut,000001E2A787E0D0.webp,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\000001E2A787E0D0.webp,UNKNOWN
+插画9,插画9.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\插画9.png,UNKNOWN
+插画9,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+插画9,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+插画9,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+木地板,laminate_floor_03_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\laminate_floor_03_disp_2k.png,UNKNOWN
+木地板,laminate_floor_03_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\laminate_floor_03_diff_2k.jpg,BASE_MAP
+木地板,laminate_floor_03_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\laminate_floor_03_rough_2k.exr,ROUGHNESS
+木地板,laminate_floor_03_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\laminate_floor_03_nor_gl_2k.exr,NORMAL
+木柜板,oak_veneer_01_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\oak_veneer_01_disp_2k.png,UNKNOWN
+木柜板,oak_veneer_01_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\oak_veneer_01_diff_2k.jpg,BASE_MAP
+木柜板,oak_veneer_01_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\oak_veneer_01_nor_gl_2k.exr,NORMAL
+木柜板,oak_veneer_01_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\oak_veneer_01_rough_2k.exr,ROUGHNESS
+木柜板,oak_veneer_01_ao_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\oak_veneer_01_ao_2k.jpg,AO
+材质,flour_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_diff_2k.jpg,BASE_MAP
+材质,flour_ao_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_ao_2k.jpg,AO
+材质,73b87555d074f7549f5f9a7b0d75bb11.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\73b87555d074f7549f5f9a7b0d75bb11.jpg,UNKNOWN
+材质,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+材质,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+材质,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+材质.001,gingham_check_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\gingham_check_disp_2k.png,UNKNOWN
+材质.001,gingham_check_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\gingham_check_diff_2k.jpg,BASE_MAP
+材质.001,gingham_check_metal_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\gingham_check_metal_2k.exr,METALLIC
+材质.001,gingham_check_spec_ior_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\gingham_check_spec_ior_2k.png,UNKNOWN
+材质.001,gingham_check_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\gingham_check_rough_2k.exr,ROUGHNESS
+材质.001,gingham_check_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\gingham_check_nor_gl_2k.exr,NORMAL
+材质.002,poly_wool_herringbone_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\poly_wool_herringbone_disp_2k.png,UNKNOWN
+材质.002,poly_wool_herringbone_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\poly_wool_herringbone_diff_2k.jpg,BASE_MAP
+材质.002,poly_wool_herringbone_metal_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\poly_wool_herringbone_metal_2k.exr,METALLIC
+材质.002,poly_wool_herringbone_spec_ior_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\poly_wool_herringbone_spec_ior_2k.png,UNKNOWN
+材质.002,poly_wool_herringbone_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\poly_wool_herringbone_rough_2k.exr,ROUGHNESS
+材质.002,poly_wool_herringbone_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\poly_wool_herringbone_nor_gl_2k.exr,NORMAL
+材质.003,curly_teddy_checkered_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\curly_teddy_checkered_disp_2k.png,UNKNOWN
+材质.003,curly_teddy_checkered_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\curly_teddy_checkered_diff_2k.jpg,BASE_MAP
+材质.003,curly_teddy_checkered_metal_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\curly_teddy_checkered_metal_2k.exr,METALLIC
+材质.003,curly_teddy_checkered_spec_ior_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\curly_teddy_checkered_spec_ior_2k.png,UNKNOWN
+材质.003,curly_teddy_checkered_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\curly_teddy_checkered_rough_2k.exr,ROUGHNESS
+材质.003,curly_teddy_checkered_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\curly_teddy_checkered_nor_gl_2k.exr,NORMAL
+材质.004,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+材质.004,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+材质.004,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+材质.004,b24c825528c1fd67c5ab0f78272b10a8.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\b24c825528c1fd67c5ab0f78272b10a8.jpg,UNKNOWN
+材质.005,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+材质.005,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+材质.005,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+材质.006,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+材质.006,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+材质.006,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+材质.006,e0c2e5570309fffffacdcf5b182c2f3f.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\e0c2e5570309fffffacdcf5b182c2f3f.jpg,UNKNOWN
+材质.007,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+材质.007,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+材质.007,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+材质.007,be6abb8e942e43594af39263a2825e4b.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\be6abb8e942e43594af39263a2825e4b.jpg,UNKNOWN
+材质.008,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+材质.008,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+材质.008,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+材质.008,hessian_380_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\hessian_380_diff_2k.jpg,BASE_MAP
+材质.009,flour_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_rough_2k.exr,ROUGHNESS
+材质.009,flour_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_nor_gl_2k.exr,NORMAL
+材质.009,flour_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\flour_disp_2k.png,UNKNOWN
+材质.009,rocky_terrain_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\rocky_terrain_diff_2k.jpg,BASE_MAP
+水泥墙,moon_01_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\moon_01_disp_2k.png,UNKNOWN
+水泥墙,moon_01_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\moon_01_diff_2k.jpg,BASE_MAP
+水泥墙,moon_01_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\moon_01_rough_2k.exr,ROUGHNESS
+水泥墙,moon_01_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\moon_01_nor_gl_2k.exr,NORMAL
+灰色亚麻布,jogging_melange_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\jogging_melange_disp_2k.png,UNKNOWN
+灰色亚麻布,jogging_melange_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\jogging_melange_diff_2k.jpg,BASE_MAP
+灰色亚麻布,jogging_melange_metal_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\jogging_melange_metal_2k.exr,METALLIC
+灰色亚麻布,jogging_melange_spec_ior_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\jogging_melange_spec_ior_2k.png,UNKNOWN
+灰色亚麻布,jogging_melange_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\jogging_melange_rough_2k.exr,ROUGHNESS
+灰色亚麻布,jogging_melange_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\jogging_melange_nor_gl_2k.exr,NORMAL
+铁杆1,concrete_floor_damaged_01_disp_2k.png,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\concrete_floor_damaged_01_disp_2k.png,UNKNOWN
+铁杆1,concrete_floor_damaged_01_diff_2k.jpg,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\concrete_floor_damaged_01_diff_2k.jpg,BASE_MAP
+铁杆1,concrete_floor_damaged_01_rough_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\concrete_floor_damaged_01_rough_2k.exr,ROUGHNESS
+铁杆1,concrete_floor_damaged_01_nor_gl_2k.exr,C:\Users\21429\xwechat_files\wxid_n9edi8dl3oja12_de31\msg\file\2026-07\textures\concrete_floor_damaged_01_nor_gl_2k.exr,NORMAL
