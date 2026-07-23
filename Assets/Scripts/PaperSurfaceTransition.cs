@@ -18,6 +18,7 @@ public class PaperSurfaceTransition : MonoBehaviour
     [SerializeField] private float crossingHalfHeight = 0.25f;
     [SerializeField] private float landingInset = 0.02f;
     [SerializeField] private float transitionDuration = 0.18f;
+    [SerializeField] private PaperSurfaceLink[] surfaceLinks;
     [SerializeField] private SurfaceSide currentSurface = SurfaceSide.Left;
 
     private bool isTransitioning;
@@ -54,16 +55,24 @@ public class PaperSurfaceTransition : MonoBehaviour
         if (isTransitioning ||
             paperMover == null ||
             !paperMover.InputEnabled ||
-            connection == null ||
-            !connection.IsAvailable ||
             Keyboard.current == null)
+        {
+            return;
+        }
+
+        if (TryBeginLinkedTransfer())
+        {
+            return;
+        }
+
+        if (connection == null || !connection.IsAvailable)
         {
             return;
         }
 
         Vector3 localPosition = transform.localPosition;
 
-        if (Mathf.Abs(localPosition.y) > crossingHalfHeight)
+        if (Mathf.Abs(localPosition.z) > crossingHalfHeight)
         {
             return;
         }
@@ -90,6 +99,43 @@ public class PaperSurfaceTransition : MonoBehaviour
         }
     }
 
+    private bool TryBeginLinkedTransfer()
+    {
+        if (surfaceLinks == null || Keyboard.current == null)
+        {
+            return false;
+        }
+
+        float input = 0f;
+        if (Keyboard.current.aKey.isPressed) input -= 1f;
+        if (Keyboard.current.dKey.isPressed) input += 1f;
+
+        if (Mathf.Approximately(input, 0f))
+        {
+            return false;
+        }
+
+        foreach (PaperSurfaceLink link in surfaceLinks)
+        {
+            if (link == null || !link.TryGetTarget(
+                    transform.parent,
+                    transform.position,
+                    input,
+                    out Transform targetSurface,
+                    out Vector3 targetLocalPosition))
+            {
+                continue;
+            }
+
+            StartCoroutine(
+                TransferRoutine(targetSurface, currentSurface, targetLocalPosition)
+            );
+            return true;
+        }
+
+        return false;
+    }
+
     private void BeginTransfer(
         Transform targetSurface,
         SurfaceSide targetSide,
@@ -100,16 +146,16 @@ public class PaperSurfaceTransition : MonoBehaviour
             return;
         }
 
-        float arrivalY = Mathf.Clamp(
-            transform.localPosition.y,
+        float arrivalHeight = Mathf.Clamp(
+            transform.localPosition.z,
             -paperMover.VerticalLimit,
             paperMover.VerticalLimit
         );
 
         Vector3 targetLocalPosition = new Vector3(
             arrivalX,
-            arrivalY,
-            paperMover.SurfaceDepth
+            paperMover.SurfaceDepth,
+            arrivalHeight
         );
 
         StartCoroutine(
@@ -162,6 +208,7 @@ public class PaperSurfaceTransition : MonoBehaviour
         transform.localRotation = Quaternion.identity;
         currentSurface = targetSide;
 
+        paperMover.SnapToCurrentSurface();
         paperMover.SetMovementLocked(false);
         isTransitioning = false;
     }

@@ -42,8 +42,8 @@ LineRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5948387249377859603}
   m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
   m_MotionVectors: 0
@@ -80,7 +80,7 @@ LineRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 100
   m_MaskInteraction: 0
   m_Positions:
   - {x: -0.005, y: 0, z: 0}
@@ -166,4 +166,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PaperLinePlatform
   startPoint: {x: -0.005, y: 0}
   endPoint: {x: 0.005, y: 0}
+  routePoints: []
   lineWidth: 0.004

@@ -38,6 +38,18 @@ public class DualWorldControl : MonoBehaviour
 
     private void ApplyControlMode()
     {
+        if (paperCamera != null)
+        {
+            PaperCameraController paperLook =
+                paperCamera.GetComponent<PaperCameraController>();
+            if (paperLook == null)
+            {
+                paperLook = paperCamera.gameObject.AddComponent<PaperCameraController>();
+            }
+
+            paperLook.enabled = controlPaper;
+        }
+
         if (worldController != null)
         {
             worldController.enabled = !controlPaper;
@@ -63,8 +75,10 @@ public class DualWorldControl : MonoBehaviour
             paperCamera.gameObject.SetActive(controlPaper);
         }
 
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        Cursor.lockState = controlPaper
+            ? CursorLockMode.None
+            : CursorLockMode.Locked;
+        Cursor.visible = controlPaper;
     }
 
     private void EnsureCenterReticle()

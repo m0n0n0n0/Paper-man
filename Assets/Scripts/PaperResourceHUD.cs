@@ -46,7 +46,9 @@ public class PaperResourceHUD : MonoBehaviour
         );
         GUI.Label(
             new Rect(screenPosition.x + 12f, screenPosition.y + 38f, 210f, 24f),
-            $"Line: {BuildLineIcons()}",
+            $"Line: {lineResource.CurrentLength * lineResource.StateDisplayScale:0.0} / " +
+            $"{lineResource.MaximumAvailableLength * lineResource.StateDisplayScale:0.0}  " +
+            $"{BuildLineIcons()}",
             labelStyle
         );
     }

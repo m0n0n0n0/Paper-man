@@ -49,7 +49,11 @@ public class PaperTestGoal : MonoBehaviour
             return;
         }
 
-        Vector2 paperPosition = paperMover.transform.localPosition;
+        Vector3 paperLocalPosition = paperMover.transform.localPosition;
+        Vector2 paperPosition = new Vector2(
+            paperLocalPosition.x,
+            paperLocalPosition.z
+        );
         if (paperPosition.x < minimum.x || paperPosition.x > maximum.x ||
             paperPosition.y < minimum.y || paperPosition.y > maximum.y)
         {

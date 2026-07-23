@@ -249,7 +249,7 @@ MonoBehaviour:
   paperMover: {fileID: 0}
   drawingCamera: {fileID: 1694363586231465065}
   drawingDistance: 3
-  minimumSegmentLength: 0.04
+  minimumSegmentLength: 3
   lineDepth: -0.03
   drawingMask:
     serializedVersion: 2
