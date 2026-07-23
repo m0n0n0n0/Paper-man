@@ -81,6 +81,17 @@ public class DualWorldControl : MonoBehaviour
         Cursor.visible = controlPaper;
     }
 
+    public void SetControlPaper(bool enabled)
+    {
+        controlPaper = enabled;
+        ApplyControlMode();
+    }
+
+    public void RefreshControlMode()
+    {
+        ApplyControlMode();
+    }
+
     private void EnsureCenterReticle()
     {
         if (!ensureCenterReticle || worldCamera == null ||

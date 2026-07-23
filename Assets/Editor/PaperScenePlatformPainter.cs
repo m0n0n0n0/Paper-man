@@ -132,6 +132,107 @@ public static class PaperScenePlatformPainter
         window.Show();
     }
 
+    [MenuItem("Tools/Paper Man/Reassign Selected Platforms to Active Surface")]
+    private static void ReassignSelectedPlatformsToActiveSurface()
+    {
+        GameObject activeObject = Selection.activeGameObject;
+        PaperDrawableSurface targetSurface = activeObject != null
+            ? activeObject.GetComponent<PaperDrawableSurface>()
+            : null;
+        if (targetSurface == null || targetSurface.SurfaceFrame == null)
+        {
+            Debug.LogWarning(
+                "Reassign cancelled: make the target Surface root the active " +
+                "selected object."
+            );
+            return;
+        }
+
+        List<PaperLinePlatform> selectedPlatforms =
+            new List<PaperLinePlatform>();
+        foreach (GameObject selectedObject in Selection.gameObjects)
+        {
+            if (selectedObject == null || selectedObject == activeObject)
+            {
+                continue;
+            }
+
+            PaperLinePlatform platform =
+                selectedObject.GetComponent<PaperLinePlatform>();
+            if (platform != null)
+            {
+                selectedPlatforms.Add(platform);
+            }
+        }
+
+        if (selectedPlatforms.Count == 0)
+        {
+            Debug.LogWarning(
+                "Reassign cancelled: also select at least one platform."
+            );
+            return;
+        }
+
+        Transform targetFrame = targetSurface.SurfaceFrame;
+        float targetDepth = ResolveSurfaceDepth(targetSurface, 0f);
+        Undo.SetCurrentGroupName("Reassign paper platforms");
+        int undoGroup = Undo.GetCurrentGroup();
+
+        foreach (PaperLinePlatform platform in selectedPlatforms)
+        {
+            List<Vector3> worldPoints = GetPlatformWorldPoints(platform);
+            if (worldPoints.Count < 2)
+            {
+                continue;
+            }
+
+            List<Vector2> targetPoints =
+                new List<Vector2>(worldPoints.Count);
+            foreach (Vector3 worldPoint in worldPoints)
+            {
+                Vector3 localPoint =
+                    targetFrame.InverseTransformPoint(worldPoint);
+                targetPoints.Add(new Vector2(localPoint.x, localPoint.z));
+            }
+
+            Undo.SetTransformParent(
+                platform.transform,
+                targetFrame,
+                "Reassign paper platform"
+            );
+            Undo.RecordObject(platform.transform, "Align paper platform");
+            platform.transform.localPosition =
+                new Vector3(0f, targetDepth, 0f);
+            platform.transform.localRotation = Quaternion.identity;
+            platform.transform.localScale = Vector3.one;
+
+            WritePlatformRoute(platform, targetPoints);
+            EditorUtility.SetDirty(platform);
+            EditorUtility.SetDirty(platform.transform);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(platform);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(
+                platform.transform
+            );
+        }
+
+        Undo.CollapseUndoOperations(undoGroup);
+        SceneView.RepaintAll();
+        Debug.Log(
+            $"Reassigned {selectedPlatforms.Count} platform(s) to " +
+            $"{targetSurface.name}."
+        );
+    }
+
+    [MenuItem(
+        "Tools/Paper Man/Reassign Selected Platforms to Active Surface",
+        true)]
+    private static bool ReassignSelectedPlatformsToActiveSurfaceValidate()
+    {
+        GameObject activeObject = Selection.activeGameObject;
+        return activeObject != null &&
+            activeObject.GetComponent<PaperDrawableSurface>() != null;
+    }
+
     private static void OnSceneGUI(SceneView sceneView)
     {
         if (!enabled || EditorApplication.isPlaying || sceneView == null)
@@ -347,43 +448,21 @@ public static class PaperScenePlatformPainter
         surfacePoint = Vector2.zero;
         Ray ray = HandleUtility.GUIPointToWorldRay(guiPosition);
         PaperDrawableSurface selectedSurface = GetSelectedSurface();
-        if (selectedSurface != null)
+        if (selectedSurface == null)
         {
-            if (selectedSurface.TryRaycastSurface(
-                    ray, RayDistance, out Vector3 selectedHitPoint) &&
-                selectedSurface.TryConvertWorldPoint(
-                    selectedHitPoint, out surfacePoint))
-            {
-                surface = selectedSurface;
-                return true;
-            }
-
             return false;
         }
 
-        float nearestDistance = float.PositiveInfinity;
-        PaperDrawableSurface[] surfaces = Object.FindObjectsByType<
-            PaperDrawableSurface>(FindObjectsSortMode.None);
-        foreach (PaperDrawableSurface candidate in surfaces)
+        if (selectedSurface.TryRaycastSurface(
+                ray, RayDistance, out Vector3 selectedHitPoint) &&
+            selectedSurface.TryConvertWorldPoint(
+                selectedHitPoint, out surfacePoint))
         {
-            if (candidate == null || !candidate.isActiveAndEnabled ||
-                !candidate.TryRaycastSurface(ray, RayDistance,
-                    out Vector3 hitPoint))
-            {
-                continue;
-            }
-
-            float distance = Vector3.Distance(ray.origin, hitPoint);
-            if (distance < nearestDistance &&
-                candidate.TryConvertWorldPoint(hitPoint, out Vector2 candidatePoint))
-            {
-                nearestDistance = distance;
-                surface = candidate;
-                surfacePoint = candidatePoint;
-            }
+            surface = selectedSurface;
+            return true;
         }
 
-        return surface != null;
+        return false;
     }
 
     private static PaperDrawableSurface GetSelectedSurface()
@@ -394,14 +473,77 @@ public static class PaperScenePlatformPainter
             return null;
         }
 
-        PaperDrawableSurface directSurface =
-            selectedObject.GetComponent<PaperDrawableSurface>();
-        if (directSurface != null)
+        return selectedObject.GetComponent<PaperDrawableSurface>();
+    }
+
+    private static List<Vector3> GetPlatformWorldPoints(
+        PaperLinePlatform platform)
+    {
+        List<Vector3> worldPoints = new List<Vector3>();
+        SerializedObject serializedPlatform = new SerializedObject(platform);
+        SerializedProperty route =
+            serializedPlatform.FindProperty("routePoints");
+        SerializedProperty start =
+            serializedPlatform.FindProperty("startPoint");
+        SerializedProperty end =
+            serializedPlatform.FindProperty("endPoint");
+
+        if (route != null && route.arraySize >= 2)
         {
-            return directSurface;
+            for (int index = 0; index < route.arraySize; index++)
+            {
+                Vector2 point =
+                    route.GetArrayElementAtIndex(index).vector2Value;
+                worldPoints.Add(platform.transform.TransformPoint(
+                    new Vector3(point.x, 0f, point.y)
+                ));
+            }
+            return worldPoints;
         }
 
-        return selectedObject.GetComponentInParent<PaperDrawableSurface>();
+        if (start != null && end != null)
+        {
+            Vector2 startPoint = start.vector2Value;
+            Vector2 endPoint = end.vector2Value;
+            worldPoints.Add(platform.transform.TransformPoint(
+                new Vector3(startPoint.x, 0f, startPoint.y)
+            ));
+            worldPoints.Add(platform.transform.TransformPoint(
+                new Vector3(endPoint.x, 0f, endPoint.y)
+            ));
+        }
+
+        return worldPoints;
+    }
+
+    private static void WritePlatformRoute(
+        PaperLinePlatform platform,
+        IList<Vector2> routePoints)
+    {
+        SerializedObject serializedPlatform = new SerializedObject(platform);
+        SerializedProperty route =
+            serializedPlatform.FindProperty("routePoints");
+        SerializedProperty start =
+            serializedPlatform.FindProperty("startPoint");
+        SerializedProperty end =
+            serializedPlatform.FindProperty("endPoint");
+        if (route == null || start == null || end == null ||
+            routePoints == null || routePoints.Count < 2)
+        {
+            return;
+        }
+
+        Undo.RecordObject(platform, "Convert paper platform route");
+        route.arraySize = routePoints.Count;
+        for (int index = 0; index < routePoints.Count; index++)
+        {
+            route.GetArrayElementAtIndex(index).vector2Value =
+                routePoints[index];
+        }
+
+        start.vector2Value = routePoints[0];
+        end.vector2Value = routePoints[routePoints.Count - 1];
+        serializedPlatform.ApplyModifiedProperties();
     }
 
     private static GameObject CreateFallbackObject()

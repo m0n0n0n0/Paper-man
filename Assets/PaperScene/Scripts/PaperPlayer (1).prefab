@@ -245,6 +245,7 @@ GameObject:
   - component: {fileID: 9000341365820843978}
   - component: {fileID: 6164578445413597159}
   - component: {fileID: 997597181120820255}
+  - component: {fileID: 7774066291843081150}
   m_Layer: 0
   m_Name: PaperPlayer (1)
   m_TagString: Untagged
@@ -358,6 +359,24 @@ MonoBehaviour:
   movementHalfExtents: {x: 1.55, y: 0.82}
   inputEnabled: 1
   isGrounded: 0
+--- !u!114 &7774066291843081150
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5521352756356856257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d8b6f1259a04c11b329734c3a73d86f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PaperSfxController
+  paperMover: {fileID: 5401028288085886587}
+  walkClip: {fileID: 0}
+  jumpClip: {fileID: 0}
+  footstepInterval: 0.3
+  walkVolume: 1
+  jumpVolume: 1
 --- !u!114 &7138539252277382928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -419,6 +438,8 @@ MonoBehaviour:
   drawnLineColor: {r: 1, g: 1, b: 1, a: 1}
   allowDebugReset: 1
   createdSegmentCount: 0
+  drawingLoopClip: {fileID: 8300000, guid: 2455b52f99b5744419d79f1d289f0587, type: 3}
+  drawingVolume: 1
 --- !u!114 &6164578445413597159
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -247,6 +247,7 @@ MonoBehaviour:
   worldController: {fileID: 8465379987098213074}
   lineResource: {fileID: 0}
   paperMover: {fileID: 0}
+  brushTemplate: {fileID: 0}
   drawingCamera: {fileID: 1694363586231465065}
   drawingDistance: 3
   minimumSegmentLength: 3

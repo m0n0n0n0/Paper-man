@@ -16,6 +16,10 @@ public class PaperLineDrawer : MonoBehaviour
     [SerializeField] private float lineWidth = 0.04f;
     [SerializeField] private bool allowDebugReset = true;
 
+    [Header("Audio")]
+    [SerializeField] private AudioClip drawingLoopClip;
+    [SerializeField, Range(0f, 1f)] private float drawingVolume = 1f;
+
     private readonly List<GameObject> drawnSegments = new List<GameObject>();
     private readonly List<Vector2> strokePoints = new List<Vector2>();
     private Transform drawingSurface;
@@ -28,9 +32,15 @@ public class PaperLineDrawer : MonoBehaviour
     private float strokeLength;
     private float strokeMaximumLength;
     private bool drawing;
+    private AudioSource drawingAudioSource;
 
     private void Awake()
     {
+        drawingAudioSource = gameObject.AddComponent<AudioSource>();
+        drawingAudioSource.playOnAwake = false;
+        drawingAudioSource.loop = true;
+        drawingAudioSource.spatialBlend = 0f;
+
         if (paperMover == null)
         {
             paperMover = GetComponent<PaperPlaneMover>();
@@ -51,7 +61,7 @@ public class PaperLineDrawer : MonoBehaviour
         }
 
         if (paperMover == null || Mouse.current == null ||
-            (!paperMover.InputEnabled && !drawing))
+            !paperMover.InputEnabled)
         {
             CancelDrawing();
             return;
@@ -83,8 +93,11 @@ public class PaperLineDrawer : MonoBehaviour
 
     private void BeginDrawing()
     {
-        drawableSurface = transform.parent != null
-            ? transform.parent.GetComponent<PaperDrawableSurface>()
+        Transform activeSurface = paperMover != null
+            ? paperMover.ActiveSurface
+            : null;
+        drawableSurface = activeSurface != null
+            ? activeSurface.GetComponent<PaperDrawableSurface>()
             : null;
         drawingSurface = drawableSurface != null
             ? drawableSurface.SurfaceFrame
@@ -113,6 +126,7 @@ public class PaperLineDrawer : MonoBehaviour
 
         CreatePreviewObject();
         UpdatePreview();
+        StartDrawingAudio();
     }
 
     private void UpdatePreview()
@@ -164,6 +178,7 @@ public class PaperLineDrawer : MonoBehaviour
         drawingSurface = null;
         activeObject = null;
         activePlatform = null;
+        StopDrawingAudio();
     }
 
     private void CreatePreviewObject()
@@ -293,6 +308,35 @@ public class PaperLineDrawer : MonoBehaviour
         drawingSurface = null;
         drawableSurface = null;
         drawing = false;
+        StopDrawingAudio();
+    }
+
+    private void StartDrawingAudio()
+    {
+        if (drawingLoopClip == null)
+        {
+            return;
+        }
+
+        drawingAudioSource.clip = drawingLoopClip;
+        drawingAudioSource.volume = drawingVolume;
+        if (!drawingAudioSource.isPlaying)
+        {
+            drawingAudioSource.Play();
+        }
+    }
+
+    private void StopDrawingAudio()
+    {
+        if (drawingAudioSource != null && drawingAudioSource.isPlaying)
+        {
+            drawingAudioSource.Stop();
+        }
+    }
+
+    private void OnDisable()
+    {
+        CancelDrawing();
     }
 
     private void ClearAndRefill()
