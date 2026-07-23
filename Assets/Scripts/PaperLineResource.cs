@@ -29,6 +29,7 @@ public class PaperLineResource : MonoBehaviour
 
     private void Awake()
     {
+        ResolveInitialPlatform();
         Refill();
     }
 

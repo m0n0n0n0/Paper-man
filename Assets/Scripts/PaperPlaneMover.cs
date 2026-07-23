@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class PaperPlaneMover : MonoBehaviour
 {
@@ -15,6 +16,8 @@ public class PaperPlaneMover : MonoBehaviour
     [SerializeField] private float maximumWalkableSlopeAngle = 35f;
     [SerializeField] private float steepSlopeSlideSpeed = 1.2f;
     [SerializeField] private float fallResetY = -1.6f;
+    [SerializeField] private Transform spawnPoint;
+    [SerializeField] private bool useInitialLocalPositionAsRespawn = true;
     [SerializeField] private Vector3 respawnLocalPosition =
         new Vector3(-0.7f, -0.9f, -0.04f);
     [SerializeField] private Vector2 movementHalfExtents =
@@ -46,7 +49,26 @@ public class PaperPlaneMover : MonoBehaviour
     private void Awake()
     {
         respawnParent = transform.parent;
-        surfaceDepth = transform.localPosition.z;
+        if (spawnPoint != null && respawnParent != null)
+        {
+            respawnLocalPosition = respawnParent.InverseTransformPoint(
+                spawnPoint.position
+            );
+            transform.localPosition = respawnLocalPosition;
+            useInitialLocalPositionAsRespawn = false;
+        }
+        else if (useInitialLocalPositionAsRespawn)
+        {
+            respawnLocalPosition = transform.localPosition;
+        }
+
+        RefreshActiveSurfaceArea(true);
+        surfaceDepth = transform.localPosition.y;
+    }
+
+    private void Start()
+    {
+        SnapToSupportAtCurrentPosition();
     }
 
     private void Update()
@@ -56,6 +78,7 @@ public class PaperPlaneMover : MonoBehaviour
             return;
         }
 
+        RefreshActiveSurfaceArea();
         Vector3 currentPosition = transform.localPosition;
         float horizontalInput = ReadHorizontalInput();
         lastHorizontalInput = horizontalInput;
@@ -77,8 +100,8 @@ public class PaperPlaneMover : MonoBehaviour
                 out float walkingSupportHeight))
         {
             currentPosition.x = targetX;
-            currentPosition.y = walkingSupportHeight + footOffset;
-            currentPosition.z = surfaceDepth;
+            currentPosition.z = walkingSupportHeight + footOffset;
+            currentPosition.y = surfaceDepth;
             verticalVelocity = 0f;
         }
         else
@@ -97,13 +120,13 @@ public class PaperPlaneMover : MonoBehaviour
 
             currentPosition.x = targetX;
 
-            float previousFootHeight = currentPosition.y - footOffset;
+            float previousFootHeight = currentPosition.z - footOffset;
             verticalVelocity = Mathf.Max(
                 verticalVelocity + gravity * Time.deltaTime,
                 maximumFallSpeed
             );
 
-            float nextCenterHeight = currentPosition.y +
+            float nextCenterHeight = currentPosition.z +
                 verticalVelocity * Time.deltaTime;
             float nextFootHeight = nextCenterHeight - footOffset;
             float previousHeadHeight = currentPosition.y + headOffset;
@@ -124,21 +147,29 @@ public class PaperPlaneMover : MonoBehaviour
                     previousFootHeight + groundSnapDistance,
                     out float fallingSupportHeight))
             {
-                currentPosition.y = fallingSupportHeight + footOffset;
+                currentPosition.z = fallingSupportHeight + footOffset;
                 verticalVelocity = 0f;
                 isGrounded = true;
             }
             else
             {
-                currentPosition.y = nextCenterHeight;
+                currentPosition.z = nextCenterHeight;
             }
 
-            currentPosition.z = surfaceDepth;
+            currentPosition.y = surfaceDepth;
         }
 
+        ClampToDrawableSurface(ref currentPosition);
         transform.localPosition = currentPosition;
 
-        if (transform.localPosition.y < fallResetY)
+        if (activeSurfaceArea != null &&
+            activeSurfaceArea.IsInsideDeathZone(transform.position))
+        {
+            Respawn();
+        }
+        else if ((activeSurfaceArea == null ||
+                  !activeSurfaceArea.HasDeathZone) &&
+                 transform.localPosition.z < fallResetY)
         {
             Respawn();
         }
@@ -219,8 +250,7 @@ public class PaperPlaneMover : MonoBehaviour
         out float supportHeight)
     {
         supportHeight = float.NegativeInfinity;
-        PaperLinePlatform[] platforms =
-            transform.parent.GetComponentsInChildren<PaperLinePlatform>();
+        PaperLinePlatform[] platforms = GetSupportPlatforms();
 
         foreach (PaperLinePlatform platform in platforms)
         {
@@ -402,7 +432,7 @@ public class PaperPlaneMover : MonoBehaviour
         }
 
         transform.localPosition = respawnLocalPosition;
-        surfaceDepth = respawnLocalPosition.z;
+        surfaceDepth = respawnLocalPosition.y;
         verticalVelocity = 0f;
         isGrounded = false;
         lastHorizontalInput = 0f;
@@ -421,4 +451,5 @@ public class PaperPlaneMover : MonoBehaviour
             0.06f
         );
     }
+
 }

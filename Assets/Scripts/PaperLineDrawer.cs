@@ -2,19 +2,22 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Paper-mode drawing only:
+/// press to start, hold to preview, release to commit one line unit.
+/// </summary>
 public class PaperLineDrawer : MonoBehaviour
 {
     [SerializeField] private PaperPlaneMover paperMover;
     [SerializeField] private PaperLineResource lineResource;
+    [SerializeField] private PaperLinePlatform brushTemplate;
     [SerializeField] private Camera drawingCamera;
-    [SerializeField] private Vector2 surfaceHalfExtents = new Vector2(1f, 1.3f);
-    [SerializeField] private float minimumSegmentLength = 0.04f;
     [SerializeField] private float lineDepth = -0.03f;
     [SerializeField] private Color drawnLineColor = Color.white;
     [SerializeField] private bool allowDebugReset = true;
-    [SerializeField] private int createdSegmentCount;
 
     private readonly List<GameObject> drawnSegments = new List<GameObject>();
+    private readonly List<Vector2> strokePoints = new List<Vector2>();
     private Transform drawingSurface;
     private GameObject activeSegmentObject;
     private PaperLinePlatform activePlatform;
@@ -34,11 +37,6 @@ public class PaperLineDrawer : MonoBehaviour
         if (lineResource == null)
         {
             lineResource = GetComponent<PaperLineResource>();
-        }
-
-        if (drawingCamera == null)
-        {
-            drawingCamera = Camera.main;
         }
     }
 
@@ -66,21 +64,25 @@ public class PaperLineDrawer : MonoBehaviour
             BeginDrawing();
         }
 
-        if (isDrawing && Mouse.current.leftButton.isPressed)
+        if (drawing && Mouse.current.leftButton.isPressed)
         {
-            ContinueDrawing();
+            UpdatePreview();
         }
 
-        if (Mouse.current.leftButton.wasReleasedThisFrame)
+        if (drawing && Mouse.current.leftButton.wasReleasedThisFrame)
         {
-            CancelDrawing();
+            CommitDrawing();
         }
     }
 
     private void BeginDrawing()
     {
-        drawingSurface = transform.parent;
-
+        drawableSurface = transform.parent != null
+            ? transform.parent.GetComponent<PaperDrawableSurface>()
+            : null;
+        drawingSurface = drawableSurface != null
+            ? drawableSurface.SurfaceFrame
+            : null;
         if (drawingSurface == null ||
             !TryGetSurfacePoint(drawingSurface, out Vector2 drawPoint))
         {
@@ -101,7 +103,8 @@ public class PaperLineDrawer : MonoBehaviour
     {
         if (drawingSurface == null || transform.parent != drawingSurface ||
             lineResource == null ||
-            !TryGetSurfacePoint(drawingSurface, out Vector2 currentPoint))
+            !lineResource.CanDraw ||
+            !TryGetSurfacePoint(out startPoint))
         {
             CancelDrawing();
             return;
@@ -128,35 +131,31 @@ public class PaperLineDrawer : MonoBehaviour
         UpdateActiveSegment();
     }
 
-    private bool TryGetSurfacePoint(Transform surface, out Vector2 surfacePoint)
+    private void UpdatePreview()
     {
-        surfacePoint = Vector2.zero;
-
-        if (drawingCamera == null)
+        if (!drawing || activePlatform == null ||
+            !TryGetSurfacePoint(out currentPoint))
         {
-            return false;
+            return;
         }
 
         Ray ray = drawingCamera.ScreenPointToRay(
             GetDrawScreenPosition()
         );
-        Plane surfacePlane = new Plane(surface.forward, surface.position);
-
-        if (!surfacePlane.Raycast(ray, out float distance))
+        float acceptedDistance = Mathf.Min(distance, remainingLength);
+        if (acceptedDistance <= 0f)
         {
-            return false;
+            return;
         }
 
-        Vector3 localPoint = surface.InverseTransformPoint(ray.GetPoint(distance));
-
-        if (Mathf.Abs(localPoint.x) > surfaceHalfExtents.x ||
-            Mathf.Abs(localPoint.y) > surfaceHalfExtents.y)
-        {
-            return false;
-        }
-
-        surfacePoint = new Vector2(localPoint.x, localPoint.y);
-        return true;
+        Vector2 acceptedPoint = lastSamplePoint +
+            delta.normalized * acceptedDistance;
+        strokePoints.Add(acceptedPoint);
+        lastSamplePoint = acceptedPoint;
+        strokeLength += acceptedDistance;
+        currentPoint = acceptedPoint;
+        activePlatform.Configure(strokePoints);
+        lineResource.PreviewConsumeLength(strokeLength);
     }
 
     private void UpdateActiveSegment()
@@ -226,7 +225,136 @@ public class PaperLineDrawer : MonoBehaviour
         UpdateActiveSegment();
     }
 
-    private void ClearDrawnLinesAndRefill()
+    private void CreatePreviewObject()
+    {
+        ResolveBrushTemplate();
+        activeObject = brushTemplate != null
+            ? Instantiate(brushTemplate.gameObject, drawingSurface)
+            : new GameObject("DrawnLine_Preview");
+
+        activeObject.name = $"DrawnLine_{drawnSegments.Count:000}";
+        activeObject.transform.SetParent(drawingSurface, false);
+        activeObject.transform.localRotation = Quaternion.identity;
+        activeObject.transform.localScale = Vector3.one;
+
+        float platformDepth = brushTemplate != null
+            ? brushTemplate.transform.localPosition.y
+            : Mathf.Abs(lineDepth);
+        if (brushTemplate != null)
+        {
+            platformDepth = brushTemplate.transform.localPosition.y;
+        }
+
+        activeObject.transform.localPosition = new Vector3(
+            0f,
+            platformDepth,
+            0f
+        );
+
+        activePlatform = activeObject.GetComponent<PaperLinePlatform>();
+        if (activePlatform == null)
+        {
+            activePlatform = activeObject.AddComponent<PaperLinePlatform>();
+        }
+
+        if (drawableSurface != null)
+        {
+            activePlatform.SetSupportSpace(drawableSurface.transform);
+        }
+
+        LineRenderer renderer = activeObject.GetComponent<LineRenderer>();
+        if (renderer != null)
+        {
+            renderer.enabled = true;
+            renderer.useWorldSpace = false;
+            renderer.startWidth = lineWidth;
+            renderer.endWidth = lineWidth;
+            renderer.sortingOrder = 100;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            renderer.receiveShadows = false;
+        }
+
+        drawnSegments.Add(activeObject);
+    }
+
+    private bool TryGetSurfacePoint(out Vector2 point)
+    {
+        point = Vector2.zero;
+        if (drawingCamera == null || drawingSurface == null)
+        {
+            return false;
+        }
+
+        Vector2 screenPoint = Cursor.lockState == CursorLockMode.Locked
+            ? new Vector2(Screen.width * 0.5f, Screen.height * 0.5f)
+            : Mouse.current.position.ReadValue();
+        Ray ray = drawingCamera.ScreenPointToRay(screenPoint);
+        Plane plane = new Plane(drawingSurface.up, drawingSurface.position);
+
+        if (!plane.Raycast(ray, out float distance) || distance < 0f)
+        {
+            return false;
+        }
+
+        return drawableSurface != null &&
+               drawableSurface.TryConvertWorldPoint(ray.GetPoint(distance), out point);
+    }
+
+    private void ResolveCamera()
+    {
+        if (drawingCamera != null && drawingCamera.enabled)
+        {
+            return;
+        }
+
+        Camera[] cameras = FindObjectsByType<Camera>(FindObjectsSortMode.None);
+        foreach (Camera candidate in cameras)
+        {
+            if (candidate != null && candidate.enabled &&
+                candidate.name.ToLowerInvariant().Contains("paper"))
+            {
+                drawingCamera = candidate;
+                return;
+            }
+        }
+    }
+
+    private void ResolveBrushTemplate()
+    {
+        if (brushTemplate != null)
+        {
+            return;
+        }
+
+        PaperLinePlatform[] platforms =
+            FindObjectsByType<PaperLinePlatform>(FindObjectsSortMode.None);
+        foreach (PaperLinePlatform platform in platforms)
+        {
+            if (platform != null && platform.name.Contains("StaticPlatform"))
+            {
+                brushTemplate = platform;
+                return;
+            }
+        }
+    }
+
+    private void CancelDrawing()
+    {
+        lineResource?.CancelLengthPreview();
+        if (activeObject != null)
+        {
+            drawnSegments.Remove(activeObject);
+            Destroy(activeObject);
+        }
+
+        activeObject = null;
+        activePlatform = null;
+        drawingSurface = null;
+        drawableSurface = null;
+        drawing = false;
+    }
+
+    private void ClearAndRefill()
     {
         foreach (GameObject segment in drawnSegments)
         {
