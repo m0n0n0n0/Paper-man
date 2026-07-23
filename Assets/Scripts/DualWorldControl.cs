@@ -75,8 +75,21 @@ public class DualWorldControl : MonoBehaviour
             paperCamera.gameObject.SetActive(controlPaper);
         }
 
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        Cursor.lockState = controlPaper
+            ? CursorLockMode.None
+            : CursorLockMode.Locked;
+        Cursor.visible = controlPaper;
+    }
+
+    public void SetControlPaper(bool enabled)
+    {
+        controlPaper = enabled;
+        ApplyControlMode();
+    }
+
+    public void RefreshControlMode()
+    {
+        ApplyControlMode();
     }
 
     private void EnsureCenterReticle()

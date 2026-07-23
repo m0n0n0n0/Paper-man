@@ -86,6 +86,22 @@ public class FirstPersonController3D : MonoBehaviour
         cameraTransform.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
     }
 
+    public void SyncPitchFromCamera()
+    {
+        if (cameraTransform == null)
+        {
+            return;
+        }
+
+        cameraPitch = cameraTransform.localRotation.eulerAngles.x;
+        if (cameraPitch > 180f)
+        {
+            cameraPitch -= 360f;
+        }
+
+        cameraPitch = Mathf.Clamp(cameraPitch, -85f, 85f);
+    }
+
     private void UpdateCursor()
     {
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)

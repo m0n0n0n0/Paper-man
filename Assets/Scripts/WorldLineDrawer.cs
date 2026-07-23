@@ -7,6 +7,7 @@ public class WorldLineDrawer : MonoBehaviour
     [SerializeField] private FirstPersonController3D worldController;
     [SerializeField] private PaperLineResource lineResource;
     [SerializeField] private PaperPlaneMover paperMover;
+    [SerializeField] private PaperLinePlatform brushTemplate;
     [SerializeField] private Camera drawingCamera;
     [SerializeField] private float drawingDistance = 3f;
     [SerializeField] private float minimumSegmentLength = 3f;
@@ -23,7 +24,9 @@ public class WorldLineDrawer : MonoBehaviour
     private Vector2 strokeStartPoint;
     private Vector2 strokeDirection = Vector2.right;
     private float strokeLength;
-    private bool activeSegmentConsumedLineUnit;
+    private float activeSegmentConsumedLength;
+    private Vector2 lastValidPoint;
+    private bool hasLastValidPoint;
     private bool isDrawing;
 
     private void Awake()
@@ -67,11 +70,6 @@ public class WorldLineDrawer : MonoBehaviour
             return;
         }
 
-        if (Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame)
-        {
-            lineResource?.CutNextBodyPart();
-        }
-
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             if (isDrawing)
@@ -92,6 +90,12 @@ public class WorldLineDrawer : MonoBehaviour
 
     private void BeginDrawing()
     {
+        if (lineResource == null || !lineResource.CanDraw)
+        {
+            CancelDrawing();
+            return;
+        }
+
         if (!TryGetCurrentSurfacePoint(out drawingSurface, out Vector2 drawPoint))
         {
             CancelDrawing();
@@ -99,11 +103,15 @@ public class WorldLineDrawer : MonoBehaviour
         }
 
         strokeStartPoint = drawPoint;
+        lastValidPoint = drawPoint;
+        hasLastValidPoint = true;
         strokeDirection = Vector2.right;
+        strokePoints.Clear();
+        strokePoints.Add(drawPoint);
         strokeLength = 0f;
         activeSegmentObject = null;
         activePlatform = null;
-        activeSegmentConsumedLineUnit = false;
+        activeSegmentConsumedLength = 0f;
         isDrawing = true;
     }
 
@@ -115,8 +123,29 @@ public class WorldLineDrawer : MonoBehaviour
             return;
         }
 
+        bool foundCurrentPoint = TryGetCurrentSurfacePoint(
+            out PaperDrawableSurface currentSurface,
+            out Vector2 currentPoint);
+        if (foundCurrentPoint && currentSurface == drawingSurface)
+        {
+            lastValidPoint = currentPoint;
+            hasLastValidPoint = true;
+        }
+        else if (!hasLastValidPoint)
+        {
+            CancelDrawing();
+            return;
+        }
+        else
+        {
+            currentPoint = lastValidPoint;
+        }
+
         Vector2 delta = currentPoint - strokeStartPoint;
-        float targetLength = Mathf.Min(delta.magnitude, lineResource.LineUnitLength);
+        float targetLength = Mathf.Min(
+            delta.magnitude,
+            lineResource.LineUnitLength
+        );
 
         if (targetLength <= 0.0001f)
         {
@@ -131,12 +160,14 @@ public class WorldLineDrawer : MonoBehaviour
             ShrinkStrokeTo(targetLength);
             return;
         }
-        else
-        {
-            currentPoint = lastValidPoint;
-        }
 
         strokeLength = targetLength;
+        Vector2 endPoint = strokeStartPoint + strokeDirection * strokeLength;
+        if (strokePoints.Count == 0 ||
+            Vector2.Distance(strokePoints[strokePoints.Count - 1], endPoint) > 0.01f)
+        {
+            strokePoints.Add(endPoint);
+        }
         UpdateActiveSegment();
     }
 
@@ -205,7 +236,9 @@ public class WorldLineDrawer : MonoBehaviour
         }
 
         Vector2 endPoint = strokeStartPoint + strokeDirection * strokeLength;
-        activePlatform.Configure(strokeStartPoint, endPoint);
+        activePlatform.Configure(strokePoints.Count >= 2
+            ? strokePoints
+            : new List<Vector2> { strokeStartPoint, endPoint });
     }
 
     private bool CreateActiveSegment()
@@ -216,24 +249,63 @@ public class WorldLineDrawer : MonoBehaviour
             return false;
         }
 
-        GameObject segmentObject = new GameObject(
-            $"DrawnLine_{createdSegmentCount:000}"
-        );
+        ResolveBrushTemplate();
+        GameObject segmentObject = brushTemplate != null
+            ? Instantiate(brushTemplate.gameObject, drawingSurface.PlatformRoot)
+            : new GameObject();
+        segmentObject.name = $"DrawnLine_{createdSegmentCount:000}";
         createdSegmentCount++;
 
         segmentObject.transform.SetParent(drawingSurface.PlatformRoot, false);
-        segmentObject.transform.localPosition = new Vector3(0f, 0f, lineDepth);
+        float depthSign = 1f;
+        if (drawingCamera != null)
+        {
+            Vector3 toCamera = drawingCamera.transform.position -
+                drawingSurface.transform.position;
+            depthSign = Vector3.Dot(
+                toCamera,
+                drawingSurface.transform.up
+            ) >= 0f ? 1f : -1f;
+        }
+        segmentObject.transform.localPosition = new Vector3(
+            0f,
+            Mathf.Abs(lineDepth) * depthSign,
+            0f
+        );
         segmentObject.transform.localRotation = Quaternion.identity;
         segmentObject.transform.localScale = Vector3.one;
 
         PaperLinePlatform platform =
-            segmentObject.AddComponent<PaperLinePlatform>();
+            segmentObject.GetComponent<PaperLinePlatform>();
+        if (platform == null)
+        {
+            platform = segmentObject.AddComponent<PaperLinePlatform>();
+        }
         drawnSegments.Add(segmentObject);
 
         activeSegmentObject = segmentObject;
         activePlatform = platform;
-        activeSegmentConsumedLineUnit = true;
+        activeSegmentConsumedLength = lineResource.LineUnitLength;
         return true;
+    }
+
+    private void ResolveBrushTemplate()
+    {
+        if (brushTemplate != null)
+        {
+            return;
+        }
+
+        PaperLinePlatform[] platforms =
+            FindObjectsByType<PaperLinePlatform>(FindObjectsSortMode.None);
+        foreach (PaperLinePlatform candidate in platforms)
+        {
+            if (candidate != null && candidate.name.Contains("StaticPlatform"))
+            {
+                brushTemplate = candidate;
+                return;
+            }
+        }
     }
 
     private void ShrinkStrokeTo(float targetLength)
@@ -244,6 +316,9 @@ public class WorldLineDrawer : MonoBehaviour
         }
 
         strokeLength = Mathf.Max(0f, targetLength);
+        strokePoints.Clear();
+        strokePoints.Add(strokeStartPoint);
+        strokePoints.Add(strokeStartPoint + strokeDirection * strokeLength);
 
         if (strokeLength < minimumSegmentLength)
         {
@@ -268,7 +343,7 @@ public class WorldLineDrawer : MonoBehaviour
         createdSegmentCount = 0;
         activeSegmentObject = null;
         activePlatform = null;
-        activeSegmentConsumedLineUnit = false;
+        activeSegmentConsumedLength = 0f;
         strokeLength = 0f;
 
         if (lineResource != null)
@@ -310,7 +385,7 @@ public class WorldLineDrawer : MonoBehaviour
         drawingSurface = null;
         activeSegmentObject = null;
         activePlatform = null;
-        activeSegmentConsumedLineUnit = false;
+        activeSegmentConsumedLength = 0f;
         strokeLength = 0f;
     }
 
@@ -321,7 +396,7 @@ public class WorldLineDrawer : MonoBehaviour
             return;
         }
 
-        if (restoreLineUnit && activeSegmentConsumedLineUnit &&
+        if (restoreLineUnit && activeSegmentConsumedLength > 0f &&
             lineResource != null)
         {
             lineResource.RestoreLineUnit();
@@ -331,6 +406,6 @@ public class WorldLineDrawer : MonoBehaviour
         Destroy(activeSegmentObject);
         activeSegmentObject = null;
         activePlatform = null;
-        activeSegmentConsumedLineUnit = false;
+        activeSegmentConsumedLength = 0f;
     }
 }

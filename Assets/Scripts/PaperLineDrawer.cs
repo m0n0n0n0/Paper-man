@@ -13,22 +13,34 @@ public class PaperLineDrawer : MonoBehaviour
     [SerializeField] private PaperLinePlatform brushTemplate;
     [SerializeField] private Camera drawingCamera;
     [SerializeField] private float lineDepth = -0.03f;
-    [SerializeField] private Color drawnLineColor = Color.white;
+    [SerializeField] private float lineWidth = 0.04f;
     [SerializeField] private bool allowDebugReset = true;
+
+    [Header("Audio")]
+    [SerializeField] private AudioClip drawingLoopClip;
+    [SerializeField, Range(0f, 1f)] private float drawingVolume = 1f;
 
     private readonly List<GameObject> drawnSegments = new List<GameObject>();
     private readonly List<Vector2> strokePoints = new List<Vector2>();
     private Transform drawingSurface;
-    private GameObject activeSegmentObject;
+    private PaperDrawableSurface drawableSurface;
+    private GameObject activeObject;
     private PaperLinePlatform activePlatform;
-    private Vector2 strokeStartPoint;
-    private Vector2 strokeDirection = Vector2.right;
+    private Vector2 startPoint;
+    private Vector2 currentPoint;
+    private Vector2 lastSamplePoint;
     private float strokeLength;
-    private bool activeSegmentConsumedLineUnit;
-    private bool isDrawing;
+    private float strokeMaximumLength;
+    private bool drawing;
+    private AudioSource drawingAudioSource;
 
     private void Awake()
     {
+        drawingAudioSource = gameObject.AddComponent<AudioSource>();
+        drawingAudioSource.playOnAwake = false;
+        drawingAudioSource.loop = true;
+        drawingAudioSource.spatialBlend = 0f;
+
         if (paperMover == null)
         {
             paperMover = GetComponent<PaperPlaneMover>();
@@ -45,18 +57,22 @@ public class PaperLineDrawer : MonoBehaviour
         if (allowDebugReset && Keyboard.current != null &&
             Keyboard.current.rKey.wasPressedThisFrame)
         {
-            ClearDrawnLinesAndRefill();
+            ClearAndRefill();
         }
 
-        if (paperMover == null || !paperMover.InputEnabled || Mouse.current == null)
+        if (paperMover == null || Mouse.current == null ||
+            !paperMover.InputEnabled)
         {
             CancelDrawing();
             return;
         }
 
-        if (Keyboard.current != null && Keyboard.current.qKey.wasPressedThisFrame)
+        ResolveCamera();
+
+        if (drawing && Mouse.current.rightButton.wasPressedThisFrame)
         {
-            lineResource?.CutNextBodyPart();
+            CancelDrawing();
+            return;
         }
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
@@ -77,31 +93,16 @@ public class PaperLineDrawer : MonoBehaviour
 
     private void BeginDrawing()
     {
-        drawableSurface = transform.parent != null
-            ? transform.parent.GetComponent<PaperDrawableSurface>()
+        Transform activeSurface = paperMover != null
+            ? paperMover.ActiveSurface
+            : null;
+        drawableSurface = activeSurface != null
+            ? activeSurface.GetComponent<PaperDrawableSurface>()
             : null;
         drawingSurface = drawableSurface != null
             ? drawableSurface.SurfaceFrame
             : null;
         if (drawingSurface == null ||
-            !TryGetSurfacePoint(drawingSurface, out Vector2 drawPoint))
-        {
-            CancelDrawing();
-            return;
-        }
-
-        strokeStartPoint = drawPoint;
-        strokeDirection = Vector2.right;
-        strokeLength = 0f;
-        activeSegmentObject = null;
-        activePlatform = null;
-        activeSegmentConsumedLineUnit = false;
-        isDrawing = true;
-    }
-
-    private void ContinueDrawing()
-    {
-        if (drawingSurface == null || transform.parent != drawingSurface ||
             lineResource == null ||
             !lineResource.CanDraw ||
             !TryGetSurfacePoint(out startPoint))
@@ -110,25 +111,22 @@ public class PaperLineDrawer : MonoBehaviour
             return;
         }
 
-        Vector2 delta = currentPoint - strokeStartPoint;
-        float targetLength = Mathf.Min(delta.magnitude, lineResource.LineUnitLength);
-
-        if (targetLength <= 0.0001f)
+        currentPoint = startPoint;
+        lastSamplePoint = startPoint;
+        strokeLength = 0f;
+        strokeMaximumLength = lineResource.CurrentLength;
+        strokePoints.Clear();
+        strokePoints.Add(startPoint);
+        drawing = lineResource.BeginLengthPreview();
+        if (!drawing)
         {
-            ShrinkStrokeTo(0f);
+            CancelDrawing();
             return;
         }
 
-        strokeDirection = delta.normalized;
-
-        if (targetLength < strokeLength)
-        {
-            ShrinkStrokeTo(targetLength);
-            return;
-        }
-
-        strokeLength = targetLength;
-        UpdateActiveSegment();
+        CreatePreviewObject();
+        UpdatePreview();
+        StartDrawingAudio();
     }
 
     private void UpdatePreview()
@@ -139,8 +137,16 @@ public class PaperLineDrawer : MonoBehaviour
             return;
         }
 
-        Ray ray = drawingCamera.ScreenPointToRay(
-            GetDrawScreenPosition()
+        Vector2 delta = currentPoint - lastSamplePoint;
+        float distance = delta.magnitude;
+        if (distance < 0.0001f)
+        {
+            return;
+        }
+
+        float remainingLength = Mathf.Max(
+            0f,
+            strokeMaximumLength - strokeLength
         );
         float acceptedDistance = Mathf.Min(distance, remainingLength);
         if (acceptedDistance <= 0f)
@@ -158,71 +164,21 @@ public class PaperLineDrawer : MonoBehaviour
         lineResource.PreviewConsumeLength(strokeLength);
     }
 
-    private void UpdateActiveSegment()
+    private void CommitDrawing()
     {
-        if (strokeLength < minimumSegmentLength)
+        if (activePlatform == null || strokeLength <= 0.0001f ||
+            lineResource == null)
         {
+            CancelDrawing();
             return;
         }
 
-        if (activePlatform == null)
-        {
-            if (!CreateActiveSegment())
-            {
-                return;
-            }
-        }
-
-        Vector2 endPoint = strokeStartPoint + strokeDirection * strokeLength;
-        activePlatform.Configure(strokeStartPoint, endPoint);
-        activePlatform.SetLineColor(drawnLineColor);
-    }
-
-    private bool CreateActiveSegment()
-    {
-        if (drawingSurface == null || lineResource == null ||
-            !lineResource.TryConsumeLineUnit())
-        {
-            return false;
-        }
-
-        GameObject segmentObject = new GameObject(
-            $"DrawnLine_{createdSegmentCount:000}"
-        );
-        createdSegmentCount++;
-
-        segmentObject.transform.SetParent(drawingSurface, false);
-        segmentObject.transform.localPosition = new Vector3(0f, 0f, lineDepth);
-        segmentObject.transform.localRotation = Quaternion.identity;
-        segmentObject.transform.localScale = Vector3.one;
-
-        PaperLinePlatform platform =
-            segmentObject.AddComponent<PaperLinePlatform>();
-        platform.SetLineColor(drawnLineColor);
-        drawnSegments.Add(segmentObject);
-
-        activeSegmentObject = segmentObject;
-        activePlatform = platform;
-        activeSegmentConsumedLineUnit = true;
-        return true;
-    }
-
-    private void ShrinkStrokeTo(float targetLength)
-    {
-        if (targetLength >= strokeLength)
-        {
-            return;
-        }
-
-        strokeLength = Mathf.Max(0f, targetLength);
-
-        if (strokeLength < minimumSegmentLength)
-        {
-            DestroyActiveSegment(true);
-            return;
-        }
-
-        UpdateActiveSegment();
+        lineResource.CommitLengthPreview();
+        drawing = false;
+        drawingSurface = null;
+        activeObject = null;
+        activePlatform = null;
+        StopDrawingAudio();
     }
 
     private void CreatePreviewObject()
@@ -352,6 +308,35 @@ public class PaperLineDrawer : MonoBehaviour
         drawingSurface = null;
         drawableSurface = null;
         drawing = false;
+        StopDrawingAudio();
+    }
+
+    private void StartDrawingAudio()
+    {
+        if (drawingLoopClip == null)
+        {
+            return;
+        }
+
+        drawingAudioSource.clip = drawingLoopClip;
+        drawingAudioSource.volume = drawingVolume;
+        if (!drawingAudioSource.isPlaying)
+        {
+            drawingAudioSource.Play();
+        }
+    }
+
+    private void StopDrawingAudio()
+    {
+        if (drawingAudioSource != null && drawingAudioSource.isPlaying)
+        {
+            drawingAudioSource.Stop();
+        }
+    }
+
+    private void OnDisable()
+    {
+        CancelDrawing();
     }
 
     private void ClearAndRefill()
@@ -365,67 +350,8 @@ public class PaperLineDrawer : MonoBehaviour
         }
 
         drawnSegments.Clear();
-        createdSegmentCount = 0;
-        activeSegmentObject = null;
-        activePlatform = null;
-        activeSegmentConsumedLineUnit = false;
-        strokeLength = 0f;
-
-        if (lineResource != null)
-        {
-            lineResource.Refill();
-        }
-
-        if (paperMover != null)
-        {
-            paperMover.ResetToCheckpoint();
-        }
-
         CancelDrawing();
-    }
-
-    private void CancelDrawing()
-    {
-        if (strokeLength < minimumSegmentLength)
-        {
-            DestroyActiveSegment(true);
-        }
-
-        isDrawing = false;
-        drawingSurface = null;
-        activeSegmentObject = null;
-        activePlatform = null;
-        activeSegmentConsumedLineUnit = false;
-        strokeLength = 0f;
-    }
-
-    private Vector2 GetDrawScreenPosition()
-    {
-        if (Cursor.lockState == CursorLockMode.Locked)
-        {
-            return new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
-        }
-
-        return Mouse.current.position.ReadValue();
-    }
-
-    private void DestroyActiveSegment(bool restoreLineUnit)
-    {
-        if (activeSegmentObject == null)
-        {
-            return;
-        }
-
-        if (restoreLineUnit && activeSegmentConsumedLineUnit &&
-            lineResource != null)
-        {
-            lineResource.RestoreLineUnit();
-        }
-
-        drawnSegments.Remove(activeSegmentObject);
-        Destroy(activeSegmentObject);
-        activeSegmentObject = null;
-        activePlatform = null;
-        activeSegmentConsumedLineUnit = false;
+        lineResource?.Refill();
+        paperMover?.ResetToCheckpoint();
     }
 }

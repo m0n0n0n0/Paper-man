@@ -10,6 +10,9 @@ public class PaperLinePlatform : MonoBehaviour
     [SerializeField] private float lineWidth = 0.04f;
 
     private LineRenderer lineRenderer;
+    private readonly List<Vector2> runtimePoints = new List<Vector2>();
+    private Transform supportSpaceOverride;
+    private bool runtimePathConfigured;
     private static Material fallbackMaterial;
 
     private void Awake()
@@ -38,6 +41,21 @@ public class PaperLinePlatform : MonoBehaviour
         {
             runtimePoints[runtimePoints.Count - 1] = end;
         }
+        RefreshRenderer();
+    }
+
+    public void Configure(IList<Vector2> points)
+    {
+        if (points == null || points.Count < 2)
+        {
+            return;
+        }
+
+        runtimePoints.Clear();
+        runtimePoints.AddRange(points);
+        runtimePathConfigured = true;
+        startPoint = runtimePoints[0];
+        endPoint = runtimePoints[runtimePoints.Count - 1];
         RefreshRenderer();
     }
 
@@ -75,6 +93,28 @@ public class PaperLinePlatform : MonoBehaviour
         return true;
     }
 
+    public bool TryGetSupportAtX(
+        float surfaceLocalX,
+        float referenceHeight,
+        out float height,
+        out float slopeAngle,
+        out float downhillDirection)
+    {
+        return TryGetSurfaceAtX(
+            surfaceLocalX,
+            referenceHeight,
+            out height,
+            out slopeAngle,
+            out downhillDirection
+        ) && AddSupportThickness(ref height);
+    }
+
+    private bool AddSupportThickness(ref float height)
+    {
+        height += lineWidth * 0.5f;
+        return true;
+    }
+
     public bool TryGetCeilingHeightAtX(float surfaceLocalX, out float height)
     {
         if (!TryGetHeightAtX(surfaceLocalX, out height))
@@ -98,6 +138,22 @@ public class PaperLinePlatform : MonoBehaviour
 
     private bool TryGetSurfaceAtX(
         float surfaceLocalX,
+        out float height,
+        out float slopeAngle,
+        out float downhillDirection)
+    {
+        return TryGetSurfaceAtX(
+            surfaceLocalX,
+            float.NaN,
+            out height,
+            out slopeAngle,
+            out downhillDirection
+        );
+    }
+
+    private bool TryGetSurfaceAtX(
+        float surfaceLocalX,
+        float referenceHeight,
         out float height,
         out float slopeAngle,
         out float downhillDirection)
@@ -150,19 +206,7 @@ public class PaperLinePlatform : MonoBehaviour
             found = true;
         }
 
-        float t = (surfaceLocalX - start.x) / deltaX;
-
-        if (t < 0f || t > 1f)
-        {
-            return false;
-        }
-
-        height = Mathf.Lerp(start.y, end.y, t);
-        slopeAngle = Mathf.Abs(
-            Mathf.Atan2(end.y - start.y, deltaX) * Mathf.Rad2Deg
-        );
-        downhillDirection = end.y > start.y ? -1f : 1f;
-        return true;
+        return found;
     }
 
     private Vector2 ToSurfacePoint(Vector2 lineLocalPoint)
@@ -252,11 +296,76 @@ public class PaperLinePlatform : MonoBehaviour
         lineRenderer.endColor = Color.black;
     }
 
+    private List<Vector2> GetSurfacePoints()
+    {
+        if (runtimePoints.Count >= 2)
+        {
+            List<Vector2> points = new List<Vector2>(runtimePoints.Count);
+            for (int index = 0; index < runtimePoints.Count; index++)
+            {
+                points.Add(ToSurfacePoint(runtimePoints[index]));
+            }
+            return points;
+        }
+
+        return new List<Vector2>
+        {
+            ToSurfacePoint(startPoint),
+            ToSurfacePoint(endPoint)
+        };
+    }
+
+    private void LoadAuthoredRoute()
+    {
+        runtimePathConfigured = false;
+        if (routePoints == null || routePoints.Length < 2)
+        {
+            return;
+        }
+
+        runtimePoints.Clear();
+        runtimePoints.AddRange(routePoints);
+        startPoint = routePoints[0];
+        endPoint = routePoints[routePoints.Length - 1];
+    }
+
     public void SetLineColor(Color color)
     {
         RefreshRenderer();
         lineRenderer.startColor = color;
         lineRenderer.endColor = color;
+    }
+
+    public bool BelongsToSupportSpace(Transform supportRoot)
+    {
+        return supportRoot != null && GetSupportSpaceRoot() == supportRoot;
+    }
+
+    public void SetSupportSpace(Transform supportRoot)
+    {
+        supportSpaceOverride = supportRoot;
+    }
+
+    public bool IsRuntimePath => runtimePathConfigured;
+
+    public float AuthoredPathLength
+    {
+        get
+        {
+            Vector2 previous = startPoint;
+            float length = 0f;
+            if (routePoints != null && routePoints.Length >= 2)
+            {
+                for (int index = 0; index < routePoints.Length; index++)
+                {
+                    length += Vector2.Distance(previous, routePoints[index]);
+                    previous = routePoints[index];
+                }
+                return length;
+            }
+
+            return Vector2.Distance(startPoint, endPoint);
+        }
     }
 
     private static Material GetFallbackMaterial()

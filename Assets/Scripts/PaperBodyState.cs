@@ -17,6 +17,7 @@ public class PaperBodyState : MonoBehaviour
     [SerializeField] private GameObject armlessVisual;
     [SerializeField] private GameObject weakLegsVisual;
     [SerializeField] private GameObject headVisual;
+    [SerializeField] private bool updateLegacySpriteVisuals = true;
     [SerializeField] private float weakLegSpeedMultiplier = 0.75f;
     [SerializeField] private float weakLegJumpMultiplier = 0.5f;
     [SerializeField] private float headSpeedMultiplier = 0.5f;
@@ -87,9 +88,13 @@ public class PaperBodyState : MonoBehaviour
                 true
             );
         }
-        else
+        else if (bodyStateIndex == 3)
         {
             SetForm(Form.Head, headSpeedMultiplier, 0f, false, false);
+        }
+        else
+        {
+            SetForm(Form.Depleted, 0f, 0f, true, false);
         }
     }
 
@@ -119,6 +124,15 @@ public class PaperBodyState : MonoBehaviour
         if (completeVisual == null || armlessVisual == null ||
             weakLegsVisual == null || headVisual == null)
         {
+            return;
+        }
+
+        if (!updateLegacySpriteVisuals)
+        {
+            completeVisual.SetActive(false);
+            armlessVisual.SetActive(false);
+            weakLegsVisual.SetActive(false);
+            headVisual.SetActive(false);
             return;
         }
 

@@ -3,8 +3,10 @@ using UnityEngine;
 public class PaperSurfaceArea : MonoBehaviour
 {
     [SerializeField] private Transform spawnPoint;
+    [SerializeField] private bool rotatePaperOnEnter;
 
     public Transform SpawnPoint => spawnPoint;
+    public bool RotatePaperOnEnter => rotatePaperOnEnter;
     public bool HasDeathZone =>
         GetComponentInChildren<PaperDeathZone>(true) != null;
 
