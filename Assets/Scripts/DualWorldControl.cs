@@ -38,18 +38,6 @@ public class DualWorldControl : MonoBehaviour
 
     private void ApplyControlMode()
     {
-        if (paperCamera != null)
-        {
-            PaperCameraController paperLook =
-                paperCamera.GetComponent<PaperCameraController>();
-            if (paperLook == null)
-            {
-                paperLook = paperCamera.gameObject.AddComponent<PaperCameraController>();
-            }
-
-            paperLook.enabled = controlPaper;
-        }
-
         if (worldController != null)
         {
             worldController.enabled = !controlPaper;
@@ -65,14 +53,22 @@ public class DualWorldControl : MonoBehaviour
             paperController.SetInputEnabled(controlPaper);
         }
 
-        if (worldCamera != null)
+        // 单相机模式：共享相机始终保持激活
+        if (worldCamera == paperCamera && worldCamera != null)
         {
-            worldCamera.gameObject.SetActive(!controlPaper);
+            worldCamera.gameObject.SetActive(true);
         }
-
-        if (paperCamera != null)
+        else
         {
-            paperCamera.gameObject.SetActive(controlPaper);
+            if (worldCamera != null)
+            {
+                worldCamera.gameObject.SetActive(!controlPaper);
+            }
+
+            if (paperCamera != null)
+            {
+                paperCamera.gameObject.SetActive(controlPaper);
+            }
         }
 
         Cursor.lockState = controlPaper

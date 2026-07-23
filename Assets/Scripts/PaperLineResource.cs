@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class PaperLineResource : MonoBehaviour
 {
@@ -51,7 +51,6 @@ public class PaperLineResource : MonoBehaviour
 
     private void Awake()
     {
-        ResolveInitialPlatform();
         Refill();
     }
 

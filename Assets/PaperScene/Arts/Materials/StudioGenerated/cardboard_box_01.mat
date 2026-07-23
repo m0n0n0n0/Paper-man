@@ -32,7 +32,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: 53b58b75cdaddb44f9a37d1a002fbf09, type: 3}
+        m_Texture: {fileID: 2800000, guid: 69e1ac741f8dbf44b89a9b2670b4f466, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -56,7 +56,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
-        m_Texture: {fileID: 2800000, guid: 4327515a9e0937a4e90e9a6e8427a40b, type: 3}
+        m_Texture: {fileID: 2800000, guid: b160e28d91e55c64182768de61f8f3aa, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:

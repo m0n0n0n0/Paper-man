@@ -1,12 +1,10 @@
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 [RequireComponent(typeof(LineRenderer))]
 public class PaperLinePlatform : MonoBehaviour
 {
     [SerializeField] private Vector2 startPoint = new Vector2(-0.5f, 0f);
     [SerializeField] private Vector2 endPoint = new Vector2(0.5f, 0f);
-    [SerializeField] private Vector2[] routePoints;
     [SerializeField] private float lineWidth = 0.04f;
 
     private LineRenderer lineRenderer;
@@ -17,7 +15,6 @@ public class PaperLinePlatform : MonoBehaviour
 
     private void Awake()
     {
-        LoadAuthoredRoute();
         RefreshRenderer();
     }
 
@@ -28,19 +25,13 @@ public class PaperLinePlatform : MonoBehaviour
 
     private void OnValidate()
     {
-        LoadAuthoredRoute();
         RefreshRenderer();
     }
 
     public void Configure(Vector2 start, Vector2 end)
     {
-        runtimePathConfigured = true;
         startPoint = start;
         endPoint = end;
-        if (runtimePoints.Count >= 2)
-        {
-            runtimePoints[runtimePoints.Count - 1] = end;
-        }
         RefreshRenderer();
     }
 
@@ -167,43 +158,13 @@ public class PaperLinePlatform : MonoBehaviour
             return false;
         }
 
-        List<Vector2> points = GetSurfacePoints();
-        bool found = false;
-        float bestHeight = float.NegativeInfinity;
-        float bestDistance = float.PositiveInfinity;
-        for (int index = 0; index < points.Count - 1; index++)
+        Vector2 start = ToSurfacePoint(startPoint);
+        Vector2 end = ToSurfacePoint(endPoint);
+        float deltaX = end.x - start.x;
+
+        if (Mathf.Abs(deltaX) < 0.0001f)
         {
-            Vector2 start = points[index];
-            Vector2 end = points[index + 1];
-            float deltaX = end.x - start.x;
-            if (Mathf.Abs(deltaX) < 0.0001f)
-            {
-                continue;
-            }
-
-            float t = (surfaceLocalX - start.x) / deltaX;
-            if (t < 0f || t > 1f)
-            {
-                continue;
-            }
-
-            float candidateHeight = Mathf.Lerp(start.y, end.y, t);
-            float candidateDistance = float.IsNaN(referenceHeight)
-                ? -candidateHeight
-                : Mathf.Abs(candidateHeight - referenceHeight);
-            if (found && candidateDistance > bestDistance)
-            {
-                continue;
-            }
-
-            bestDistance = candidateDistance;
-            bestHeight = candidateHeight;
-            height = candidateHeight;
-            slopeAngle = Mathf.Abs(
-                Mathf.Atan2(end.y - start.y, deltaX) * Mathf.Rad2Deg
-            );
-            downhillDirection = end.y > start.y ? -1f : 1f;
-            found = true;
+            return false;
         }
 
         return found;
@@ -212,49 +173,10 @@ public class PaperLinePlatform : MonoBehaviour
     private Vector2 ToSurfacePoint(Vector2 lineLocalPoint)
     {
         Vector3 worldPoint = transform.TransformPoint(
-            new Vector3(lineLocalPoint.x, 0f, lineLocalPoint.y)
+            new Vector3(lineLocalPoint.x, lineLocalPoint.y, 0f)
         );
-        Transform supportRoot = GetSupportSpaceRoot();
-        if (supportRoot == null)
-        {
-            return lineLocalPoint;
-        }
-
-        Vector3 surfacePoint = supportRoot.InverseTransformPoint(worldPoint);
-        return new Vector2(surfacePoint.x, surfacePoint.z);
-    }
-
-    private Transform GetSupportSpaceRoot()
-    {
-        if (supportSpaceOverride != null)
-        {
-            return supportSpaceOverride;
-        }
-
-        PaperPhysicsSpace physicsSpace =
-            GetComponentInParent<PaperPhysicsSpace>();
-        if (physicsSpace != null)
-        {
-            return physicsSpace.transform;
-        }
-
-        if (transform.parent == null)
-        {
-            return null;
-        }
-
-        if (transform.parent.GetComponent<PaperDrawableSurface>() != null)
-        {
-            return transform.parent;
-        }
-
-        if (transform.parent.parent != null &&
-            transform.parent.parent.GetComponent<PaperDrawableSurface>() != null)
-        {
-            return transform.parent.parent;
-        }
-
-        return transform.parent;
+        Vector3 surfacePoint = transform.parent.InverseTransformPoint(worldPoint);
+        return new Vector2(surfacePoint.x, surfacePoint.y);
     }
 
     private void RefreshRenderer()
@@ -275,23 +197,12 @@ public class PaperLinePlatform : MonoBehaviour
         }
 
         lineRenderer.useWorldSpace = false;
-        List<Vector2> points = runtimePoints.Count >= 2
-            ? runtimePoints
-            : new List<Vector2> { startPoint, endPoint };
-        lineRenderer.positionCount = points.Count;
-        for (int index = 0; index < points.Count; index++)
-        {
-            lineRenderer.SetPosition(
-                index,
-                new Vector3(points[index].x, 0f, points[index].y)
-            );
-        }
+        lineRenderer.positionCount = 2;
+        lineRenderer.SetPosition(0, new Vector3(startPoint.x, startPoint.y, 0f));
+        lineRenderer.SetPosition(1, new Vector3(endPoint.x, endPoint.y, 0f));
         lineRenderer.startWidth = lineWidth;
         lineRenderer.endWidth = lineWidth;
         lineRenderer.numCapVertices = 4;
-        lineRenderer.sortingOrder = 100;
-        lineRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        lineRenderer.receiveShadows = false;
         lineRenderer.startColor = Color.black;
         lineRenderer.endColor = Color.black;
     }
@@ -394,8 +305,8 @@ public class PaperLinePlatform : MonoBehaviour
     {
         Gizmos.color = Color.black;
         Gizmos.DrawLine(
-            transform.TransformPoint(new Vector3(startPoint.x, 0f, startPoint.y)),
-            transform.TransformPoint(new Vector3(endPoint.x, 0f, endPoint.y))
+            transform.TransformPoint(new Vector3(startPoint.x, startPoint.y, 0f)),
+            transform.TransformPoint(new Vector3(endPoint.x, endPoint.y, 0f))
         );
     }
 }

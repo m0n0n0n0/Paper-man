@@ -5,7 +5,8 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
-/// 管理 Menu / Game / Pause / Settings 四种状态。
+/// 管理 StartScreen / Menu / Game / Pause / Settings 五种状态。
+/// StartScreen: 游戏启动时的开始界面，按任意键进入主菜单
 /// Menu: 监控视角 + 标题 + Start + Settings
 /// Game: 正常游玩
 /// Pause: ESC 呼出，暂停菜单（无标题，Settings + Return to Main Menu）
@@ -13,13 +14,15 @@ using UnityEngine.UI;
 /// </summary>
 public class MainMenuController : MonoBehaviour
 {
-    private enum State { Menu, Game, Pause, Settings }
+    private enum State { StartScreen, Menu, Game, Pause, Settings }
 
     [Header("Camera")]
     [SerializeField] private Camera playerCamera;
     [SerializeField] private float transitionDuration = 1.5f;
     [SerializeField] private Vector3 surveillancePosition = new Vector3(2.0f, 2.73f, 5.5f);
     [SerializeField] private Vector3 surveillanceEuler = new Vector3(20f, 210f, 0f);
+    [SerializeField] private float initialLookDownAngle = 45f;
+    [SerializeField] private float pitchTransitionDuration = 1f;
 
     [Header("Gameplay")]
     [SerializeField] private FirstPersonController3D fpsController;
@@ -38,8 +41,15 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] private Button pauseSettingsButton;
     [SerializeField] private Button returnToMenuButton;
 
+    [Header("UI - Start Screen")]
+    [SerializeField] private GameObject startScreenPanel;
+    [SerializeField] private Image startScreenImage;
+    [SerializeField] private Sprite[] startScreenSprites;
+
     [Header("UI - Settings Menu")]
     [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private Slider volumeSlider;
+    [SerializeField] private Text volumeValueText;
 
     private State currentState = State.Menu;
     private State previousState = State.Menu;
@@ -52,9 +62,30 @@ public class MainMenuController : MonoBehaviour
     private Quaternion savedCameraRotation;
     private bool hasSavedCameraState;
 
+    private Coroutine startScreenRotation;
+    private Sprite[] loadedStartSprites;
+
     private void Start()
     {
         Debug.Log("MainMenuController.Start() running");
+
+        // 初始化音量
+        float savedVolume = PlayerPrefs.GetFloat("MasterVolume", 1f);
+        AudioListener.volume = savedVolume;
+
+        // 设置音量滑块
+        if (volumeSlider != null)
+        {
+            volumeSlider.minValue = 0;
+            volumeSlider.maxValue = 10;
+            volumeSlider.wholeNumbers = true;
+            volumeSlider.value = Mathf.RoundToInt(savedVolume * 10);
+            volumeSlider.onValueChanged.AddListener(OnVolumeSliderChanged);
+
+            // 更新初始显示
+            if (volumeValueText != null)
+                volumeValueText.text = volumeSlider.value.ToString();
+        }
 
         // 必须在 EnterMenuMode() 之前调用，因为 EnterMenuMode 会 detach 相机
         EnsureCameraRefs();
@@ -139,6 +170,126 @@ public class MainMenuController : MonoBehaviour
         }
     }
 
+    // ==================== Start Screen ====================
+
+    private void EnterStartScreen()
+    {
+        Debug.Log("MMC: EnterStartScreen()");
+        currentState = State.StartScreen;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        DisableGameplay();
+
+        if (playerCamera == null)
+            playerCamera = Camera.main;
+
+        if (playerCamera != null)
+        {
+            playerCamera.transform.SetParent(null, true);
+            playerCamera.transform.position = surveillancePosition;
+            playerCamera.transform.rotation = Quaternion.Euler(surveillanceEuler);
+        }
+
+        // 设置开始界面图片：完整显示
+        if (startScreenImage != null)
+        {
+            startScreenImage.preserveAspect = true;
+        }
+
+        // 收集可用 Sprite
+        var sprites = new System.Collections.Generic.List<Sprite>();
+        if (startScreenSprites != null && startScreenSprites.Length > 0)
+        {
+            sprites.AddRange(startScreenSprites);
+        }
+        else
+        {
+            LoadStartScreenSpritesFallback();
+            sprites.AddRange(loadedStartSprites ?? new Sprite[0]);
+        }
+
+        if (sprites.Count > 0)
+        {
+            loadedStartSprites = sprites.ToArray();
+            // 初始随机选一张
+            PickRandomStartSprite();
+            // 启动每 5 秒轮换协程
+            if (startScreenRotation != null) StopCoroutine(startScreenRotation);
+            startScreenRotation = StartCoroutine(RotateStartScreenCoroutine());
+        }
+
+        if (menuCanvas != null) menuCanvas.gameObject.SetActive(true);
+        if (startScreenPanel != null) startScreenPanel.SetActive(true);
+        if (mainMenuPanel != null) mainMenuPanel.SetActive(false);
+        if (pausePanel != null) pausePanel.SetActive(false);
+        if (settingsPanel != null) settingsPanel.SetActive(false);
+    }
+
+    private void PickRandomStartSprite()
+    {
+        if (loadedStartSprites == null || loadedStartSprites.Length == 0) return;
+        if (startScreenImage == null) return;
+
+        int randomIndex = Random.Range(0, loadedStartSprites.Length);
+        startScreenImage.sprite = loadedStartSprites[randomIndex];
+        Debug.Log("MMC: Start screen sprite index=" + randomIndex);
+    }
+
+    private IEnumerator RotateStartScreenCoroutine()
+    {
+        while (currentState == State.StartScreen)
+        {
+            yield return new WaitForSeconds(5f);
+            if (currentState == State.StartScreen)
+            {
+                PickRandomStartSprite();
+            }
+        }
+    }
+
+    private void LoadStartScreenSpritesFallback()
+    {
+#if UNITY_EDITOR
+        var paths = new string[] {
+            "Assets/PaperScene/Dev/textures/Start Menu1.jpg",
+            "Assets/PaperScene/Dev/textures/Start Menu2.jpg",
+            "Assets/PaperScene/Dev/textures/Start Menu3.jpg"
+        };
+
+        var sprites = new System.Collections.Generic.List<Sprite>();
+        foreach (var path in paths)
+        {
+            var tex = UnityEditor.AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            if (tex != null)
+            {
+                var sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f));
+                sprites.Add(sprite);
+            }
+        }
+
+        if (sprites.Count > 0)
+        {
+            loadedStartSprites = sprites.ToArray();
+            Debug.Log("MMC: Fallback loaded " + loadedStartSprites.Length + " start screen sprites");
+        }
+#endif
+    }
+
+    // ==================== Volume ====================
+
+    private void OnVolumeSliderChanged(float value)
+    {
+        int intValue = Mathf.RoundToInt(value);
+        AudioListener.volume = intValue / 10f;
+        PlayerPrefs.SetFloat("MasterVolume", AudioListener.volume);
+        PlayerPrefs.Save();
+
+        if (volumeValueText != null)
+            volumeValueText.text = intValue.ToString();
+    }
+
     // ==================== Menu ====================
 
     private void EnterMenuMode()
@@ -171,6 +322,7 @@ public class MainMenuController : MonoBehaviour
         }
 
         if (menuCanvas != null) menuCanvas.gameObject.SetActive(true);
+        if (startScreenPanel != null) startScreenPanel.SetActive(false);
         if (mainMenuPanel != null) mainMenuPanel.SetActive(true);
         if (pausePanel != null) pausePanel.SetActive(false);
         if (settingsPanel != null) settingsPanel.SetActive(false);
@@ -183,6 +335,7 @@ public class MainMenuController : MonoBehaviour
 
         if (pausePanel != null) pausePanel.SetActive(false);
         if (settingsPanel != null) settingsPanel.SetActive(false);
+        if (startScreenPanel != null) startScreenPanel.SetActive(false);
         if (startButton != null) startButton.interactable = true;
 
         // 保存当前相机视角，返回游戏时恢复
@@ -255,6 +408,7 @@ public class MainMenuController : MonoBehaviour
 
         Vector3 targetPos;
         Quaternion targetRot;
+        bool doPitchTransition = !hasSavedCameraState; // 仅首次进入游戏时做俯视→平视过渡
 
         if (hasSavedCameraState)
         {
@@ -265,7 +419,8 @@ public class MainMenuController : MonoBehaviour
         else
         {
             targetPos = originalCameraParent.TransformPoint(originalLocalPosition);
-            targetRot = originalCameraParent.rotation * originalLocalRotation;
+            // 第一段过渡目标：玩家位置 + 俯视45度
+            targetRot = originalCameraParent.rotation * Quaternion.Euler(initialLookDownAngle, 0f, 0f);
         }
 
         Vector3 startPos = playerCamera.transform.position;
@@ -288,6 +443,23 @@ public class MainMenuController : MonoBehaviour
         playerCamera.transform.rotation = targetRot;
 
         playerCamera.transform.SetParent(originalCameraParent, true);
+
+        if (doPitchTransition)
+        {
+            // 第二段过渡：从俯视45度平滑过渡到平视
+            float pitchElapsed = 0f;
+            Quaternion fromPitch = Quaternion.Euler(initialLookDownAngle, 0f, 0f);
+            Quaternion toPitch = Quaternion.identity;
+            while (pitchElapsed < pitchTransitionDuration)
+            {
+                pitchElapsed += Time.deltaTime;
+                float t = Mathf.Clamp01(pitchElapsed / pitchTransitionDuration);
+                float easedT = Mathf.SmoothStep(0f, 1f, t);
+                playerCamera.transform.localRotation = Quaternion.Slerp(fromPitch, toPitch, easedT);
+                yield return null;
+            }
+            playerCamera.transform.localRotation = Quaternion.identity;
+        }
 
         // 同步 cameraPitch，避免下一帧 FirstPersonController3D 重置俯仰角
         SyncCameraPitch();
