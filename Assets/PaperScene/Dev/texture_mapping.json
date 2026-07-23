@@ -1,0 +1,505 @@
+{
+  "texture_base_path": "Assets/PaperScene/Dev/textures_Db53Ud2/textures",
+  "mapping": {
+    "binder_notebook": {
+      "albedo": "binder_notebook_diff_2k.png",
+      "normal": "binder_notebook_nor_gl_2k.png",
+      "metallic": "binder_notebook_metal_2k.png"
+    },
+    "cardboard_box_01": {
+      "albedo": "cardboard_box_01_diff_2k.png",
+      "normal": "cardboard_box_01_nor_gl_2k.png",
+      "metallic": "cardboard_box_01_rough_2k.png"
+    },
+    "cigarette_pack": {
+      "albedo": "cigarette_pack_diff_2k.png",
+      "normal": "cigarette_pack_nor_gl_2k.png",
+      "metallic": "cigarette_pack_metal_2k.png"
+    },
+    "classic_laptop": {
+      "albedo": "classic_laptop_diff_2k.png",
+      "normal": "classic_laptop_nor_gl_2k.png",
+      "metallic": "classic_laptop_metal_2k.png"
+    },
+    "classic_laptop_screen": {
+      "albedo": "插画7.png",
+      "normal": null,
+      "metallic": null
+    },
+    "fishermans_hat": {
+      "albedo": "fishermans_hat_diff_2k.png",
+      "normal": "fishermans_hat_nor_gl_2k.png",
+      "metallic": "fishermans_hat_metal_2k.png"
+    },
+    "long_life_food": {
+      "albedo": "long_life_food_diff_2k.png",
+      "normal": "long_life_food_nor_gl_2k.png",
+      "metallic": "long_life_food_metal_2k.png"
+    },
+    "mat_101.001": {
+      "albedo": "0000021A5D1A4A30.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_106.001": {
+      "albedo": "0000021A9B1A0560.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_11.009": {
+      "albedo": "000002C73176D6D0.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_111": {
+      "albedo": "e735be7212350f29f7723551f2399acb.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_111.001": {
+      "albedo": "33131c0e9eed2430f6a99e19cd1bda1c.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_12.001": {
+      "albedo": "0000021AA31DA6D0.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_120.001": {
+      "albedo": "0000021A9EDCA4A0.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_128": {
+      "albedo": "09b5b40030e3ca3d91c7de84601b6b04.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_128.001": {
+      "albedo": "8aae7185f88a41c9334b3ece4d69ad5d.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_128.002": {
+      "albedo": "669b0603c0e5849b66ae676f2778ab02.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_128.003": {
+      "albedo": "1bec5a76d48514916a4a2ceb343d5000.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_128.004": {
+      "albedo": "rocky_terrain_diff_2k.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_129.001": {
+      "albedo": "0000021A5CC2B2A0.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_130": {
+      "albedo": "0000022FB389F4E0.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_15.004": {
+      "albedo": "00000219F0F55550.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_15.009": {
+      "albedo": "000002C6E4FD7C40.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_157.001": {
+      "albedo": "0000021A9F3F4A50.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_16.009": {
+      "albedo": "000002C6D8423390.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_169.002": {
+      "albedo": "0000026D9D880120.webp",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_193": {
+      "albedo": "00000270F42A08D0.webp",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_23.009": {
+      "albedo": "000002C6E4FDC080.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_267": {
+      "albedo": "0000022FED5BDB20.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_27.002": {
+      "albedo": "0000021A9EDCFEF0.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_28.002": {
+      "albedo": "00000219F105D500.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_3.001": {
+      "albedo": "000002C7159D82A0.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_3.008": {
+      "albedo": "000002C7159D82A0.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_36.005": {
+      "albedo": "000002199B0C4BF0.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_37.003": {
+      "albedo": "0000021A9F75C2A0.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_37.004": {
+      "albedo": "0000021A9F75C2A0.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_38.004": {
+      "albedo": "0000021A9A20F540.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_41.007": {
+      "albedo": "000002C731778B70.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_42.002": {
+      "albedo": "00000219F10577A0.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_54": {
+      "albedo": "000002301D5FD4B0.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_55": {
+      "albedo": "879c694b1a404230016bb8dfc83fa750.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_56": {
+      "albedo": "97b456393b5a7354da5cab7e322f118b.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_56.001": {
+      "albedo": "437a6cabc5f593004f512ab460bce659.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_57": {
+      "albedo": "15dc8252ae61ad447d10c9287bff4925.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_58": {
+      "albedo": "插画6.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_58.001": {
+      "albedo": "76650f52f55154da53a7c4ff450037db.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_58.002": {
+      "albedo": "rocky_terrain_diff_2k.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_58.003": {
+      "albedo": "rocky_terrain_diff_2k.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_58.004": {
+      "albedo": "rocky_terrain_diff_2k.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_60": {
+      "albedo": "6fecb9a8688cd7df1cf946192990b5e9.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_60.001": {
+      "albedo": "1e16b2ed62a2563e4db7ab8d4cb35631.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_60.002": {
+      "albedo": "62d9e6bd8f4fdbd00b2182a65c2543c9.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_60.003": {
+      "albedo": "42e2b09303502d5ef8454425d73ab98f.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_60.004": {
+      "albedo": "2f1baad66bac1f29bb95d117719bc675.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_60.005": {
+      "albedo": "1786ecd917785966bc7358750d8238fd.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_60.006": {
+      "albedo": "ada3aa09ef6add4119640d32c80000cf.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_62": {
+      "albedo": "c5d0252564316a784af4cb0d92e6e44b.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_63": {
+      "albedo": "0b4cf2a5961ede10c263cd0e623802d4.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "mat_63.002": {
+      "albedo": "00000271403D10D0.webp",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_76.001": {
+      "albedo": "0000021A70AB4F50.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_9.009": {
+      "albedo": "000002C6E5007C10.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_96.001": {
+      "albedo": "0000021A9EDCB6B0.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_96.002": {
+      "albedo": "0000021A9EDCB6B0.png",
+      "normal": null,
+      "metallic": null
+    },
+    "mat_98.001": {
+      "albedo": "000001B059F201B0.webp",
+      "normal": null,
+      "metallic": null
+    },
+    "Material.008": {
+      "albedo": "os_desktopfan_01_c.texture copy.webp",
+      "normal": "os_desktopfan_01_n.texture copy.webp",
+      "metallic": null
+    },
+    "Material.011": {
+      "albedo": "gm_gbl_prop_Plastic_Tub_c.texture copy.webp",
+      "normal": "gm_gbl_prop_Plastic_Tub_n.texture copy.webp",
+      "metallic": null
+    },
+    "plastic trim.003": {
+      "albedo": "cp_plastic_trim_01_g.texture copy.webp",
+      "normal": "cp_plastic_trim_01_n.texture copy.webp",
+      "metallic": null
+    },
+    "polished wood trim": {
+      "albedo": "miles_mo_polished_wood_trim_01_g.texture.webp",
+      "normal": "miles_mo_polished_wood_trim_01_n.texture.webp",
+      "metallic": null
+    },
+    "polished wood trim.001": {
+      "albedo": "miles_mo_polished_wood_trim_01_g.texture.webp",
+      "normal": "miles_mo_polished_wood_trim_01_n.texture.webp",
+      "metallic": null
+    },
+    "polished wood trim.002": {
+      "albedo": "miles_mo_polished_wood_trim_01_g.texture.webp",
+      "normal": "miles_mo_polished_wood_trim_01_n.texture.webp",
+      "metallic": null
+    },
+    "polished wood trim.003": {
+      "albedo": "miles_mo_polished_wood_trim_01_g.texture.webp",
+      "normal": "miles_mo_polished_wood_trim_01_n.texture.webp",
+      "metallic": null
+    },
+    "shiny metal trim": {
+      "albedo": "jn_shiny_metal_trim_01_n.texture copy.webp",
+      "normal": "jn_shiny_metal_trim_01_n.texture copy.webp",
+      "metallic": "jn_shiny_metal_trim_01_g.texture copy.webp"
+    },
+    "shiny metal trim.001": {
+      "albedo": "jn_shiny_metal_trim_01_n.texture copy.webp",
+      "normal": "jn_shiny_metal_trim_01_n.texture copy.webp",
+      "metallic": "jn_shiny_metal_trim_01_g.texture copy.webp"
+    },
+    "sm_0.011": {
+      "albedo": "os_officechairs_01_c.texture copy.webp",
+      "normal": "os_officechairs_01_n.texture copy.webp",
+      "metallic": null
+    },
+    "sm_13.001": {
+      "albedo": "mj_apt_calendar_c.texture.webp",
+      "normal": null,
+      "metallic": null
+    },
+    "sm_21": {
+      "albedo": "os_chinese_takeout_01_c.texture copy.webp",
+      "normal": "os_chinese_takeout_01_n.texture copy.webp",
+      "metallic": null
+    },
+    "sm_21.001": {
+      "albedo": "os_chinese_takeout_01_c.texture copy.webp",
+      "normal": "os_chinese_takeout_01_n.texture copy.webp",
+      "metallic": null
+    },
+    "sm_345": {
+      "albedo": "cine_prop_mjlaptop_g.texture copy.webp",
+      "normal": "cine_prop_mjlaptop_16b_n.texture copy.webp",
+      "metallic": null
+    },
+    "sm_574": {
+      "albedo": "os_pizzaboxes_01_c.texture copy.webp",
+      "normal": null,
+      "metallic": null
+    },
+    "sm_610": {
+      "albedo": "os_clothing_folded_c.texture copy.webp",
+      "normal": "os_clothing_folded_n.texture copy.webp",
+      "metallic": null
+    },
+    "tape": {
+      "albedo": "jk_gbl_prop_tape_01_c.texture copy.webp",
+      "normal": "jk_gbl_prop_tape_01_n.texture copy.webp",
+      "metallic": null
+    },
+    "wall_clock": {
+      "albedo": "wall_clock_diff_2k.png",
+      "normal": "wall_clock_nor_gl_2k.png",
+      "metallic": "wall_clock_metal_2k.png"
+    },
+    "wall_clock_glass": {
+      "albedo": "wall_clock_glass_rough_2k.png",
+      "normal": null,
+      "metallic": "wall_clock_glass_rough_2k.png"
+    },
+    "wood trim chestnut": {
+      "albedo": "000001E28AA16350.webp",
+      "normal": null,
+      "metallic": null
+    },
+    "插画9": {
+      "albedo": "插画9.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "木地板": {
+      "albedo": "laminate_floor_03_diff_2k.png",
+      "normal": "laminate_floor_03_nor_gl_2k.png",
+      "metallic": "laminate_floor_03_rough_2k.png"
+    },
+    "木柜板": {
+      "albedo": "oak_veneer_01_diff_2k.png",
+      "normal": "oak_veneer_01_nor_gl_2k.png",
+      "metallic": "oak_veneer_01_rough_2k.png"
+    },
+    "材质": {
+      "albedo": "flour_diff_2k.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "材质.001": {
+      "albedo": "gingham_check_diff_2k.png",
+      "normal": "gingham_check_nor_gl_2k.png",
+      "metallic": "gingham_check_metal_2k.png"
+    },
+    "材质.002": {
+      "albedo": "poly_wool_herringbone_diff_2k.png",
+      "normal": "poly_wool_herringbone_nor_gl_2k.png",
+      "metallic": "poly_wool_herringbone_metal_2k.png"
+    },
+    "材质.003": {
+      "albedo": "curly_teddy_checkered_diff_2k.png",
+      "normal": "curly_teddy_checkered_nor_gl_2k.png",
+      "metallic": "curly_teddy_checkered_metal_2k.png"
+    },
+    "材质.004": {
+      "albedo": "b24c825528c1fd67c5ab0f78272b10a8.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "材质.005": {
+      "albedo": "flour_rough_2k.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "材质.006": {
+      "albedo": "e0c2e5570309fffffacdcf5b182c2f3f.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "材质.007": {
+      "albedo": "be6abb8e942e43594af39263a2825e4b.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "材质.008": {
+      "albedo": "hessian_380_diff_2k.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "材质.009": {
+      "albedo": "rocky_terrain_diff_2k.png",
+      "normal": "flour_nor_gl_2k.png",
+      "metallic": "flour_rough_2k.png"
+    },
+    "水泥墙": {
+      "albedo": "moon_01_diff_2k.png",
+      "normal": "moon_01_nor_gl_2k.png",
+      "metallic": "moon_01_rough_2k.png"
+    },
+    "灰色亚麻布": {
+      "albedo": "jogging_melange_diff_2k.png",
+      "normal": "jogging_melange_nor_gl_2k.png",
+      "metallic": "jogging_melange_metal_2k.png"
+    },
+    "铁杆1": {
+      "albedo": "concrete_floor_damaged_01_diff_2k.png",
+      "normal": "concrete_floor_damaged_01_nor_gl_2k.png",
+      "metallic": "concrete_floor_damaged_01_rough_2k.png"
+    }
+  }
+}

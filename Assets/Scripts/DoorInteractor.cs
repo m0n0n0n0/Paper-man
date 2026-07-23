@@ -6,6 +6,7 @@ public class DoorInteractor : MonoBehaviour
     [SerializeField] private Camera interactionCamera;
     [SerializeField] private float interactionDistance = 2.5f;
     [SerializeField] private LayerMask interactionMask = ~0;
+    [SerializeField] private InteractionFeedback feedback;
 
     private void Awake()
     {
@@ -40,9 +41,21 @@ public class DoorInteractor : MonoBehaviour
 
         HingedDoor door = hit.collider.GetComponentInParent<HingedDoor>();
 
-        if (door != null)
+        if (door == null)
         {
-            door.Toggle();
+            return;
         }
+
+        if (door.IsLocked)
+        {
+            if (feedback != null)
+            {
+                feedback.Show("门被锁住了");
+            }
+
+            return;
+        }
+
+        door.Toggle();
     }
 }

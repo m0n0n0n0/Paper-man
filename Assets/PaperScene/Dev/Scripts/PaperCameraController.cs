@@ -28,6 +28,13 @@ public class PaperCameraController : MonoBehaviour
         if (fpsController == null) fpsController = FindObjectOfType<FirstPersonController3D>();
     }
 
+    private void OnEnable()
+    {
+        // 重新启用时同步状态，避免误触发镜头过渡
+        if (paperMover != null)
+            wasPaperMode = paperMover.InputEnabled;
+    }
+
     private void LateUpdate()
     {
         if (paperMover == null) return;

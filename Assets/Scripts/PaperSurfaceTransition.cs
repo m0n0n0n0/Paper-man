@@ -29,6 +29,11 @@ public class PaperSurfaceTransition : MonoBehaviour
             paperMover = GetComponent<PaperPlaneMover>();
         }
 
+        SynchronizeCurrentSurfaceFromParent();
+    }
+
+    private void SynchronizeCurrentSurfaceFromParent()
+    {
         if (transform.parent == rightSurface)
         {
             currentSurface = SurfaceSide.Right;
@@ -41,6 +46,11 @@ public class PaperSurfaceTransition : MonoBehaviour
 
     private void Update()
     {
+        if (!isTransitioning)
+        {
+            SynchronizeCurrentSurfaceFromParent();
+        }
+
         if (isTransitioning ||
             paperMover == null ||
             !paperMover.InputEnabled ||

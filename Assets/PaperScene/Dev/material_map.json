@@ -1,0 +1,2264 @@
+[
+  {
+    "name": "binder_notebook",
+    "textures": [
+      {
+        "image_name": "binder_notebook_diff.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\旧笔记本\\textures\\binder_notebook_diff_2k.jpg",
+        "basename": "binder_notebook_diff_2k.jpg"
+      },
+      {
+        "image_name": "binder_notebook_metal.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\旧笔记本\\textures\\binder_notebook_metal_2k.exr",
+        "basename": "binder_notebook_metal_2k.exr"
+      },
+      {
+        "image_name": "binder_notebook_rough.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\旧笔记本\\textures\\binder_notebook_rough_2k.exr",
+        "basename": "binder_notebook_rough_2k.exr"
+      },
+      {
+        "image_name": "binder_notebook_nor_gl.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\旧笔记本\\textures\\binder_notebook_nor_gl_2k.exr",
+        "basename": "binder_notebook_nor_gl_2k.exr"
+      }
+    ]
+  },
+  {
+    "name": "cardboard_box_01",
+    "textures": [
+      {
+        "image_name": "cardboard_box_01_diff.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\破旧纸箱\\textures\\cardboard_box_01_diff_2k.jpg",
+        "basename": "cardboard_box_01_diff_2k.jpg"
+      },
+      {
+        "image_name": "cardboard_box_01_rough.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\破旧纸箱\\textures\\cardboard_box_01_rough_2k.exr",
+        "basename": "cardboard_box_01_rough_2k.exr"
+      },
+      {
+        "image_name": "cardboard_box_01_nor_gl.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\破旧纸箱\\textures\\cardboard_box_01_nor_gl_2k.exr",
+        "basename": "cardboard_box_01_nor_gl_2k.exr"
+      }
+    ]
+  },
+  {
+    "name": "cigarette_pack",
+    "textures": [
+      {
+        "image_name": "cigarette_pack_diff.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\香烟盒\\textures\\cigarette_pack_diff_2k.jpg",
+        "basename": "cigarette_pack_diff_2k.jpg"
+      },
+      {
+        "image_name": "cigarette_pack_metal.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\香烟盒\\textures\\cigarette_pack_metal_2k.exr",
+        "basename": "cigarette_pack_metal_2k.exr"
+      },
+      {
+        "image_name": "cigarette_pack_rough.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\香烟盒\\textures\\cigarette_pack_rough_2k.exr",
+        "basename": "cigarette_pack_rough_2k.exr"
+      },
+      {
+        "image_name": "cigarette_pack_nor_gl.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\香烟盒\\textures\\cigarette_pack_nor_gl_2k.exr",
+        "basename": "cigarette_pack_nor_gl_2k.exr"
+      }
+    ]
+  },
+  {
+    "name": "classic_laptop",
+    "textures": [
+      {
+        "image_name": "classic_laptop_diff.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\老电脑\\textures\\classic_laptop_diff_2k.jpg",
+        "basename": "classic_laptop_diff_2k.jpg"
+      },
+      {
+        "image_name": "classic_laptop_metal.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\老电脑\\textures\\classic_laptop_metal_2k.exr",
+        "basename": "classic_laptop_metal_2k.exr"
+      },
+      {
+        "image_name": "classic_laptop_rough.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\老电脑\\textures\\classic_laptop_rough_2k.exr",
+        "basename": "classic_laptop_rough_2k.exr"
+      },
+      {
+        "image_name": "classic_laptop_nor_gl.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\老电脑\\textures\\classic_laptop_nor_gl_2k.exr",
+        "basename": "classic_laptop_nor_gl_2k.exr"
+      }
+    ]
+  },
+  {
+    "name": "classic_laptop_screen",
+    "textures": [
+      {
+        "image_name": "插画7.png",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\关卡贴图素材\\插画7.png",
+        "basename": "插画7.png"
+      }
+    ]
+  },
+  {
+    "name": "Dots Stroke",
+    "textures": []
+  },
+  {
+    "name": "fishermans_hat",
+    "textures": [
+      {
+        "image_name": "fishermans_hat_diff.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\米色渔夫帽\\textures\\fishermans_hat_diff_2k.jpg",
+        "basename": "fishermans_hat_diff_2k.jpg"
+      },
+      {
+        "image_name": "fishermans_hat_metal.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\米色渔夫帽\\textures\\fishermans_hat_metal_2k.exr",
+        "basename": "fishermans_hat_metal_2k.exr"
+      },
+      {
+        "image_name": "fishermans_hat_rough.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\米色渔夫帽\\textures\\fishermans_hat_rough_2k.exr",
+        "basename": "fishermans_hat_rough_2k.exr"
+      },
+      {
+        "image_name": "fishermans_hat_nor_gl.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\米色渔夫帽\\textures\\fishermans_hat_nor_gl_2k.exr",
+        "basename": "fishermans_hat_nor_gl_2k.exr"
+      }
+    ]
+  },
+  {
+    "name": "glass",
+    "textures": []
+  },
+  {
+    "name": "long_life_food",
+    "textures": [
+      {
+        "image_name": "long_life_food_diff.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\食品\\textures\\long_life_food_diff_2k.jpg",
+        "basename": "long_life_food_diff_2k.jpg"
+      },
+      {
+        "image_name": "long_life_food_metal.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\食品\\textures\\long_life_food_metal_2k.exr",
+        "basename": "long_life_food_metal_2k.exr"
+      },
+      {
+        "image_name": "long_life_food_rough.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\食品\\textures\\long_life_food_rough_2k.exr",
+        "basename": "long_life_food_rough_2k.exr"
+      },
+      {
+        "image_name": "long_life_food_nor_gl.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\食品\\textures\\long_life_food_nor_gl_2k.exr",
+        "basename": "long_life_food_nor_gl_2k.exr"
+      }
+    ]
+  },
+  {
+    "name": "mat_101.001",
+    "textures": [
+      {
+        "image_name": "0000021A5D1A4A30.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A5D1A4A30.png",
+        "basename": "0000021A5D1A4A30.png"
+      },
+      {
+        "image_name": "0000021A5D19BE20.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A5D19BE20.png",
+        "basename": "0000021A5D19BE20.png"
+      },
+      {
+        "image_name": "0000021A5D1A0BF0.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A5D1A0BF0.png",
+        "basename": "0000021A5D1A0BF0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_106.001",
+    "textures": [
+      {
+        "image_name": "0000021A9B1A0560.dds.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9B1A0560.png",
+        "basename": "0000021A9B1A0560.png"
+      },
+      {
+        "image_name": "0000021A9B1A1770.dds.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9B1A1770.png",
+        "basename": "0000021A9B1A1770.png"
+      },
+      {
+        "image_name": "0000021A9EA3E440.dds.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9EA3E440.png",
+        "basename": "0000021A9EA3E440.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_11.009",
+    "textures": [
+      {
+        "image_name": "000002C73176D6D0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C73176D6D0.png",
+        "basename": "000002C73176D6D0.png"
+      },
+      {
+        "image_name": "000002C731771F10.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C731771F10.png",
+        "basename": "000002C731771F10.png"
+      },
+      {
+        "image_name": "000002C73176C4C0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C73176C4C0.png",
+        "basename": "000002C73176C4C0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_111",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "e735be7212350f29f7723551f2399acb.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\e735be7212350f29f7723551f2399acb.jpg",
+        "basename": "e735be7212350f29f7723551f2399acb.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_111.001",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "33131c0e9eed2430f6a99e19cd1bda1c.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\33131c0e9eed2430f6a99e19cd1bda1c.jpg",
+        "basename": "33131c0e9eed2430f6a99e19cd1bda1c.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_12.001",
+    "textures": [
+      {
+        "image_name": "0000021AA31DA6D0.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021AA31DA6D0.png",
+        "basename": "0000021AA31DA6D0.png"
+      },
+      {
+        "image_name": "0000021AA2E246D0.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021AA2E246D0.png",
+        "basename": "0000021AA2E246D0.png"
+      },
+      {
+        "image_name": "0000021AA2E16AE0.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021AA2E16AE0.png",
+        "basename": "0000021AA2E16AE0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_120.001",
+    "textures": [
+      {
+        "image_name": "0000021A9EDCA4A0.dds.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9EDCA4A0.png",
+        "basename": "0000021A9EDCA4A0.png"
+      },
+      {
+        "image_name": "0000021A9B195FA0.dds.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9B195FA0.png",
+        "basename": "0000021A9B195FA0.png"
+      },
+      {
+        "image_name": "0000021A9B18E130.dds.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9B18E130.png",
+        "basename": "0000021A9B18E130.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_128",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "09b5b40030e3ca3d91c7de84601b6b04.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\09b5b40030e3ca3d91c7de84601b6b04.jpg",
+        "basename": "09b5b40030e3ca3d91c7de84601b6b04.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_128.001",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "8aae7185f88a41c9334b3ece4d69ad5d.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\8aae7185f88a41c9334b3ece4d69ad5d.jpg",
+        "basename": "8aae7185f88a41c9334b3ece4d69ad5d.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_128.002",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "669b0603c0e5849b66ae676f2778ab02.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\669b0603c0e5849b66ae676f2778ab02.jpg",
+        "basename": "669b0603c0e5849b66ae676f2778ab02.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_128.003",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "1bec5a76d48514916a4a2ceb343d5000.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\1bec5a76d48514916a4a2ceb343d5000.jpg",
+        "basename": "1bec5a76d48514916a4a2ceb343d5000.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_128.004",
+    "textures": [
+      {
+        "image_name": "rocky_terrain_diff_2k.jpg",
+        "filepath": "//材质资产\\rocky_terrain_diff\\rocky_terrain_diff_2k.jpg",
+        "basename": "rocky_terrain_diff_2k.jpg"
+      },
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_129.001",
+    "textures": [
+      {
+        "image_name": "0000021A5CC2B2A0.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A5CC2B2A0.png",
+        "basename": "0000021A5CC2B2A0.png"
+      },
+      {
+        "image_name": "0000021A5CC1C3C0.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A5CC1C3C0.png",
+        "basename": "0000021A5CC1C3C0.png"
+      },
+      {
+        "image_name": "0000021A5CC1E5E0.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A5CC1E5E0.png",
+        "basename": "0000021A5CC1E5E0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_130",
+    "textures": [
+      {
+        "image_name": "0000022FB389F4E0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000022FB389F4E0.png",
+        "basename": "0000022FB389F4E0.png"
+      },
+      {
+        "image_name": "0000022FB3895B50.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000022FB3895B50.png",
+        "basename": "0000022FB3895B50.png"
+      },
+      {
+        "image_name": "0000022FB388F4F0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000022FB388F4F0.png",
+        "basename": "0000022FB388F4F0.png"
+      },
+      {
+        "image_name": "0000022FB389D2C0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000022FB389D2C0.png",
+        "basename": "0000022FB389D2C0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_15.004",
+    "textures": [
+      {
+        "image_name": "00000219F0F55550.dds",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\00000219F0F55550.png",
+        "basename": "00000219F0F55550.png"
+      },
+      {
+        "image_name": "000002192549CBE0.dds",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002192549CBE0.png",
+        "basename": "000002192549CBE0.png"
+      },
+      {
+        "image_name": "00000219F0F61FA0.dds",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\00000219F0F61FA0.png",
+        "basename": "00000219F0F61FA0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_15.009",
+    "textures": [
+      {
+        "image_name": "000002C6E4FD7C40.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C6E4FD7C40.png",
+        "basename": "000002C6E4FD7C40.png"
+      },
+      {
+        "image_name": "000002C6E4FDE2A0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C6E4FDE2A0.png",
+        "basename": "000002C6E4FDE2A0.png"
+      },
+      {
+        "image_name": "000002C6E4FD8D50.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C6E4FD8D50.png",
+        "basename": "000002C6E4FD8D50.png"
+      },
+      {
+        "image_name": "000002C6E4FCE2B0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C6E4FCE2B0.png",
+        "basename": "000002C6E4FCE2B0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_157.001",
+    "textures": [
+      {
+        "image_name": "0000021A9F3F4A50.dds.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9F3F4A50.png",
+        "basename": "0000021A9F3F4A50.png"
+      },
+      {
+        "image_name": "0000021A9F0D2500.dds.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9F0D2500.png",
+        "basename": "0000021A9F0D2500.png"
+      },
+      {
+        "image_name": "0000021A85CC9630.dds.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A85CC9630.png",
+        "basename": "0000021A85CC9630.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_16.009",
+    "textures": [
+      {
+        "image_name": "000002C6D8423390.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C6D8423390.png",
+        "basename": "000002C6D8423390.png"
+      },
+      {
+        "image_name": "000002C73178BE80.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C73178BE80.png",
+        "basename": "000002C73178BE80.png"
+      },
+      {
+        "image_name": "000002C6D841EF50.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C6D841EF50.png",
+        "basename": "000002C6D841EF50.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_169.002",
+    "textures": [
+      {
+        "image_name": "0000026D9D880120.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000026D9D880120.webp",
+        "basename": "0000026D9D880120.webp"
+      },
+      {
+        "image_name": "00000271650192E0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\00000271650192E0.webp",
+        "basename": "00000271650192E0.webp"
+      },
+      {
+        "image_name": "0000027123DBDED0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000027123DBDED0.webp",
+        "basename": "0000027123DBDED0.webp"
+      }
+    ]
+  },
+  {
+    "name": "mat_193",
+    "textures": [
+      {
+        "image_name": "00000270F42A08D0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\00000270F42A08D0.webp",
+        "basename": "00000270F42A08D0.webp"
+      },
+      {
+        "image_name": "00000270F429A0D0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\00000270F429A0D0.webp",
+        "basename": "00000270F429A0D0.webp"
+      },
+      {
+        "image_name": "00000270F42A3AD0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\00000270F42A3AD0.webp",
+        "basename": "00000270F42A3AD0.webp"
+      }
+    ]
+  },
+  {
+    "name": "mat_23.009",
+    "textures": [
+      {
+        "image_name": "000002C6E4FDC080.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C6E4FDC080.png",
+        "basename": "000002C6E4FDC080.png"
+      },
+      {
+        "image_name": "000002C6DEEAFC80.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C6DEEAFC80.png",
+        "basename": "000002C6DEEAFC80.png"
+      },
+      {
+        "image_name": "000002C6F99902E0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C6F99902E0.png",
+        "basename": "000002C6F99902E0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_267",
+    "textures": [
+      {
+        "image_name": "0000022FED5BDB20.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000022FED5BDB20.png",
+        "basename": "0000022FED5BDB20.png"
+      },
+      {
+        "image_name": "0000022F87919920.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000022F87919920.png",
+        "basename": "0000022F87919920.png"
+      },
+      {
+        "image_name": "0000022FED5BB900.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000022FED5BB900.png",
+        "basename": "0000022FED5BB900.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_27.002",
+    "textures": [
+      {
+        "image_name": "0000021A9EDCFEF0.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9EDCFEF0.png",
+        "basename": "0000021A9EDCFEF0.png"
+      },
+      {
+        "image_name": "0000021A9F7A8D40.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9F7A8D40.png",
+        "basename": "0000021A9F7A8D40.png"
+      },
+      {
+        "image_name": "0000021A32977330.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A32977330.png",
+        "basename": "0000021A32977330.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_28.002",
+    "textures": [
+      {
+        "image_name": "00000219F105D500.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\00000219F105D500.png",
+        "basename": "00000219F105D500.png"
+      },
+      {
+        "image_name": "0000021A9B1983C0.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9B1983C0.png",
+        "basename": "0000021A9B1983C0.png"
+      },
+      {
+        "image_name": "0000021A56AAAAF0.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A56AAAAF0.png",
+        "basename": "0000021A56AAAAF0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_3.001",
+    "textures": [
+      {
+        "image_name": "000002C7159D82A0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C7159D82A0.png",
+        "basename": "000002C7159D82A0.png"
+      },
+      {
+        "image_name": "000002C7159E1320.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C7159E1320.png",
+        "basename": "000002C7159E1320.png"
+      },
+      {
+        "image_name": "000002C7159DB8D0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C7159DB8D0.png",
+        "basename": "000002C7159DB8D0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_3.008",
+    "textures": [
+      {
+        "image_name": "000002C7159D82A0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C7159D82A0.png",
+        "basename": "000002C7159D82A0.png"
+      },
+      {
+        "image_name": "000002C7159E1320.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C7159E1320.png",
+        "basename": "000002C7159E1320.png"
+      },
+      {
+        "image_name": "000002C7159DB8D0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C7159DB8D0.png",
+        "basename": "000002C7159DB8D0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_36.005",
+    "textures": [
+      {
+        "image_name": "000002199B0C4BF0.dds",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002199B0C4BF0.png",
+        "basename": "000002199B0C4BF0.png"
+      },
+      {
+        "image_name": "0000021AA2BB32E0.dds",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021AA2BB32E0.png",
+        "basename": "0000021AA2BB32E0.png"
+      },
+      {
+        "image_name": "00000219A99C2AE0.dds",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\00000219A99C2AE0.png",
+        "basename": "00000219A99C2AE0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_37.003",
+    "textures": [
+      {
+        "image_name": "0000021A9F75C2A0.dds",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9F75C2A0.png",
+        "basename": "0000021A9F75C2A0.png"
+      },
+      {
+        "image_name": "0000021A329706D0.dds",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A329706D0.png",
+        "basename": "0000021A329706D0.png"
+      },
+      {
+        "image_name": "0000021A9F2E5890.dds",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9F2E5890.png",
+        "basename": "0000021A9F2E5890.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_37.004",
+    "textures": [
+      {
+        "image_name": "0000021A9F75C2A0.dds",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9F75C2A0.png",
+        "basename": "0000021A9F75C2A0.png"
+      },
+      {
+        "image_name": "0000021A329706D0.dds",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A329706D0.png",
+        "basename": "0000021A329706D0.png"
+      },
+      {
+        "image_name": "0000021A9F2E5890.dds",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9F2E5890.png",
+        "basename": "0000021A9F2E5890.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_38.004",
+    "textures": [
+      {
+        "image_name": "0000021A9A20F540.dds",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9A20F540.png",
+        "basename": "0000021A9A20F540.png"
+      },
+      {
+        "image_name": "0000021AA33B46D0.dds",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021AA33B46D0.png",
+        "basename": "0000021AA33B46D0.png"
+      },
+      {
+        "image_name": "0000021AA31E4960.dds",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021AA31E4960.png",
+        "basename": "0000021AA31E4960.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_41.007",
+    "textures": [
+      {
+        "image_name": "000002C731778B70.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C731778B70.png",
+        "basename": "000002C731778B70.png"
+      },
+      {
+        "image_name": "000002C731781BF0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C731781BF0.png",
+        "basename": "000002C731781BF0.png"
+      },
+      {
+        "image_name": "000002C731770D00.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C731770D00.png",
+        "basename": "000002C731770D00.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_42.002",
+    "textures": [
+      {
+        "image_name": "00000219F10577A0.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\00000219F10577A0.png",
+        "basename": "00000219F10577A0.png"
+      },
+      {
+        "image_name": "0000021A9EA31550.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9EA31550.png",
+        "basename": "0000021A9EA31550.png"
+      },
+      {
+        "image_name": "0000021A56AAAAF0.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A56AAAAF0.png",
+        "basename": "0000021A56AAAAF0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_54",
+    "textures": [
+      {
+        "image_name": "000002301D5FD4B0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002301D5FD4B0.png",
+        "basename": "000002301D5FD4B0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_55",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "879c694b1a404230016bb8dfc83fa750.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\879c694b1a404230016bb8dfc83fa750.jpg",
+        "basename": "879c694b1a404230016bb8dfc83fa750.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_56",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "97b456393b5a7354da5cab7e322f118b.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\97b456393b5a7354da5cab7e322f118b.jpg",
+        "basename": "97b456393b5a7354da5cab7e322f118b.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_56.001",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "437a6cabc5f593004f512ab460bce659.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\437a6cabc5f593004f512ab460bce659.jpg",
+        "basename": "437a6cabc5f593004f512ab460bce659.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_57",
+    "textures": [
+      {
+        "image_name": "15dc8252ae61ad447d10c9287bff4925.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\15dc8252ae61ad447d10c9287bff4925.jpg",
+        "basename": "15dc8252ae61ad447d10c9287bff4925.jpg"
+      },
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_58",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "插画6.png",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\关卡贴图素材\\插画6.png",
+        "basename": "插画6.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_58.001",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "76650f52f55154da53a7c4ff450037db.png",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\76650f52f55154da53a7c4ff450037db.png",
+        "basename": "76650f52f55154da53a7c4ff450037db.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_58.002",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "rocky_terrain_diff_2k.jpg",
+        "filepath": "//材质资产\\rocky_terrain_diff\\rocky_terrain_diff_2k.jpg",
+        "basename": "rocky_terrain_diff_2k.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_58.003",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "rocky_terrain_diff_2k.jpg",
+        "filepath": "//材质资产\\rocky_terrain_diff\\rocky_terrain_diff_2k.jpg",
+        "basename": "rocky_terrain_diff_2k.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_58.004",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "rocky_terrain_diff_2k.jpg",
+        "filepath": "//材质资产\\rocky_terrain_diff\\rocky_terrain_diff_2k.jpg",
+        "basename": "rocky_terrain_diff_2k.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_60",
+    "textures": [
+      {
+        "image_name": "6fecb9a8688cd7df1cf946192990b5e9.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\6fecb9a8688cd7df1cf946192990b5e9.jpg",
+        "basename": "6fecb9a8688cd7df1cf946192990b5e9.jpg"
+      },
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_60.001",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "1e16b2ed62a2563e4db7ab8d4cb35631.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\1e16b2ed62a2563e4db7ab8d4cb35631.jpg",
+        "basename": "1e16b2ed62a2563e4db7ab8d4cb35631.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_60.002",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "62d9e6bd8f4fdbd00b2182a65c2543c9.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\62d9e6bd8f4fdbd00b2182a65c2543c9.jpg",
+        "basename": "62d9e6bd8f4fdbd00b2182a65c2543c9.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_60.003",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "42e2b09303502d5ef8454425d73ab98f.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\42e2b09303502d5ef8454425d73ab98f.jpg",
+        "basename": "42e2b09303502d5ef8454425d73ab98f.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_60.004",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "2f1baad66bac1f29bb95d117719bc675.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\2f1baad66bac1f29bb95d117719bc675.jpg",
+        "basename": "2f1baad66bac1f29bb95d117719bc675.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_60.005",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "1786ecd917785966bc7358750d8238fd.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\1786ecd917785966bc7358750d8238fd.jpg",
+        "basename": "1786ecd917785966bc7358750d8238fd.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_60.006",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "ada3aa09ef6add4119640d32c80000cf.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\ada3aa09ef6add4119640d32c80000cf.jpg",
+        "basename": "ada3aa09ef6add4119640d32c80000cf.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_62",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "c5d0252564316a784af4cb0d92e6e44b.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\c5d0252564316a784af4cb0d92e6e44b.jpg",
+        "basename": "c5d0252564316a784af4cb0d92e6e44b.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_63",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "0b4cf2a5961ede10c263cd0e623802d4.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\0b4cf2a5961ede10c263cd0e623802d4.jpg",
+        "basename": "0b4cf2a5961ede10c263cd0e623802d4.jpg"
+      }
+    ]
+  },
+  {
+    "name": "mat_63.002",
+    "textures": [
+      {
+        "image_name": "00000271403D10D0.png.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\00000271403D10D0.webp",
+        "basename": "00000271403D10D0.webp"
+      },
+      {
+        "image_name": "0000027148B442D0.png.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000027148B442D0.webp",
+        "basename": "0000027148B442D0.webp"
+      },
+      {
+        "image_name": "00000270CA7442C0.png.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\00000270CA7442C0.webp",
+        "basename": "00000270CA7442C0.webp"
+      },
+      {
+        "image_name": "0000027123DBDCD0.png.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000027123DBDCD0.webp",
+        "basename": "0000027123DBDCD0.webp"
+      }
+    ]
+  },
+  {
+    "name": "mat_76.001",
+    "textures": [
+      {
+        "image_name": "0000021A70AB4F50.dds.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A70AB4F50.png",
+        "basename": "0000021A70AB4F50.png"
+      },
+      {
+        "image_name": "0000021A70AB2D30.dds.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A70AB2D30.png",
+        "basename": "0000021A70AB2D30.png"
+      },
+      {
+        "image_name": "0000021A70AAC6D0.dds.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A70AAC6D0.png",
+        "basename": "0000021A70AAC6D0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_9.009",
+    "textures": [
+      {
+        "image_name": "000002C6E5007C10.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C6E5007C10.png",
+        "basename": "000002C6E5007C10.png"
+      },
+      {
+        "image_name": "000002C6E50004A0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C6E50004A0.png",
+        "basename": "000002C6E50004A0.png"
+      },
+      {
+        "image_name": "000002C6E4FFF390.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002C6E4FFF390.png",
+        "basename": "000002C6E4FFF390.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_96.001",
+    "textures": [
+      {
+        "image_name": "0000021A9EDCB6B0.dds.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9EDCB6B0.png",
+        "basename": "0000021A9EDCB6B0.png"
+      },
+      {
+        "image_name": "0000021A3B5F29F0.dds.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A3B5F29F0.png",
+        "basename": "0000021A3B5F29F0.png"
+      },
+      {
+        "image_name": "0000021A9B1971B0.dds.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9B1971B0.png",
+        "basename": "0000021A9B1971B0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_96.002",
+    "textures": [
+      {
+        "image_name": "0000021A9EDCB6B0.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9EDCB6B0.png",
+        "basename": "0000021A9EDCB6B0.png"
+      },
+      {
+        "image_name": "0000021A3B5F29F0.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A3B5F29F0.png",
+        "basename": "0000021A3B5F29F0.png"
+      },
+      {
+        "image_name": "0000021A9B1971B0.dds.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\0000021A9B1971B0.png",
+        "basename": "0000021A9B1971B0.png"
+      }
+    ]
+  },
+  {
+    "name": "mat_98.001",
+    "textures": [
+      {
+        "image_name": "000001B059F201B0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000001B059F201B0.webp",
+        "basename": "000001B059F201B0.webp"
+      },
+      {
+        "image_name": "000001B146393CE0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000001B146393CE0.webp",
+        "basename": "000001B146393CE0.webp"
+      },
+      {
+        "image_name": "000001B146E076D0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000001B146E076D0.webp",
+        "basename": "000001B146E076D0.webp"
+      }
+    ]
+  },
+  {
+    "name": "Material.008",
+    "textures": [
+      {
+        "image_name": "os_desktopfan_01_n.texture copy.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\os_desktopfan_01_n.texture copy.webp",
+        "basename": "os_desktopfan_01_n.texture copy.webp"
+      },
+      {
+        "image_name": "os_desktopfan_01_c.texture copy.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\os_desktopfan_01_c.texture copy.webp",
+        "basename": "os_desktopfan_01_c.texture copy.webp"
+      },
+      {
+        "image_name": "000002DC14A84540.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000002DC14A84540.webp",
+        "basename": "000002DC14A84540.webp"
+      },
+      {
+        "image_name": "os_desktopfan_01_g.texture copy.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\os_desktopfan_01_g.texture copy.webp",
+        "basename": "os_desktopfan_01_g.texture copy.webp"
+      }
+    ]
+  },
+  {
+    "name": "Material.011",
+    "textures": [
+      {
+        "image_name": "gm_gbl_prop_Plastic_Tub_c.texture copy.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\gm_gbl_prop_Plastic_Tub_c.texture copy.webp",
+        "basename": "gm_gbl_prop_Plastic_Tub_c.texture copy.webp"
+      },
+      {
+        "image_name": "gm_gbl_prop_Plastic_Tub_n.texture copy.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\gm_gbl_prop_Plastic_Tub_n.texture copy.webp",
+        "basename": "gm_gbl_prop_Plastic_Tub_n.texture copy.webp"
+      },
+      {
+        "image_name": "gm_gbl_prop_Plastic_Tub_g.texture copy.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\gm_gbl_prop_Plastic_Tub_g.texture copy.webp",
+        "basename": "gm_gbl_prop_Plastic_Tub_g.texture copy.webp"
+      }
+    ]
+  },
+  {
+    "name": "plastic trim.003",
+    "textures": [
+      {
+        "image_name": "cp_plastic_trim_01_g.texture copy.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\cp_plastic_trim_01_g.texture copy.webp",
+        "basename": "cp_plastic_trim_01_g.texture copy.webp"
+      },
+      {
+        "image_name": "cp_plastic_trim_01_c.texture copy.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\cp_plastic_trim_01_c.texture copy.webp",
+        "basename": "cp_plastic_trim_01_c.texture copy.webp"
+      },
+      {
+        "image_name": "cp_plastic_trim_01_n.texture copy.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\cp_plastic_trim_01_n.texture copy.webp",
+        "basename": "cp_plastic_trim_01_n.texture copy.webp"
+      }
+    ]
+  },
+  {
+    "name": "polished wood trim",
+    "textures": [
+      {
+        "image_name": "miles_mo_polished_wood_trim_01_g.texture.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\miles_mo_polished_wood_trim_01_g.texture.webp",
+        "basename": "miles_mo_polished_wood_trim_01_g.texture.webp"
+      },
+      {
+        "image_name": "miles_mo_polished_wood_trim_01_n.texture.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\miles_mo_polished_wood_trim_01_n.texture.webp",
+        "basename": "miles_mo_polished_wood_trim_01_n.texture.webp"
+      },
+      {
+        "image_name": "miles_mo_polished_wood_trim_01_c.texture.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\miles_mo_polished_wood_trim_01_c.texture.webp",
+        "basename": "miles_mo_polished_wood_trim_01_c.texture.webp"
+      }
+    ]
+  },
+  {
+    "name": "polished wood trim.001",
+    "textures": [
+      {
+        "image_name": "miles_mo_polished_wood_trim_01_g.texture.png.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\miles_mo_polished_wood_trim_01_g.texture.webp",
+        "basename": "miles_mo_polished_wood_trim_01_g.texture.webp"
+      },
+      {
+        "image_name": "miles_mo_polished_wood_trim_01_n.texture.png.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\miles_mo_polished_wood_trim_01_n.texture.webp",
+        "basename": "miles_mo_polished_wood_trim_01_n.texture.webp"
+      },
+      {
+        "image_name": "miles_mo_polished_wood_trim_01_c.texture.png.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\miles_mo_polished_wood_trim_01_c.texture.webp",
+        "basename": "miles_mo_polished_wood_trim_01_c.texture.webp"
+      }
+    ]
+  },
+  {
+    "name": "polished wood trim.002",
+    "textures": [
+      {
+        "image_name": "miles_mo_polished_wood_trim_01_g.texture.png.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\miles_mo_polished_wood_trim_01_g.texture.webp",
+        "basename": "miles_mo_polished_wood_trim_01_g.texture.webp"
+      },
+      {
+        "image_name": "miles_mo_polished_wood_trim_01_n.texture.png.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\miles_mo_polished_wood_trim_01_n.texture.webp",
+        "basename": "miles_mo_polished_wood_trim_01_n.texture.webp"
+      },
+      {
+        "image_name": "miles_mo_polished_wood_trim_01_c.texture.png.002",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\miles_mo_polished_wood_trim_01_c.texture.webp",
+        "basename": "miles_mo_polished_wood_trim_01_c.texture.webp"
+      }
+    ]
+  },
+  {
+    "name": "polished wood trim.003",
+    "textures": [
+      {
+        "image_name": "miles_mo_polished_wood_trim_01_g.texture.png.003",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\miles_mo_polished_wood_trim_01_g.texture.webp",
+        "basename": "miles_mo_polished_wood_trim_01_g.texture.webp"
+      },
+      {
+        "image_name": "miles_mo_polished_wood_trim_01_n.texture.png.003",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\miles_mo_polished_wood_trim_01_n.texture.webp",
+        "basename": "miles_mo_polished_wood_trim_01_n.texture.webp"
+      },
+      {
+        "image_name": "miles_mo_polished_wood_trim_01_c.texture.png.003",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\miles_mo_polished_wood_trim_01_c.texture.webp",
+        "basename": "miles_mo_polished_wood_trim_01_c.texture.webp"
+      }
+    ]
+  },
+  {
+    "name": "shiny metal trim",
+    "textures": [
+      {
+        "image_name": "jn_shiny_metal_trim_01_n.texture copy.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\jn_shiny_metal_trim_01_n.texture copy.webp",
+        "basename": "jn_shiny_metal_trim_01_n.texture copy.webp"
+      },
+      {
+        "image_name": "jn_shiny_metal_trim_01_g.texture copy.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\jn_shiny_metal_trim_01_g.texture copy.webp",
+        "basename": "jn_shiny_metal_trim_01_g.texture copy.webp"
+      }
+    ]
+  },
+  {
+    "name": "shiny metal trim.001",
+    "textures": [
+      {
+        "image_name": "jn_shiny_metal_trim_01_n.texture copy.png.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\jn_shiny_metal_trim_01_n.texture copy.webp",
+        "basename": "jn_shiny_metal_trim_01_n.texture copy.webp"
+      },
+      {
+        "image_name": "jn_shiny_metal_trim_01_g.texture copy.png.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\jn_shiny_metal_trim_01_g.texture copy.webp",
+        "basename": "jn_shiny_metal_trim_01_g.texture copy.webp"
+      }
+    ]
+  },
+  {
+    "name": "sm_0.011",
+    "textures": [
+      {
+        "image_name": "os_officechairs_01_c.texture copy.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\os_officechairs_01_c.texture copy.webp",
+        "basename": "os_officechairs_01_c.texture copy.webp"
+      },
+      {
+        "image_name": "os_officechairs_01_g.texture copy.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\os_officechairs_01_g.texture copy.webp",
+        "basename": "os_officechairs_01_g.texture copy.webp"
+      },
+      {
+        "image_name": "os_officechairs_01_n.texture copy.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\os_officechairs_01_n.texture copy.webp",
+        "basename": "os_officechairs_01_n.texture copy.webp"
+      }
+    ]
+  },
+  {
+    "name": "sm_13.001",
+    "textures": [
+      {
+        "image_name": "mj_apt_calendar_c.texture.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\mj_apt_calendar_c.texture.webp",
+        "basename": "mj_apt_calendar_c.texture.webp"
+      }
+    ]
+  },
+  {
+    "name": "sm_21",
+    "textures": [
+      {
+        "image_name": "os_chinese_takeout_01_c.texture copy.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\os_chinese_takeout_01_c.texture copy.webp",
+        "basename": "os_chinese_takeout_01_c.texture copy.webp"
+      },
+      {
+        "image_name": "os_chinese_takeout_01_n.texture copy.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\os_chinese_takeout_01_n.texture copy.webp",
+        "basename": "os_chinese_takeout_01_n.texture copy.webp"
+      },
+      {
+        "image_name": "os_chinese_takeout_01_g.texture copy.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\os_chinese_takeout_01_g.texture copy.webp",
+        "basename": "os_chinese_takeout_01_g.texture copy.webp"
+      }
+    ]
+  },
+  {
+    "name": "sm_21.001",
+    "textures": [
+      {
+        "image_name": "os_chinese_takeout_01_c.texture copy.webp.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\os_chinese_takeout_01_c.texture copy.webp",
+        "basename": "os_chinese_takeout_01_c.texture copy.webp"
+      },
+      {
+        "image_name": "os_chinese_takeout_01_n.texture copy.webp.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\os_chinese_takeout_01_n.texture copy.webp",
+        "basename": "os_chinese_takeout_01_n.texture copy.webp"
+      },
+      {
+        "image_name": "os_chinese_takeout_01_g.texture copy.webp.001",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\os_chinese_takeout_01_g.texture copy.webp",
+        "basename": "os_chinese_takeout_01_g.texture copy.webp"
+      }
+    ]
+  },
+  {
+    "name": "sm_250",
+    "textures": []
+  },
+  {
+    "name": "sm_345",
+    "textures": [
+      {
+        "image_name": "cine_prop_mjlaptop_16b_n.texture copy.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\cine_prop_mjlaptop_16b_n.texture copy.webp",
+        "basename": "cine_prop_mjlaptop_16b_n.texture copy.webp"
+      },
+      {
+        "image_name": "cine_prop_mjlaptop_g.texture copy.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\cine_prop_mjlaptop_g.texture copy.webp",
+        "basename": "cine_prop_mjlaptop_g.texture copy.webp"
+      },
+      {
+        "image_name": "cine_prop_mjlaptop_c.texture.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\cine_prop_mjlaptop_c.texture.webp",
+        "basename": "cine_prop_mjlaptop_c.texture.webp"
+      }
+    ]
+  },
+  {
+    "name": "sm_574",
+    "textures": [
+      {
+        "image_name": "os_pizzaboxes_01_c.texture copy.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\os_pizzaboxes_01_c.texture copy.webp",
+        "basename": "os_pizzaboxes_01_c.texture copy.webp"
+      }
+    ]
+  },
+  {
+    "name": "sm_610",
+    "textures": [
+      {
+        "image_name": "os_clothing_folded_c.texture copy.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\os_clothing_folded_c.texture copy.webp",
+        "basename": "os_clothing_folded_c.texture copy.webp"
+      },
+      {
+        "image_name": "os_clothing_folded_n.texture copy.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\os_clothing_folded_n.texture copy.webp",
+        "basename": "os_clothing_folded_n.texture copy.webp"
+      },
+      {
+        "image_name": "os_clothing_folded_g.texture copy.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\os_clothing_folded_g.texture copy.webp",
+        "basename": "os_clothing_folded_g.texture copy.webp"
+      }
+    ]
+  },
+  {
+    "name": "tape",
+    "textures": [
+      {
+        "image_name": "jk_gbl_prop_tape_01_c.texture copy.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\jk_gbl_prop_tape_01_c.texture copy.webp",
+        "basename": "jk_gbl_prop_tape_01_c.texture copy.webp"
+      },
+      {
+        "image_name": "jk_gbl_prop_tape_01_n.texture copy.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\jk_gbl_prop_tape_01_n.texture copy.webp",
+        "basename": "jk_gbl_prop_tape_01_n.texture copy.webp"
+      },
+      {
+        "image_name": "jk_gbl_prop_tape_01_g.texture copy.webp",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\jk_gbl_prop_tape_01_g.texture copy.webp",
+        "basename": "jk_gbl_prop_tape_01_g.texture copy.webp"
+      }
+    ]
+  },
+  {
+    "name": "wall_clock",
+    "textures": [
+      {
+        "image_name": "wall_clock_diff.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\墙上钟\\textures\\wall_clock_diff_2k.jpg",
+        "basename": "wall_clock_diff_2k.jpg"
+      },
+      {
+        "image_name": "wall_clock_metal.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\墙上钟\\textures\\wall_clock_metal_2k.exr",
+        "basename": "wall_clock_metal_2k.exr"
+      },
+      {
+        "image_name": "wall_clock_rough.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\墙上钟\\textures\\wall_clock_rough_2k.exr",
+        "basename": "wall_clock_rough_2k.exr"
+      },
+      {
+        "image_name": "wall_clock_nor_gl.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\墙上钟\\textures\\wall_clock_nor_gl_2k.exr",
+        "basename": "wall_clock_nor_gl_2k.exr"
+      }
+    ]
+  },
+  {
+    "name": "wall_clock_glass",
+    "textures": [
+      {
+        "image_name": "wall_clock_glass_rough.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\墙上钟\\textures\\wall_clock_glass_rough_2k.png",
+        "basename": "wall_clock_glass_rough_2k.png"
+      },
+      {
+        "image_name": "wall_clock_glass_alpha.png",
+        "filepath": "D:\\Users\\梅菜扣肉\\Desktop\\材质素材\\paperman室内工作室公寓材质模型资产\\墙上钟\\textures\\wall_clock_glass_alpha_2k.png",
+        "basename": "wall_clock_glass_alpha_2k.png"
+      }
+    ]
+  },
+  {
+    "name": "wood trim chestnut",
+    "textures": [
+      {
+        "image_name": "000001E28AA16350.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000001E28AA16350.webp",
+        "basename": "000001E28AA16350.webp"
+      },
+      {
+        "image_name": "000001E171995050.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000001E171995050.webp",
+        "basename": "000001E171995050.webp"
+      },
+      {
+        "image_name": "000001E2A787E0D0.png",
+        "filepath": "D:\\BaiduNetdiskDownload\\textures_Db53Ud2\\textures\\000001E2A787E0D0.webp",
+        "basename": "000001E2A787E0D0.webp"
+      }
+    ]
+  },
+  {
+    "name": "插画9",
+    "textures": [
+      {
+        "image_name": "插画9.png",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\关卡贴图素材\\插画9.png",
+        "basename": "插画9.png"
+      },
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      }
+    ]
+  },
+  {
+    "name": "木地板",
+    "textures": [
+      {
+        "image_name": "laminate_floor_03_disp_2k.png",
+        "filepath": "//材质资产\\laminate_floor_03\\laminate_floor_03_disp_2k.png",
+        "basename": "laminate_floor_03_disp_2k.png"
+      },
+      {
+        "image_name": "laminate_floor_03_diff_2k.jpg",
+        "filepath": "//材质资产\\laminate_floor_03\\laminate_floor_03_diff_2k.jpg",
+        "basename": "laminate_floor_03_diff_2k.jpg"
+      },
+      {
+        "image_name": "laminate_floor_03_rough_2k.exr",
+        "filepath": "//材质资产\\laminate_floor_03\\laminate_floor_03_rough_2k.exr",
+        "basename": "laminate_floor_03_rough_2k.exr"
+      },
+      {
+        "image_name": "laminate_floor_03_nor_gl_2k.exr",
+        "filepath": "//材质资产\\laminate_floor_03\\laminate_floor_03_nor_gl_2k.exr",
+        "basename": "laminate_floor_03_nor_gl_2k.exr"
+      }
+    ]
+  },
+  {
+    "name": "木柜板",
+    "textures": [
+      {
+        "image_name": "oak_veneer_01_disp_2k.png",
+        "filepath": "//材质资产\\oak_veneer_01(黄色木板）\\oak_veneer_01_disp_2k.png",
+        "basename": "oak_veneer_01_disp_2k.png"
+      },
+      {
+        "image_name": "oak_veneer_01_diff_2k.jpg",
+        "filepath": "//材质资产\\oak_veneer_01(黄色木板）\\oak_veneer_01_diff_2k.jpg",
+        "basename": "oak_veneer_01_diff_2k.jpg"
+      },
+      {
+        "image_name": "oak_veneer_01_nor_gl_2k.exr",
+        "filepath": "//材质资产\\oak_veneer_01(黄色木板）\\oak_veneer_01_nor_gl_2k.exr",
+        "basename": "oak_veneer_01_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "oak_veneer_01_rough_2k.exr",
+        "filepath": "//材质资产\\oak_veneer_01(黄色木板）\\oak_veneer_01_rough_2k.exr",
+        "basename": "oak_veneer_01_rough_2k.exr"
+      },
+      {
+        "image_name": "oak_veneer_01_ao_2k.jpg",
+        "filepath": "//材质资产\\oak_veneer_01(黄色木板）\\oak_veneer_01_ao_2k.jpg",
+        "basename": "oak_veneer_01_ao_2k.jpg"
+      }
+    ]
+  },
+  {
+    "name": "材质",
+    "textures": [
+      {
+        "image_name": "flour_diff_2k.jpg",
+        "filepath": "//材质资产\\flour_\\flour_diff_2k.jpg",
+        "basename": "flour_diff_2k.jpg"
+      },
+      {
+        "image_name": "flour_ao_2k.jpg",
+        "filepath": "//材质资产\\flour_\\flour_ao_2k.jpg",
+        "basename": "flour_ao_2k.jpg"
+      },
+      {
+        "image_name": "73b87555d074f7549f5f9a7b0d75bb11.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\73b87555d074f7549f5f9a7b0d75bb11.jpg",
+        "basename": "73b87555d074f7549f5f9a7b0d75bb11.jpg"
+      },
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      }
+    ]
+  },
+  {
+    "name": "材质.001",
+    "textures": [
+      {
+        "image_name": "gingham_check_disp_2k.png",
+        "filepath": "//材质资产\\gingham_check(绿白色格纹布）\\gingham_check_disp_2k.png",
+        "basename": "gingham_check_disp_2k.png"
+      },
+      {
+        "image_name": "gingham_check_diff_2k.jpg",
+        "filepath": "//材质资产\\gingham_check(绿白色格纹布）\\gingham_check_diff_2k.jpg",
+        "basename": "gingham_check_diff_2k.jpg"
+      },
+      {
+        "image_name": "gingham_check_metal_2k.exr",
+        "filepath": "//材质资产\\gingham_check(绿白色格纹布）\\gingham_check_metal_2k.exr",
+        "basename": "gingham_check_metal_2k.exr"
+      },
+      {
+        "image_name": "gingham_check_spec_ior_2k.png",
+        "filepath": "//材质资产\\gingham_check(绿白色格纹布）\\gingham_check_spec_ior_2k.png",
+        "basename": "gingham_check_spec_ior_2k.png"
+      },
+      {
+        "image_name": "gingham_check_rough_2k.exr",
+        "filepath": "//材质资产\\gingham_check(绿白色格纹布）\\gingham_check_rough_2k.exr",
+        "basename": "gingham_check_rough_2k.exr"
+      },
+      {
+        "image_name": "gingham_check_nor_gl_2k.exr",
+        "filepath": "//材质资产\\gingham_check(绿白色格纹布）\\gingham_check_nor_gl_2k.exr",
+        "basename": "gingham_check_nor_gl_2k.exr"
+      }
+    ]
+  },
+  {
+    "name": "材质.002",
+    "textures": [
+      {
+        "image_name": "poly_wool_herringbone_disp_2k.png",
+        "filepath": "//材质资产\\poly_wool_herringbone（灰色亚麻布）\\poly_wool_herringbone_disp_2k.png",
+        "basename": "poly_wool_herringbone_disp_2k.png"
+      },
+      {
+        "image_name": "poly_wool_herringbone_diff_2k.jpg",
+        "filepath": "//材质资产\\poly_wool_herringbone（灰色亚麻布）\\poly_wool_herringbone_diff_2k.jpg",
+        "basename": "poly_wool_herringbone_diff_2k.jpg"
+      },
+      {
+        "image_name": "poly_wool_herringbone_metal_2k.exr",
+        "filepath": "//材质资产\\poly_wool_herringbone（灰色亚麻布）\\poly_wool_herringbone_metal_2k.exr",
+        "basename": "poly_wool_herringbone_metal_2k.exr"
+      },
+      {
+        "image_name": "poly_wool_herringbone_spec_ior_2k.png",
+        "filepath": "//材质资产\\poly_wool_herringbone（灰色亚麻布）\\poly_wool_herringbone_spec_ior_2k.png",
+        "basename": "poly_wool_herringbone_spec_ior_2k.png"
+      },
+      {
+        "image_name": "poly_wool_herringbone_rough_2k.exr",
+        "filepath": "//材质资产\\poly_wool_herringbone（灰色亚麻布）\\poly_wool_herringbone_rough_2k.exr",
+        "basename": "poly_wool_herringbone_rough_2k.exr"
+      },
+      {
+        "image_name": "poly_wool_herringbone_nor_gl_2k.exr",
+        "filepath": "//材质资产\\poly_wool_herringbone（灰色亚麻布）\\poly_wool_herringbone_nor_gl_2k.exr",
+        "basename": "poly_wool_herringbone_nor_gl_2k.exr"
+      }
+    ]
+  },
+  {
+    "name": "材质.003",
+    "textures": [
+      {
+        "image_name": "curly_teddy_checkered_disp_2k.png",
+        "filepath": "//材质资产\\curly_teddy_checkered(蓝绿卷毛绒布）\\curly_teddy_checkered_disp_2k.png",
+        "basename": "curly_teddy_checkered_disp_2k.png"
+      },
+      {
+        "image_name": "curly_teddy_checkered_diff_2k.jpg",
+        "filepath": "//材质资产\\curly_teddy_checkered(蓝绿卷毛绒布）\\curly_teddy_checkered_diff_2k.jpg",
+        "basename": "curly_teddy_checkered_diff_2k.jpg"
+      },
+      {
+        "image_name": "curly_teddy_checkered_metal_2k.exr",
+        "filepath": "//材质资产\\curly_teddy_checkered(蓝绿卷毛绒布）\\curly_teddy_checkered_metal_2k.exr",
+        "basename": "curly_teddy_checkered_metal_2k.exr"
+      },
+      {
+        "image_name": "curly_teddy_checkered_spec_ior_2k.png",
+        "filepath": "//材质资产\\curly_teddy_checkered(蓝绿卷毛绒布）\\curly_teddy_checkered_spec_ior_2k.png",
+        "basename": "curly_teddy_checkered_spec_ior_2k.png"
+      },
+      {
+        "image_name": "curly_teddy_checkered_rough_2k.exr",
+        "filepath": "//材质资产\\curly_teddy_checkered(蓝绿卷毛绒布）\\curly_teddy_checkered_rough_2k.exr",
+        "basename": "curly_teddy_checkered_rough_2k.exr"
+      },
+      {
+        "image_name": "curly_teddy_checkered_nor_gl_2k.exr",
+        "filepath": "//材质资产\\curly_teddy_checkered(蓝绿卷毛绒布）\\curly_teddy_checkered_nor_gl_2k.exr",
+        "basename": "curly_teddy_checkered_nor_gl_2k.exr"
+      }
+    ]
+  },
+  {
+    "name": "材质.004",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "b24c825528c1fd67c5ab0f78272b10a8.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\b24c825528c1fd67c5ab0f78272b10a8.jpg",
+        "basename": "b24c825528c1fd67c5ab0f78272b10a8.jpg"
+      }
+    ]
+  },
+  {
+    "name": "材质.005",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      }
+    ]
+  },
+  {
+    "name": "材质.006",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "e0c2e5570309fffffacdcf5b182c2f3f.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\e0c2e5570309fffffacdcf5b182c2f3f.jpg",
+        "basename": "e0c2e5570309fffffacdcf5b182c2f3f.jpg"
+      }
+    ]
+  },
+  {
+    "name": "材质.007",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "be6abb8e942e43594af39263a2825e4b.jpg",
+        "filepath": "//材质素材\\paperman室内工作室公寓材质模型资产\\材质\\游戏海报贴图素材\\be6abb8e942e43594af39263a2825e4b.jpg",
+        "basename": "be6abb8e942e43594af39263a2825e4b.jpg"
+      }
+    ]
+  },
+  {
+    "name": "材质.008",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "hessian_380_diff_2k.jpg",
+        "filepath": "//材质资产\\hessian_380（黄色亚麻布）\\hessian_380_diff_2k.jpg",
+        "basename": "hessian_380_diff_2k.jpg"
+      }
+    ]
+  },
+  {
+    "name": "材质.009",
+    "textures": [
+      {
+        "image_name": "flour_rough_2k.exr.001",
+        "filepath": "//材质资产\\flour_\\flour_rough_2k.exr",
+        "basename": "flour_rough_2k.exr"
+      },
+      {
+        "image_name": "flour_nor_gl_2k.exr",
+        "filepath": "//材质资产\\flour_\\flour_nor_gl_2k.exr",
+        "basename": "flour_nor_gl_2k.exr"
+      },
+      {
+        "image_name": "flour_disp_2k.png",
+        "filepath": "//材质资产\\flour_\\flour_disp_2k.png",
+        "basename": "flour_disp_2k.png"
+      },
+      {
+        "image_name": "rocky_terrain_diff_2k.jpg",
+        "filepath": "//材质资产\\rocky_terrain_diff\\rocky_terrain_diff_2k.jpg",
+        "basename": "rocky_terrain_diff_2k.jpg"
+      }
+    ]
+  },
+  {
+    "name": "水泥墙",
+    "textures": [
+      {
+        "image_name": "moon_01_disp_2k.png",
+        "filepath": "//材质资产\\moon_01_diff\\moon_01_disp_2k.png",
+        "basename": "moon_01_disp_2k.png"
+      },
+      {
+        "image_name": "moon_01_diff_2k.jpg",
+        "filepath": "//材质资产\\moon_01_diff\\moon_01_diff_2k.jpg",
+        "basename": "moon_01_diff_2k.jpg"
+      },
+      {
+        "image_name": "moon_01_rough_2k.exr",
+        "filepath": "//材质资产\\moon_01_diff\\moon_01_rough_2k.exr",
+        "basename": "moon_01_rough_2k.exr"
+      },
+      {
+        "image_name": "moon_01_nor_gl_2k.exr",
+        "filepath": "//材质资产\\moon_01_diff\\moon_01_nor_gl_2k.exr",
+        "basename": "moon_01_nor_gl_2k.exr"
+      }
+    ]
+  },
+  {
+    "name": "灰色亚麻布",
+    "textures": [
+      {
+        "image_name": "jogging_melange_disp_2k.png",
+        "filepath": "//材质资产\\jogging_melange（灰色毛布）\\jogging_melange_disp_2k.png",
+        "basename": "jogging_melange_disp_2k.png"
+      },
+      {
+        "image_name": "jogging_melange_diff_2k.jpg",
+        "filepath": "//材质资产\\jogging_melange（灰色毛布）\\jogging_melange_diff_2k.jpg",
+        "basename": "jogging_melange_diff_2k.jpg"
+      },
+      {
+        "image_name": "jogging_melange_metal_2k.exr",
+        "filepath": "//材质资产\\jogging_melange（灰色毛布）\\jogging_melange_metal_2k.exr",
+        "basename": "jogging_melange_metal_2k.exr"
+      },
+      {
+        "image_name": "jogging_melange_spec_ior_2k.png",
+        "filepath": "//材质资产\\jogging_melange（灰色毛布）\\jogging_melange_spec_ior_2k.png",
+        "basename": "jogging_melange_spec_ior_2k.png"
+      },
+      {
+        "image_name": "jogging_melange_rough_2k.exr",
+        "filepath": "//材质资产\\jogging_melange（灰色毛布）\\jogging_melange_rough_2k.exr",
+        "basename": "jogging_melange_rough_2k.exr"
+      },
+      {
+        "image_name": "jogging_melange_nor_gl_2k.exr",
+        "filepath": "//材质资产\\jogging_melange（灰色毛布）\\jogging_melange_nor_gl_2k.exr",
+        "basename": "jogging_melange_nor_gl_2k.exr"
+      }
+    ]
+  },
+  {
+    "name": "铁杆1",
+    "textures": [
+      {
+        "image_name": "concrete_floor_damaged_01_disp_2k.png",
+        "filepath": "//材质资产\\concrete_floor_damaged\\concrete_floor_damaged_01_disp_2k.png",
+        "basename": "concrete_floor_damaged_01_disp_2k.png"
+      },
+      {
+        "image_name": "concrete_floor_damaged_01_diff_2k.jpg",
+        "filepath": "//材质资产\\concrete_floor_damaged\\concrete_floor_damaged_01_diff_2k.jpg",
+        "basename": "concrete_floor_damaged_01_diff_2k.jpg"
+      },
+      {
+        "image_name": "concrete_floor_damaged_01_rough_2k.exr",
+        "filepath": "//材质资产\\concrete_floor_damaged\\concrete_floor_damaged_01_rough_2k.exr",
+        "basename": "concrete_floor_damaged_01_rough_2k.exr"
+      },
+      {
+        "image_name": "concrete_floor_damaged_01_nor_gl_2k.exr",
+        "filepath": "//材质资产\\concrete_floor_damaged\\concrete_floor_damaged_01_nor_gl_2k.exr",
+        "basename": "concrete_floor_damaged_01_nor_gl_2k.exr"
+      }
+    ]
+  }
+]

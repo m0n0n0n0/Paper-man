@@ -6,10 +6,21 @@ public class DualWorldControl : MonoBehaviour
     [SerializeField] private FirstPersonController3D worldController;
     [SerializeField] private DoorInteractor worldInteractor;
     [SerializeField] private PaperPlaneMover paperController;
+    [SerializeField] private Camera worldCamera;
+    [SerializeField] private Camera paperCamera;
+    [SerializeField] private bool ensureCenterReticle = true;
+    [SerializeField] private bool ensurePaperResourceHud = true;
     [SerializeField] private bool controlPaper;
 
     private void Start()
     {
+        if (worldCamera == null)
+        {
+            worldCamera = Camera.main;
+        }
+
+        EnsureCenterReticle();
+        EnsurePaperResourceHud();
         ApplyControlMode();
     }
 
@@ -41,5 +52,40 @@ public class DualWorldControl : MonoBehaviour
         {
             paperController.SetInputEnabled(controlPaper);
         }
+
+        if (worldCamera != null)
+        {
+            worldCamera.gameObject.SetActive(!controlPaper);
+        }
+
+        if (paperCamera != null)
+        {
+            paperCamera.gameObject.SetActive(controlPaper);
+        }
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
+    private void EnsureCenterReticle()
+    {
+        if (!ensureCenterReticle || worldCamera == null ||
+            worldCamera.GetComponent<CenterScreenReticle>() != null)
+        {
+            return;
+        }
+
+        worldCamera.gameObject.AddComponent<CenterScreenReticle>();
+    }
+
+    private void EnsurePaperResourceHud()
+    {
+        if (!ensurePaperResourceHud || worldCamera == null ||
+            worldCamera.GetComponent<PaperResourceHUD>() != null)
+        {
+            return;
+        }
+
+        worldCamera.gameObject.AddComponent<PaperResourceHUD>();
     }
 }

@@ -51,6 +51,7 @@ ExportedObj/
 *.csproj
 *.unityproj
 *.sln
+*.slnx
 *.suo
 *.tmp
 *.user
@@ -105,3 +106,18 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Local external tooling/reference repository (it has its own .git directory)
+/The-GET-main/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Keep project documentation and repository-scoped agent instructions versioned
+!/docs/
+!/docs/**
+!/AGENTS.md
+!/.agents/
+!/.agents/**
