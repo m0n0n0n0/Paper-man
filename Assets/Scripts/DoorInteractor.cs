@@ -50,7 +50,7 @@ public class DoorInteractor : MonoBehaviour
         {
             if (feedback != null)
             {
-                feedback.Show("Door is locked");
+                feedback.Show("门被锁住了");
             }
 
             return;

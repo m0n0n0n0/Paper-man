@@ -1,9 +1,13 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class PaperPlaneMover : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 1.2f;
+    public event System.Action Jumped;
+
+    [Tooltip("纸人基础水平移动速度；在此处或场景实例 Inspector 中调整。")]
+    [SerializeField] private float moveSpeed = 1.8f;
     [SerializeField] private float jumpVelocity = 2f;
     [SerializeField] private float gravity = -5f;
     [SerializeField] private float maximumFallSpeed = -6f;
@@ -12,9 +16,12 @@ public class PaperPlaneMover : MonoBehaviour
     [SerializeField] private float collisionHalfWidth = 0.08f;
     [SerializeField] private float maximumStepHeight = 0.12f;
     [SerializeField] private float groundSnapDistance = 0.08f;
-    [SerializeField] private float maximumWalkableSlopeAngle = 35f;
+    [SerializeField, Tooltip("斜坡超过此角度时纸人会滑落；可在 PaperPlaneMover Inspector 中调整。")]
+    private float maximumWalkableSlopeAngle = 45f;
     [SerializeField] private float steepSlopeSlideSpeed = 1.2f;
     [SerializeField] private float fallResetY = -1.6f;
+    [SerializeField] private Transform spawnPoint;
+    [SerializeField] private bool useInitialLocalPositionAsRespawn = true;
     [SerializeField] private Vector3 respawnLocalPosition =
         new Vector3(-0.7f, -0.9f, -0.04f);
     [SerializeField] private Vector2 movementHalfExtents =
@@ -29,7 +36,10 @@ public class PaperPlaneMover : MonoBehaviour
     private bool transitionLocked;
     private bool resourceLocked;
     private bool movementRequiresJump;
+    private Transform movementSpace;
     private Transform respawnParent;
+    private Transform activeSurfaceParent;
+    private PaperSurfaceArea activeSurfaceArea;
     private float lastHorizontalInput;
 
     public bool InputEnabled => inputEnabled && !transitionLocked && !resourceLocked;
@@ -38,36 +48,67 @@ public class PaperPlaneMover : MonoBehaviour
     public float SurfaceDepth => surfaceDepth;
     public bool IsGrounded => isGrounded;
     public bool IsMoving => InputEnabled && Mathf.Abs(lastHorizontalInput) > 0.01f;
-    public Vector2 LocalFootPosition => new Vector2(
-        transform.localPosition.x,
-        transform.localPosition.y - footOffset
-    );
+    public Transform ActiveSurface => activeSurfaceParent;
+    public Vector2 LocalFootPosition
+    {
+        get
+        {
+            Vector3 localPosition = ToMovementSpace(transform.position);
+            return new Vector2(
+                localPosition.x,
+                localPosition.z - footOffset
+            );
+        }
+    }
 
     private void Awake()
     {
-        respawnParent = transform.parent;
-        surfaceDepth = transform.localPosition.z;
+        movementSpace = transform.parent;
+        activeSurfaceParent = transform.parent;
+        respawnParent = movementSpace;
+        if (spawnPoint != null && respawnParent != null)
+        {
+            respawnLocalPosition = respawnParent.InverseTransformPoint(
+                spawnPoint.position
+            );
+            transform.localPosition = respawnLocalPosition;
+            useInitialLocalPositionAsRespawn = false;
+        }
+        else if (useInitialLocalPositionAsRespawn)
+        {
+            respawnLocalPosition = transform.localPosition;
+        }
+
+        RefreshActiveSurfaceArea(true);
+        surfaceDepth = transform.localPosition.y;
+    }
+
+    private void Start()
+    {
+        SnapToSupportAtCurrentPosition();
     }
 
     private void Update()
     {
-        if (transform.parent == null)
+        if (movementSpace == null)
         {
             return;
         }
 
-        Vector3 currentPosition = transform.localPosition;
+        RefreshActiveSurfaceArea();
+        Vector3 currentPosition = ToMovementSpace(transform.position);
         float horizontalInput = ReadHorizontalInput();
         lastHorizontalInput = horizontalInput;
         float targetX = currentPosition.x +
             horizontalInput * moveSpeed * movementSpeedMultiplier *
             Time.deltaTime;
-        float currentFootHeight = currentPosition.y - footOffset;
+        float currentFootHeight = currentPosition.z - footOffset;
 
         if (isGrounded && ShouldJump())
         {
             verticalVelocity = jumpVelocity * jumpMultiplier;
             isGrounded = false;
+            Jumped?.Invoke();
         }
 
         if (isGrounded && TryFindSupport(
@@ -77,8 +118,8 @@ public class PaperPlaneMover : MonoBehaviour
                 out float walkingSupportHeight))
         {
             currentPosition.x = targetX;
-            currentPosition.y = walkingSupportHeight + footOffset;
-            currentPosition.z = surfaceDepth;
+            currentPosition.z = walkingSupportHeight + footOffset;
+            currentPosition.y = surfaceDepth;
             verticalVelocity = 0f;
         }
         else
@@ -97,16 +138,16 @@ public class PaperPlaneMover : MonoBehaviour
 
             currentPosition.x = targetX;
 
-            float previousFootHeight = currentPosition.y - footOffset;
+            float previousFootHeight = currentPosition.z - footOffset;
             verticalVelocity = Mathf.Max(
                 verticalVelocity + gravity * Time.deltaTime,
                 maximumFallSpeed
             );
 
-            float nextCenterHeight = currentPosition.y +
+            float nextCenterHeight = currentPosition.z +
                 verticalVelocity * Time.deltaTime;
             float nextFootHeight = nextCenterHeight - footOffset;
-            float previousHeadHeight = currentPosition.y + headOffset;
+            float previousHeadHeight = currentPosition.z + headOffset;
             float nextHeadHeight = nextCenterHeight + headOffset;
 
             if (verticalVelocity > 0f && TryFindCeiling(
@@ -115,7 +156,7 @@ public class PaperPlaneMover : MonoBehaviour
                     nextHeadHeight,
                     out float ceilingHeight))
             {
-                currentPosition.y = ceilingHeight - headOffset;
+                currentPosition.z = ceilingHeight - headOffset;
                 verticalVelocity = 0f;
             }
             else if (verticalVelocity <= 0f && TryFindSupport(
@@ -124,21 +165,28 @@ public class PaperPlaneMover : MonoBehaviour
                     previousFootHeight + groundSnapDistance,
                     out float fallingSupportHeight))
             {
-                currentPosition.y = fallingSupportHeight + footOffset;
+                currentPosition.z = fallingSupportHeight + footOffset;
                 verticalVelocity = 0f;
                 isGrounded = true;
             }
             else
             {
-                currentPosition.y = nextCenterHeight;
+                currentPosition.z = nextCenterHeight;
             }
 
-            currentPosition.z = surfaceDepth;
+            currentPosition.y = surfaceDepth;
         }
 
-        transform.localPosition = currentPosition;
+        ClampToDrawableSurface(ref currentPosition);
+        transform.position = movementSpace.TransformPoint(currentPosition);
 
-        if (transform.localPosition.y < fallResetY)
+        if (activeSurfaceArea != null &&
+            activeSurfaceArea.IsInsideDeathZone(transform.position))
+        {
+            Respawn();
+        }
+        else if (activeSurfaceArea == null &&
+                 currentPosition.z < fallResetY)
         {
             Respawn();
         }
@@ -176,13 +224,76 @@ public class PaperPlaneMover : MonoBehaviour
 
     public void SetCheckpoint(Vector3 localPosition)
     {
-        respawnParent = transform.parent;
+        respawnParent = movementSpace;
         respawnLocalPosition = localPosition;
     }
 
     public void ResetToCheckpoint()
     {
         Respawn();
+    }
+
+    public void SnapToCurrentSurface()
+    {
+        SnapToSupportAtCurrentPosition();
+    }
+
+    public void RefreshSurfaceState()
+    {
+        RefreshActiveSurfaceArea(true);
+        if (activeSurfaceArea == null ||
+            activeSurfaceArea.SpawnPoint == null)
+        {
+            respawnParent = movementSpace;
+            respawnLocalPosition = ToMovementSpace(transform.position);
+        }
+
+        surfaceDepth = ToMovementSpace(transform.position).y;
+        verticalVelocity = 0f;
+        isGrounded = false;
+        SnapToSupportAtCurrentPosition();
+    }
+
+    public void SetActiveSurface(Transform surface)
+    {
+        if (surface == null || surface == activeSurfaceParent)
+        {
+            return;
+        }
+
+        activeSurfaceParent = surface;
+        activeSurfaceArea = null;
+        RefreshActiveSurfaceArea(true);
+    }
+
+    private void RefreshActiveSurfaceArea(bool force = false)
+    {
+        if (activeSurfaceParent == null)
+        {
+            activeSurfaceParent = transform.parent;
+        }
+
+        PaperSurfaceArea resolvedArea = activeSurfaceParent != null
+            ? activeSurfaceParent.GetComponent<PaperSurfaceArea>()
+            : null;
+        if (!force && resolvedArea == activeSurfaceArea)
+        {
+            return;
+        }
+
+        activeSurfaceArea = resolvedArea;
+
+        if (activeSurfaceArea == null ||
+            activeSurfaceArea.SpawnPoint == null ||
+            movementSpace == null)
+        {
+            return;
+        }
+
+        respawnParent = movementSpace;
+        respawnLocalPosition = movementSpace.InverseTransformPoint(
+            activeSurfaceArea.SpawnPoint.position
+        );
     }
 
     private float ReadHorizontalInput()
@@ -219,8 +330,7 @@ public class PaperPlaneMover : MonoBehaviour
         out float supportHeight)
     {
         supportHeight = float.NegativeInfinity;
-        PaperLinePlatform[] platforms =
-            transform.parent.GetComponentsInChildren<PaperLinePlatform>();
+        PaperLinePlatform[] platforms = GetSupportPlatforms();
 
         foreach (PaperLinePlatform platform in platforms)
         {
@@ -257,8 +367,7 @@ public class PaperPlaneMover : MonoBehaviour
         out float ceilingHeight)
     {
         ceilingHeight = float.PositiveInfinity;
-        PaperLinePlatform[] platforms =
-            transform.parent.GetComponentsInChildren<PaperLinePlatform>();
+        PaperLinePlatform[] platforms = GetSupportPlatforms();
 
         foreach (PaperLinePlatform platform in platforms)
         {
@@ -296,8 +405,7 @@ public class PaperPlaneMover : MonoBehaviour
     {
         downhillDirection = 0f;
         float steepSupportHeight = float.NegativeInfinity;
-        PaperLinePlatform[] platforms =
-            transform.parent.GetComponentsInChildren<PaperLinePlatform>();
+        PaperLinePlatform[] platforms = GetSupportPlatforms();
 
         foreach (PaperLinePlatform platform in platforms)
         {
@@ -330,6 +438,48 @@ public class PaperPlaneMover : MonoBehaviour
         return !float.IsNegativeInfinity(steepSupportHeight);
     }
 
+    private PaperLinePlatform[] GetSupportPlatforms()
+    {
+        if (activeSurfaceParent == null || movementSpace == null)
+        {
+            return new PaperLinePlatform[0];
+        }
+
+        PaperLinePlatform[] localPlatforms =
+            activeSurfaceParent.GetComponentsInChildren<PaperLinePlatform>(true);
+
+        List<PaperLinePlatform> result = new List<PaperLinePlatform>();
+        foreach (PaperLinePlatform platform in localPlatforms)
+        {
+            if (platform != null && !result.Contains(platform))
+            {
+                platform.SetSupportSpace(movementSpace);
+                result.Add(platform);
+            }
+        }
+
+        return result.ToArray();
+    }
+
+    private void ClampToDrawableSurface(ref Vector3 localPosition)
+    {
+        if (activeSurfaceParent == null || movementSpace == null)
+        {
+            return;
+        }
+
+        PaperDrawableSurface surface =
+            activeSurfaceParent.GetComponent<PaperDrawableSurface>();
+        if (surface == null)
+        {
+            return;
+        }
+
+        Vector3 worldPoint = movementSpace.TransformPoint(localPosition);
+        Vector3 clampedWorldPoint = surface.ClampWorldPoint(worldPoint);
+        localPosition = movementSpace.InverseTransformPoint(clampedWorldPoint);
+    }
+
     private void TryAccumulateSupport(
         PaperLinePlatform platform,
         float localX,
@@ -339,10 +489,12 @@ public class PaperPlaneMover : MonoBehaviour
     {
         if (!platform.TryGetSupportAtX(
                 localX,
+                (minimumHeight + maximumHeight) * 0.5f,
                 out float candidateHeight,
                 out float slopeAngle,
                 out _) ||
-            slopeAngle > maximumWalkableSlopeAngle ||
+            (!platform.IsRuntimePath &&
+             slopeAngle > maximumWalkableSlopeAngle) ||
             candidateHeight < minimumHeight ||
             candidateHeight > maximumHeight)
         {
@@ -360,8 +512,10 @@ public class PaperPlaneMover : MonoBehaviour
         ref float steepSupportHeight,
         ref float downhillDirection)
     {
-        if (!platform.TryGetSupportAtX(
+        if (platform.IsRuntimePath ||
+            !platform.TryGetSupportAtX(
                 localX,
+                (minimumHeight + maximumHeight) * 0.5f,
                 out float candidateHeight,
                 out float slopeAngle,
                 out float candidateDownhillDirection) ||
@@ -396,29 +550,70 @@ public class PaperPlaneMover : MonoBehaviour
 
     private void Respawn()
     {
-        if (respawnParent != null && transform.parent != respawnParent)
+        if (respawnParent != null)
         {
-            transform.SetParent(respawnParent, false);
+            transform.position = respawnParent.TransformPoint(
+                respawnLocalPosition
+            );
         }
-
-        transform.localPosition = respawnLocalPosition;
-        surfaceDepth = respawnLocalPosition.z;
+        surfaceDepth = respawnLocalPosition.y;
         verticalVelocity = 0f;
         isGrounded = false;
         lastHorizontalInput = 0f;
+        SnapToSupportAtCurrentPosition();
+    }
+
+    private void SnapToSupportAtCurrentPosition()
+    {
+        if (movementSpace == null)
+        {
+            return;
+        }
+
+        Vector3 currentPosition = ToMovementSpace(transform.position);
+        float currentFootHeight = currentPosition.z - footOffset;
+        // The authored PaperPlayer and A1 platform roots have a small
+        // depth offset. Allow the initial snap to bridge that offset once;
+        // normal movement still uses the serialized groundSnapDistance.
+        float initialSnapDistance = Mathf.Max(groundSnapDistance, 0.012f);
+        if (!TryFindSupport(
+                currentPosition.x,
+                currentFootHeight - initialSnapDistance,
+                currentFootHeight + maximumStepHeight + initialSnapDistance,
+                out float supportHeight))
+        {
+            return;
+        }
+
+        currentPosition.z = supportHeight + footOffset;
+        currentPosition.y = surfaceDepth;
+        transform.position = movementSpace.TransformPoint(currentPosition);
+        verticalVelocity = 0f;
+        isGrounded = true;
     }
 
     private void OnDrawGizmosSelected()
     {
-        if (transform.parent == null)
+        Transform gizmoSpace = movementSpace != null
+            ? movementSpace
+            : transform.parent;
+        if (gizmoSpace == null)
         {
             return;
         }
 
         Gizmos.color = Color.magenta;
         Gizmos.DrawWireSphere(
-            transform.parent.TransformPoint(respawnLocalPosition),
+            gizmoSpace.TransformPoint(respawnLocalPosition),
             0.06f
         );
     }
+
+    private Vector3 ToMovementSpace(Vector3 worldPosition)
+    {
+        return movementSpace != null
+            ? movementSpace.InverseTransformPoint(worldPosition)
+            : transform.localPosition;
+    }
+
 }

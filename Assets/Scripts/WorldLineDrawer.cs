@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,13 +10,14 @@ public class WorldLineDrawer : MonoBehaviour
     [SerializeField] private PaperLinePlatform brushTemplate;
     [SerializeField] private Camera drawingCamera;
     [SerializeField] private float drawingDistance = 3f;
-    [SerializeField] private float minimumSegmentLength = 0.04f;
+    [SerializeField] private float minimumSegmentLength = 3f;
     [SerializeField] private float lineDepth = -0.03f;
     [SerializeField] private LayerMask drawingMask = ~0;
     [SerializeField] private bool allowDebugReset = true;
     [SerializeField] private int createdSegmentCount;
 
     private readonly List<GameObject> drawnSegments = new List<GameObject>();
+    private readonly List<Vector2> strokePoints = new List<Vector2>();
     private PaperDrawableSurface drawingSurface;
     private GameObject activeSegmentObject;
     private PaperLinePlatform activePlatform;
@@ -39,6 +40,19 @@ public class WorldLineDrawer : MonoBehaviour
         {
             drawingCamera = Camera.main;
         }
+
+        // Player3d is a reusable prefab and cannot serialize references to
+        // the scene's PaperPlayer. Resolve the active paper systems at runtime
+        // so artist-mode drawing is not cancelled by null references.
+        if (lineResource == null)
+        {
+            lineResource = FindFirstObjectByType<PaperLineResource>();
+        }
+
+        if (paperMover == null)
+        {
+            paperMover = FindFirstObjectByType<PaperPlaneMover>();
+        }
     }
 
     private void Update()
@@ -58,17 +72,19 @@ public class WorldLineDrawer : MonoBehaviour
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
-            BeginDrawing();
+            if (isDrawing)
+            {
+                ConfirmDrawing();
+            }
+            else
+            {
+                BeginDrawing();
+            }
         }
 
-        if (isDrawing && Mouse.current.leftButton.isPressed)
+        if (isDrawing)
         {
             ContinueDrawing();
-        }
-
-        if (Mouse.current.leftButton.wasReleasedThisFrame)
-        {
-            CancelDrawing();
         }
     }
 
@@ -101,11 +117,7 @@ public class WorldLineDrawer : MonoBehaviour
 
     private void ContinueDrawing()
     {
-        if (drawingSurface == null || lineResource == null ||
-            !TryGetCurrentSurfacePoint(
-                out PaperDrawableSurface currentSurface,
-                out Vector2 currentPoint) ||
-            currentSurface != drawingSurface)
+        if (drawingSurface == null || lineResource == null)
         {
             CancelDrawing();
             return;
@@ -175,20 +187,37 @@ public class WorldLineDrawer : MonoBehaviour
             new Vector3(0.5f, 0.5f, 0f)
         );
 
-        if (!Physics.Raycast(
+        if (Physics.Raycast(
                 ray,
                 out RaycastHit hit,
                 drawingDistance,
                 drawingMask,
                 QueryTriggerInteraction.Ignore))
         {
-            return false;
+            surface = hit.collider.GetComponentInParent<PaperDrawableSurface>();
+            if (surface != null &&
+                surface.TryConvertWorldPoint(hit.point, out surfacePoint))
+            {
+                return true;
+            }
         }
 
-        surface = hit.collider.GetComponentInParent<PaperDrawableSurface>();
+        PaperDrawableSurface[] surfaces =
+            FindObjectsByType<PaperDrawableSurface>(FindObjectsSortMode.None);
+        foreach (PaperDrawableSurface candidate in surfaces)
+        {
+            if (candidate != null && candidate.TryRaycastSurface(
+                    ray,
+                    drawingDistance,
+                    out Vector3 fallbackPoint) &&
+                candidate.TryConvertWorldPoint(fallbackPoint, out surfacePoint))
+            {
+                surface = candidate;
+                return true;
+            }
+        }
 
-        return surface != null &&
-            surface.TryConvertWorldPoint(hit.point, out surfacePoint);
+        return false;
     }
 
     private void UpdateActiveSegment()
@@ -328,6 +357,21 @@ public class WorldLineDrawer : MonoBehaviour
         }
 
         CancelDrawing();
+    }
+
+    private void ConfirmDrawing()
+    {
+        if (strokeLength < minimumSegmentLength)
+        {
+            DestroyActiveSegment(true);
+        }
+
+        isDrawing = false;
+        drawingSurface = null;
+        activeSegmentObject = null;
+        activePlatform = null;
+        activeSegmentConsumedLength = 0f;
+        strokeLength = 0f;
     }
 
     private void CancelDrawing()

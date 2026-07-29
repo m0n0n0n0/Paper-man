@@ -36,13 +36,6 @@ public class PaperResourceHUD : MonoBehaviour
             return;
         }
 
-        // 只在纸人模式下显示 HUD
-        var paperMover = lineResource.GetComponentInParent<PaperPlaneMover>();
-        if (paperMover == null || !paperMover.InputEnabled)
-        {
-            return;
-        }
-
         EnsureStyles();
 
         GUI.Box(new Rect(screenPosition, panelSize), GUIContent.none, boxStyle);
