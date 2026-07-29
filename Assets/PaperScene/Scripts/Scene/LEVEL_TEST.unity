@@ -934,10 +934,7 @@ MonoBehaviour:
   lineResource: {fileID: 1207544042}
   drawingCamera: {fileID: 0}
   surfaceHalfExtents: {x: 1.55, y: 0.82}
-<<<<<<< HEAD
   minimumSegmentLength: 0.04
-=======
->>>>>>> origin/main
   lineDepth: -0.03
   drawnLineColor: {r: 1, g: 1, b: 1, a: 1}
   allowDebugReset: 1
@@ -956,10 +953,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PaperLineResource
   maximumLength: 4.5
   lineLengthMultiplier: 0.25
-<<<<<<< HEAD
-=======
-  initialPlatformLengthMultiplier: 3
->>>>>>> origin/main
   initialLineUnitCount: 1
   currentLineUnitCount: 0
   bodyStateIndex: 0
@@ -998,11 +991,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9992e66237c88e643a056d709dec2050, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PaperPlaneMover
-<<<<<<< HEAD
   moveSpeed: 1.2
-=======
-  moveSpeed: 1.8
->>>>>>> origin/main
   jumpVelocity: 2
   gravity: -5
   maximumFallSpeed: -6
@@ -1011,11 +1000,7 @@ MonoBehaviour:
   collisionHalfWidth: 0.08
   maximumStepHeight: 0.12
   groundSnapDistance: 0.08
-<<<<<<< HEAD
   maximumWalkableSlopeAngle: 35
-=======
-  maximumWalkableSlopeAngle: 45
->>>>>>> origin/main
   steepSlopeSlideSpeed: 1.2
   fallResetY: -1.6
   respawnLocalPosition: {x: -1.34, y: -0.56, z: -0.04}

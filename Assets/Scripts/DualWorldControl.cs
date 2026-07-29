@@ -65,7 +65,7 @@ public class DualWorldControl : MonoBehaviour
             paperController.SetInputEnabled(controlPaper);
         }
 
-        if (worldCamera != null)
+        if (worldCamera != null && paperCamera != null)
         {
             worldCamera.gameObject.SetActive(!controlPaper);
         }

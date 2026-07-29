@@ -17,7 +17,7 @@ public class PaperPersonReset : MonoBehaviour
     {
         if (paperPerson == null)
         {
-            PaperPlaneMover mover = FindObjectOfType<PaperPlaneMover>();
+            PaperPlaneMover mover = FindFirstObjectByType<PaperPlaneMover>();
             if (mover != null) paperPerson = mover.transform;
         }
 

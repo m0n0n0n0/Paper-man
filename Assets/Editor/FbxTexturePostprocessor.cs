@@ -126,8 +126,8 @@ public class FbxTexturePostprocessor : AssetPostprocessor
     };
 
     private const string TextureDir = "Assets/PaperScene/Dev/textures";
-    private const string TargetFbx = "室内工作室公寓场景1blend(3).fbx";
-    private const string TargetScene = "FBX_TEST";
+    private const string TargetFbx = "室内工作室公寓场景1blend.fbx";
+    private const string TargetScene = "test";
 
     // Materials that need a non-white _BaseColor to match Blender appearance.
     // Blender FBX export bakes material colors, but our postprocessor resets to white.
@@ -483,7 +483,7 @@ public class FbxTexturePostprocessor : AssetPostprocessor
     private static void FixSceneMaterialInstances()
     {
         var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
-        if (!scene.isLoaded || scene.name != TargetScene) return;
+        if (!scene.isLoaded || (scene.name != "test" && scene.name != "workplace")) return;
 
         int fixedCount = 0;
         foreach (var root in scene.GetRootGameObjects())
