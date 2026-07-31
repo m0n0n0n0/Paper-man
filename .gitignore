@@ -16,6 +16,7 @@
 /[Oo]bj/
 /[Bb]uild/
 /[Bb]uilds/
+/Paperman/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 *.log
@@ -106,6 +107,9 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Unity crash recovery scenes are local-only.
+/Assets/_Recovery/
 
 # Local external tooling/reference repository (it has its own .git directory)
 /The-GET-main/
