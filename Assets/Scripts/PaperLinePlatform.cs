@@ -8,6 +8,7 @@ public class PaperLinePlatform : MonoBehaviour
     [SerializeField] private Vector2 endPoint = new Vector2(0.5f, 0f);
     [SerializeField] private Vector2[] routePoints;
     [SerializeField] private float lineWidth = 0.04f;
+    [SerializeField] private bool isFreeDrawnPath;
 
     private LineRenderer lineRenderer;
     private readonly List<Vector2> runtimePoints = new List<Vector2>();
@@ -347,6 +348,31 @@ public class PaperLinePlatform : MonoBehaviour
     }
 
     public bool IsRuntimePath => runtimePathConfigured;
+
+    public bool UsesFreeDrawnSupport =>
+        runtimePathConfigured || isFreeDrawnPath;
+
+    public void SetFreeDrawnPath(bool value)
+    {
+        isFreeDrawnPath = value;
+    }
+
+    public float LineWidth => lineWidth;
+
+    public void SetLineWidth(float width)
+    {
+        lineWidth = Mathf.Max(0.0001f, width);
+        if (lineRenderer == null)
+        {
+            lineRenderer = GetComponent<LineRenderer>();
+        }
+
+        if (lineRenderer != null)
+        {
+            lineRenderer.startWidth = lineWidth;
+            lineRenderer.endWidth = lineWidth;
+        }
+    }
 
     public float AuthoredPathLength
     {

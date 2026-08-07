@@ -18,10 +18,18 @@ public class PaperCameraController : MonoBehaviour
     [SerializeField, Min(0f)] private float positionSmoothTime = 0.12f;
     [SerializeField, Min(0f)] private float rotationSharpness = 10f;
     [SerializeField] private bool snapWhenEnabled = true;
+    [SerializeField, Tooltip("Optional scene anchor that overrides normal surface-follow framing. Move and rotate it in the Hierarchy to tune a corner camera pose.")]
+    private Transform poseAnchor;
 
     private Camera controlledCamera;
     private Vector3 followVelocity;
     private Transform currentSurfaceFrame;
+
+    public void SetPoseAnchor(Transform anchor)
+    {
+        poseAnchor = anchor;
+        followVelocity = Vector3.zero;
+    }
 
     private void Awake()
     {
@@ -97,6 +105,12 @@ public class PaperCameraController : MonoBehaviour
 
         ApplyProjection();
 
+        if (poseAnchor != null)
+        {
+            ApplyPose(poseAnchor.position, poseAnchor.rotation, snap);
+            return;
+        }
+
         Vector3 surfaceRight = surfaceFrame.TransformDirection(Vector3.right);
         Vector3 surfaceUp = surfaceFrame.TransformDirection(Vector3.forward);
         Vector3 surfaceNormal = surfaceFrame.TransformDirection(Vector3.up);
@@ -123,12 +137,17 @@ public class PaperCameraController : MonoBehaviour
             followVelocity = Vector3.zero;
         }
 
+        ApplyPose(desiredPosition, desiredRotation, snap);
+    }
+
+    private void ApplyPose(
+        Vector3 desiredPosition,
+        Quaternion desiredRotation,
+        bool snap)
+    {
         if (snap)
         {
-            transform.SetPositionAndRotation(
-                desiredPosition,
-                desiredRotation
-            );
+            transform.SetPositionAndRotation(desiredPosition, desiredRotation);
             followVelocity = Vector3.zero;
             return;
         }

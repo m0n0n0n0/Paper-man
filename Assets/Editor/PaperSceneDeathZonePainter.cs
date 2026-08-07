@@ -314,17 +314,9 @@ public static class PaperSceneDeathZonePainter
 
     private static PaperDrawableSurface GetSelectedSurface()
     {
-        GameObject selectedObject = Selection.activeGameObject;
-        if (selectedObject == null)
-        {
-            return null;
-        }
-
-        PaperDrawableSurface direct =
-            selectedObject.GetComponent<PaperDrawableSurface>();
-        return direct != null
-            ? direct
-            : selectedObject.GetComponentInParent<PaperDrawableSurface>();
+        return PaperDrawableSurface.ResolveFromObject(
+            Selection.activeGameObject
+        );
     }
 
     private static string GetNextZoneName(Transform root)

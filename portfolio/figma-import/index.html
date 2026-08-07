@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1920, initial-scale=1" />
+  <title>Paper Man — Ian Chen Portfolio Case Study</title>
+  <style>
+    :root {
+      --paper: #f7f3ea;
+      --paper-2: #ece4d5;
+      --ink: #171612;
+      --ink-2: #3a3731;
+      --muted: #8b857a;
+      --yellow: #f2c230;
+      --yellow-soft: #fff0a8;
+      --white: #ffffff;
+      --pad: 96px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; background: #24211c; color: var(--ink); }
+
+    body {
+      min-width: 1920px;
+      font-family: "IBM Plex Sans", Arial, sans-serif;
+      padding: 0;
+    }
+
+    main {
+      width: 1920px;
+      display: flex;
+      flex-direction: column;
+      gap: 160px;
+    }
+
+    .page {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      flex: 0 0 1080px;
+      padding: var(--pad);
+      background: var(--paper);
+    }
+
+    .page.dark { background: var(--ink); color: var(--paper); }
+
+    .page::after {
+      content: attr(data-page);
+      position: absolute;
+      right: 96px;
+      bottom: 60px;
+      font: 600 18px/1 "IBM Plex Sans", Arial, sans-serif;
+      letter-spacing: .18em;
+      color: var(--muted);
+    }
+
+    .page.dark::after { color: #777166; }
+
+    h1, h2, h3, h4, p { margin: 0; }
+
+    h1, h2, h3, .display {
+      font-family: "Space Grotesk", Arial, sans-serif;
+      letter-spacing: -0.045em;
+    }
+
+    .display { font-size: 148px; line-height: .9; font-weight: 700; }
+    h1 { font-size: 96px; line-height: .95; font-weight: 700; }
+    h2 { font-size: 58px; line-height: 1; font-weight: 700; }
+    h3 { font-size: 34px; line-height: 1.1; font-weight: 650; }
+    h4 { font-size: 22px; line-height: 1.2; font-weight: 700; }
+    p { font-size: 23px; line-height: 1.45; }
+
+    .eyebrow {
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .muted { color: var(--muted); }
+    .yellow { color: var(--yellow); }
+    .rule { height: 2px; background: currentColor; opacity: .16; }
+
+    .page-header {
+      display: grid;
+      grid-template-columns: 140px 1fr 500px;
+      align-items: start;
+      gap: 36px;
+      margin-bottom: 54px;
+    }
+
+    .page-index {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--yellow);
+      color: var(--ink);
+      font: 700 30px/1 "Space Grotesk", Arial, sans-serif;
+    }
+
+    .question {
+      padding-top: 10px;
+      font-size: 24px;
+      line-height: 1.45;
+      color: var(--ink-2);
+    }
+
+    .dark .question { color: var(--paper-2); }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .tag {
+      padding: 10px 16px;
+      border: 1.5px solid currentColor;
+      border-radius: 999px;
+      font-size: 17px;
+      line-height: 1;
+      font-weight: 650;
+      letter-spacing: .03em;
+    }
+
+    .placeholder {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      border: 2px solid var(--ink);
+      background:
+        linear-gradient(135deg, transparent 49.7%, rgba(23,22,18,.12) 50%, transparent 50.3%),
+        linear-gradient(45deg, transparent 49.7%, rgba(23,22,18,.12) 50%, transparent 50.3%),
+        var(--paper-2);
+    }
+
+    .dark .placeholder {
+      border-color: var(--paper);
+      background:
+        linear-gradient(135deg, transparent 49.7%, rgba(247,243,234,.14) 50%, transparent 50.3%),
+        linear-gradient(45deg, transparent 49.7%, rgba(247,243,234,.14) 50%, transparent 50.3%),
+        #28251f;
+    }
+
+    .placeholder b {
+      font-size: 18px;
+      line-height: 1.2;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .placeholder span { margin-top: 9px; font-size: 17px; line-height: 1.35; color: var(--muted); }
+
+    .note {
+      padding: 22px 24px;
+      background: var(--yellow-soft);
+      border-left: 8px solid var(--yellow);
+      font-size: 20px;
+      line-height: 1.4;
+    }
+
+    .dark .note { background: #332f26; }
+
+    .card {
+      padding: 28px;
+      border: 1.5px solid rgba(23,22,18,.42);
+      background: rgba(255,255,255,.18);
+    }
+
+    .dark .card { border-color: rgba(247,243,234,.32); background: rgba(255,255,255,.035); }
+
+    .scribble {
+      position: absolute;
+      border: 4px solid var(--yellow);
+      border-radius: 48% 52% 44% 56%;
+      transform: rotate(-5deg);
+    }
+
+    .cover {
+      display: grid;
+      grid-template-columns: 770px 1fr;
+      gap: 72px;
+    }
+
+    .cover-copy { display: flex; flex-direction: column; justify-content: space-between; }
+
+    .cover-title { padding-top: 26px; }
+    .cover-title .display { max-width: 690px; }
+
+    .cover-subtitle {
+      max-width: 670px;
+      margin-top: 34px;
+      font-size: 31px;
+      line-height: 1.32;
+    }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      padding-top: 34px;
+      border-top: 2px solid rgba(247,243,234,.28);
+    }
+
+    .cover-meta p { font-size: 19px; color: var(--paper-2); }
+
+    .hero-art {
+      position: relative;
+      height: 888px;
+      border: 2px solid var(--paper);
+      background:
+        radial-gradient(circle at 68% 30%, rgba(242,194,48,.8) 0 8px, transparent 9px),
+        linear-gradient(160deg, rgba(242,194,48,.12), transparent 40%),
+        repeating-linear-gradient(0deg, transparent 0 54px, rgba(247,243,234,.08) 55px 56px),
+        repeating-linear-gradient(90deg, transparent 0 54px, rgba(247,243,234,.08) 55px 56px),
+        #24211c;
+      overflow: hidden;
+    }
+
+    .hero-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .hero-caption {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--paper-2);
+      font-size: 17px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .challenge-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 34px; height: 610px; }
+    .challenge-left { display: grid; grid-template-rows: 1fr 138px; gap: 24px; }
+    .challenge-right { display: grid; grid-template-rows: 1fr 1fr; gap: 28px; }
+
+    .split-world {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+    }
+
+    .world-half { position: relative; display: grid; place-items: center; padding: 42px; }
+    .world-half.real { background: var(--paper-2); }
+    .world-half.paper { background: var(--ink); color: var(--paper); }
+    .world-half h3 { font-size: 52px; }
+    .world-half p { max-width: 380px; margin-top: 18px; font-size: 20px; }
+    .world-divider { position: absolute; left: 50%; top: 0; width: 10px; height: 100%; background: var(--yellow); transform: translateX(-50%); }
+
+    .loop-layout { display: grid; grid-template-columns: 620px 1fr; gap: 58px; height: 610px; }
+    .loop-copy { display: flex; flex-direction: column; justify-content: space-between; }
+
+    .loop {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      align-items: stretch;
+      height: 100%;
+    }
+
+    .loop-step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 24px;
+      border: 2px solid var(--ink);
+      min-width: 0;
+    }
+
+    .loop-step:nth-child(even) { background: var(--yellow-soft); }
+    .loop-step::after { content: "→"; position: absolute; right: -27px; top: 48%; z-index: 2; font-size: 38px; font-weight: 700; color: var(--yellow); }
+    .loop-step:last-child::after { display: none; }
+    .loop-step b { font: 700 27px/1.1 "Space Grotesk", Arial, sans-serif; }
+    .loop-step span { font-size: 17px; color: var(--muted); }
+
+    .resource-layout { display: grid; grid-template-columns: 1.25fr .75fr; gap: 38px; height: 610px; }
+    .state-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+    .state {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px;
+      border: 2px solid var(--paper);
+      min-width: 0;
+    }
+
+    .state:nth-child(2) { border-color: var(--yellow); }
+    .state .value { font: 700 60px/1 "Space Grotesk", Arial, sans-serif; color: var(--yellow); }
+    .state .figure { width: 100%; height: 190px; display: grid; place-items: center; }
+    .state .figure svg { width: 120px; height: 190px; }
+    .state p { font-size: 18px; color: var(--paper-2); }
+
+    .tradeoff { display: flex; flex-direction: column; justify-content: space-between; }
+    .tradeoff-quote { font: 600 44px/1.18 "Space Grotesk", Arial, sans-serif; }
+    .meter { height: 26px; border: 2px solid var(--paper); display: flex; }
+    .meter span { flex: 1; border-right: 2px solid var(--paper); }
+    .meter span:nth-child(-n+3) { background: var(--yellow); }
+    .meter span:last-child { border: 0; }
+
+    .topology-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 42px; height: 610px; }
+    .topology-diagram { border: 2px solid var(--ink); padding: 34px; background: var(--paper-2); }
+    .topology-diagram svg { width: 100%; height: 100%; }
+    .sequence { display: grid; grid-template-rows: repeat(3, 1fr); gap: 18px; }
+    .sequence-step { display: grid; grid-template-columns: 110px 1fr 250px; gap: 24px; align-items: center; padding: 22px 26px; border: 2px solid var(--ink); }
+    .sequence-step .num { font: 700 58px/1 "Space Grotesk", Arial, sans-serif; color: var(--yellow); }
+    .sequence-step p { font-size: 18px; }
+
+    .iteration-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; height: 610px; }
+    .iteration-card { display: grid; grid-template-rows: 126px 1fr 138px; border: 2px solid var(--ink); }
+    .iteration-title { padding: 28px; background: var(--ink); color: var(--paper); }
+    .iteration-body { padding: 28px; display: flex; flex-direction: column; gap: 24px; }
+    .iteration-body p { font-size: 18px; }
+    .iteration-body b { display: block; margin-bottom: 7px; font-size: 16px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
+    .iteration-evidence { margin: 0 28px 28px; min-height: 0; }
+
+    .journey-layout { display: grid; grid-template-rows: 286px 1fr; gap: 34px; height: 610px; }
+    .journey-track { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; align-items: stretch; }
+    .beat { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 24px 18px; border-top: 7px solid var(--yellow); background: var(--paper-2); }
+    .beat:nth-child(even) { transform: translateY(22px); }
+    .beat b { font: 650 23px/1.1 "Space Grotesk", Arial, sans-serif; }
+    .beat span { font-size: 16px; color: var(--muted); }
+    .journey-bottom { display: grid; grid-template-columns: 1fr 550px; gap: 38px; }
+    .emotion-line { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; gap: 10px; padding: 36px; border: 2px solid var(--ink); }
+    .emotion { display: flex; flex-direction: column; justify-content: flex-end; padding: 14px; background: var(--yellow-soft); }
+    .emotion:nth-child(1) { height: 28%; }
+    .emotion:nth-child(2) { height: 50%; }
+    .emotion:nth-child(3) { height: 72%; }
+    .emotion:nth-child(4) { height: 58%; }
+    .emotion:nth-child(5) { height: 92%; }
+    .emotion:nth-child(6) { height: 66%; }
+    .emotion b { font-size: 16px; }
+
+    .contribution-layout { display: grid; grid-template-columns: 620px 1fr; gap: 54px; height: 610px; }
+    .profile { display: flex; flex-direction: column; justify-content: space-between; padding: 40px; background: var(--yellow); color: var(--ink); }
+    .profile .name { font: 700 74px/.95 "Space Grotesk", Arial, sans-serif; }
+    .profile .role { font-size: 30px; line-height: 1.25; }
+    .profile p { font-size: 19px; }
+    .contribution-right { display: grid; grid-template-rows: 200px 1fr; gap: 22px; }
+    .responsibilities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .responsibility { display: flex; align-items: flex-end; padding: 22px; border: 2px solid var(--paper); font: 650 21px/1.18 "Space Grotesk", Arial, sans-serif; }
+    .evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .evidence-card { padding: 24px; border: 1.5px solid rgba(247,243,234,.38); }
+    .evidence-card h4 { color: var(--yellow); margin-bottom: 12px; }
+    .evidence-card p { font-size: 17px; color: var(--paper-2); }
+  </style>
+</head>
+<body>
+  <main aria-label="Paper Man portfolio case study">
+
+    <section class="page dark cover" data-page="01 / 08" aria-label="01 Overview">
+      <div class="cover-copy">
+        <div>
+          <div class="eyebrow yellow">Game Design Case Study · 2026</div>
+          <div class="cover-title">
+            <div class="display">PAPER<br>MAN</div>
+            <p class="cover-subtitle">A dual-character puzzle about turning part of yourself into the path forward.</p>
+          </div>
+          <div class="tag-row" style="margin-top:38px">
+            <span class="tag">Dual-World Puzzle</span>
+            <span class="tag">2.5D Platforming</span>
+            <span class="tag">Unity 6</span>
+          </div>
+        </div>
+        <div class="cover-meta">
+          <div>
+            <div class="eyebrow yellow">Ian Chen</div>
+            <p style="margin-top:14px">Team Lead · Game Designer<br>Gameplay Programmer</p>
+          </div>
+          <div>
+            <div class="eyebrow yellow">Production</div>
+            <p style="margin-top:14px">4-person team · Windows Demo<br>July 16–24, 2026</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Hero capture placeholder">
+        <svg viewBox="0 0 900 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M90 690C240 600 270 740 430 610C560 505 620 560 820 420" stroke="#F2C230" stroke-width="16" stroke-linecap="round"/>
+          <rect x="150" y="170" width="600" height="460" stroke="#F7F3EA" stroke-width="5"/>
+          <path d="M450 170V630" stroke="#F7F3EA" stroke-width="4" stroke-dasharray="16 16" opacity=".55"/>
+          <circle cx="348" cy="474" r="40" stroke="#F7F3EA" stroke-width="5"/>
+          <path d="M348 515V620M348 550L298 585M348 550L398 585" stroke="#F7F3EA" stroke-width="8" stroke-linecap="round"/>
+          <path d="M110 760H810" stroke="#F7F3EA" stroke-width="3" opacity=".35"/>
+        </svg>
+        <div class="hero-caption">
+          <span>Replace with: studio view showing artist + active paper surface</span>
+          <span>Hero Capture</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" data-page="02 / 08" aria-label="02 Design Challenge">
+      <header class="page-header">
+        <div class="page-index">02</div>
+        <div><div class="eyebrow">Design Challenge</div><h1 style="margin-top:16px">One room,<br>read twice.</h1></div>
+        <p class="question">How can one physical room become both a first-person environment and a playable drawing?</p>
+      </header>
+      <div class="challenge-grid">
+        <div class="challenge-left">
+          <div class="split-world">
+            <div class="world-half real"><div><div class="eyebrow muted">3D Reality</div><h3 style="margin-top:14px">The Artist</h3><p>Observes the studio, manipulates objects and changes the conditions around the artwork.</p></div></div>
+            <div class="world-half paper"><div><div class="eyebrow yellow">2D Artwork</div><h3 style="margin-top:14px">The Paper Person</h3><p>Moves only across human-made surfaces and turns altered reality into traversal.</p></div></div>
+            <div class="world-divider"></div>
+          </div>
+          <div class="note"><b>Design thesis:</b> both characters can see the result, but each can complete only half of the action.</div>
+        </div>
+        <div class="challenge-right">
+          <div class="card"><div class="eyebrow muted">Constraint 01</div><h3 style="margin-top:18px">Two control models must remain immediately legible.</h3><p style="margin-top:20px">Tab switches input, camera and available actions together.</p></div>
+          <div class="card"><div class="eyebrow muted">Constraint 02</div><h3 style="margin-top:18px">The wall is not automatically a level.</h3><p style="margin-top:20px">Only drawings, designs and other intentional 2D works can carry the paper person.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" data-page="03 / 08" aria-label="03 Experience and Core Loop">
+      <header class="page-header">
+        <div class="page-index">03</div>
+        <div><div class="eyebrow">Experience &amp; Core Loop</div><h1 style="margin-top:16px">A chain of<br>cause and effect.</h1></div>
+        <p class="question">The player alternates between reading the room and acting inside its representations.</p>
+      </header>
+      <div class="loop-layout">
+        <div class="loop-copy">
+          <div class="placeholder" style="height:420px"><b>Dual-mode capture pair</b><span>Replace with matching views of the same object in artist mode and paper mode.</span></div>
+          <div>
+            <div class="eyebrow muted">Player Promise</div>
+            <h3 style="font-size:44px;margin-top:16px">“I changed reality, then understood what that change meant on paper.”</h3>
+          </div>
+        </div>
+        <div class="loop">
+          <div class="loop-step"><span>01</span><b>Observe the studio</b><span>Artist mode</span></div>
+          <div class="loop-step"><span>02</span><b>Alter a real condition</b><span>Object interaction</span></div>
+          <div class="loop-step"><span>03</span><b>Switch perspective</b><span>Tab + camera</span></div>
+          <div class="loop-step"><span>04</span><b>Traverse the artwork</b><span>Move, jump, draw</span></div>
+          <div class="loop-step"><span>05</span><b>Unlock the next real action</b><span>Return to artist</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page dark" data-page="04 / 08" aria-label="04 Body as Resource">
+      <header class="page-header">
+        <div class="page-index">04</div>
+        <div><div class="eyebrow yellow">Key Mechanic</div><h1 style="margin-top:16px">Body as<br>resource.</h1></div>
+        <p class="question">What if drawing a path meant removing part of the character who must cross it?</p>
+      </header>
+      <div class="resource-layout">
+        <div class="state-row">
+          <div class="state"><div><div class="value">10</div><div class="eyebrow" style="margin-top:10px">Complete</div></div><div class="figure"><svg viewBox="0 0 120 220"><circle cx="60" cy="30" r="22" stroke="#F7F3EA" stroke-width="7"/><path d="M60 54V130M60 80L20 116M60 80L100 116M60 130L30 198M60 130L90 198" stroke="#F7F3EA" stroke-width="9" stroke-linecap="round"/></svg></div><p>Normal movement, jump and full ability set.</p></div>
+          <div class="state"><div><div class="value">7.5</div><div class="eyebrow" style="margin-top:10px">Armless</div></div><div class="figure"><svg viewBox="0 0 120 220"><circle cx="60" cy="30" r="22" stroke="#F2C230" stroke-width="7"/><path d="M60 54V130M60 130L30 198M60 130L90 198" stroke="#F2C230" stroke-width="9" stroke-linecap="round"/></svg></div><p>Can still move and jump; loses arm-dependent actions.</p></div>
+          <div class="state"><div><div class="value">5</div><div class="eyebrow" style="margin-top:10px">Weak Legs</div></div><div class="figure"><svg viewBox="0 0 120 220"><circle cx="60" cy="30" r="22" stroke="#F7F3EA" stroke-width="7"/><path d="M60 54V130M60 130L68 200" stroke="#F7F3EA" stroke-width="9" stroke-linecap="round"/></svg></div><p>Reduced movement and jump performance.</p></div>
+          <div class="state"><div><div class="value">2.5</div><div class="eyebrow" style="margin-top:10px">Head</div></div><div class="figure"><svg viewBox="0 0 120 220"><circle cx="60" cy="118" r="36" stroke="#F7F3EA" stroke-width="9"/><path d="M20 178C50 155 78 155 104 176" stroke="#F2C230" stroke-width="6" stroke-linecap="round"/></svg></div><p>Rolls only; cannot jump or keep drawing.</p></div>
+        </div>
+        <div class="tradeoff">
+          <div>
+            <div class="eyebrow yellow">Core Trade-off</div>
+            <div class="tradeoff-quote" style="margin-top:24px">A longer path creates more space, but leaves less of the character able to use it.</div>
+          </div>
+          <div class="placeholder" style="height:260px"><b>Mechanic sequence capture</b><span>Show draw preview → body state changes → committed line becomes platform.</span></div>
+          <div><div class="meter"><span></span><span></span><span></span><span></span></div><p style="font-size:17px;margin-top:12px;color:var(--muted)">Displayed as 0–10; calculated from actual line length on the active surface.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" data-page="05 / 08" aria-label="05 Spatial Topology">
+      <header class="page-header">
+        <div class="page-index">05</div>
+        <div><div class="eyebrow">Spatial Topology</div><h1 style="margin-top:16px">Reality redraws<br>the level.</h1></div>
+        <p class="question">How can closing a physical cabinet reconnect two previously separate 2D spaces?</p>
+      </header>
+      <div class="topology-layout">
+        <div class="topology-diagram">
+          <svg viewBox="0 0 720 650" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="55" y="105" width="265" height="430" stroke="#171612" stroke-width="7"/>
+            <rect x="400" y="105" width="265" height="430" stroke="#171612" stroke-width="7"/>
+            <path d="M95 430C160 350 245 470 310 370" stroke="#F2C230" stroke-width="14" stroke-linecap="round"/>
+            <path d="M410 370C480 280 560 420 630 320" stroke="#F2C230" stroke-width="14" stroke-linecap="round"/>
+            <path d="M320 370H400" stroke="#171612" stroke-width="5" stroke-dasharray="13 13"/>
+            <path d="M336 315L384 370L336 425" stroke="#171612" stroke-width="7"/>
+            <circle cx="170" cy="332" r="25" stroke="#171612" stroke-width="7"/>
+            <path d="M170 358V420" stroke="#171612" stroke-width="8"/>
+            <text x="55" y="72" font-family="IBM Plex Sans" font-size="24" font-weight="700" fill="#171612">PHYSICAL CABINET / TWO ARTWORK SURFACES</text>
+            <text x="278" y="590" font-family="IBM Plex Sans" font-size="21" fill="#8B857A">Close door → align edges → enable seam crossing</text>
+          </svg>
+        </div>
+        <div class="sequence">
+          <div class="sequence-step"><div class="num">01</div><div><h3>Open</h3><p style="margin-top:8px">The right door separates both images in physical space.</p></div><div class="placeholder" style="height:150px"><b>Capture</b><span>Door open</span></div></div>
+          <div class="sequence-step"><div class="num">02</div><div><h3>Aligned</h3><p style="margin-top:8px">The artist closes the door and reconnects their visible edges.</p></div><div class="placeholder" style="height:150px"><b>Capture</b><span>Edges aligned</span></div></div>
+          <div class="sequence-step"><div class="num">03</div><div><h3>Cross</h3><p style="margin-top:8px">The paper person traverses the seam and unlocks the next action.</p></div><div class="placeholder" style="height:150px"><b>Capture</b><span>Seam crossing</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" data-page="06 / 08" aria-label="06 Iteration">
+      <header class="page-header">
+        <div class="page-index">06</div>
+        <div><div class="eyebrow">Iteration</div><h1 style="margin-top:16px">Clarity before<br>complexity.</h1></div>
+        <p class="question">Three production problems shaped how the prototype communicates orientation, continuity and recovery.</p>
+      </header>
+      <div class="iteration-grid">
+        <article class="iteration-card"><div class="iteration-title"><div class="eyebrow yellow">01 / Orientation</div><h3 style="margin-top:14px">Camera ownership</h3></div><div class="iteration-body"><p><b>Design goal</b>Players should know which character they control immediately after switching.</p><p><b>Implementation focus</b>Switch input, camera and prompts as one state change; keep paper views close to the active artwork plane.</p></div><div class="placeholder iteration-evidence"><b>Add before / after</b><span>Camera framing comparison</span></div></article>
+        <article class="iteration-card"><div class="iteration-title"><div class="eyebrow yellow">02 / Continuity</div><h3 style="margin-top:14px">Surface transitions</h3></div><div class="iteration-body"><p><b>Design goal</b>A multi-surface route should feel like one continuous paper world.</p><p><b>Implementation focus</b>Paired entry/exit zones preserve active-surface context while keeping each artwork’s coordinates local.</p></div><div class="placeholder iteration-evidence"><b>Add debug view</b><span>Surface pair + seam alignment</span></div></article>
+        <article class="iteration-card"><div class="iteration-title"><div class="eyebrow yellow">03 / Recovery</div><h3 style="margin-top:14px">Reset &amp; checkpoints</h3></div><div class="iteration-body"><p><b>Design goal</b>Experimentation must not create a soft lock.</p><p><b>Implementation focus</b>R removes drawn lines, restores the paper body and returns the character to the current segment checkpoint without reloading.</p></div><div class="placeholder iteration-evidence"><b>Add test evidence</b><span>Failed route → complete recovery</span></div></article>
+      </div>
+    </section>
+
+    <section class="page" data-page="07 / 08" aria-label="07 Level and Player Journey">
+      <header class="page-header">
+        <div class="page-index">07</div>
+        <div><div class="eyebrow">Level &amp; Player Journey</div><h1 style="margin-top:16px">Teach through<br>consequence.</h1></div>
+        <p class="question">The five-minute route introduces one rule at a time, then asks the player to combine them.</p>
+      </header>
+      <div class="journey-layout">
+        <div class="journey-track">
+          <div class="beat"><span>00:00–00:45</span><b>Inspect the locked exit</b><span>Learn move + interact</span></div>
+          <div class="beat"><span>00:45–01:45</span><b>First paper trial</b><span>Learn switch + jump</span></div>
+          <div class="beat"><span>01:45–02:30</span><b>Find the pen</b><span>Gain agency</span></div>
+          <div class="beat"><span>02:30–04:00</span><b>Draw a route</b><span>Meet the trade-off</span></div>
+          <div class="beat"><span>04:00–04:40</span><b>Align the cabinet</b><span>Alter topology</span></div>
+          <div class="beat"><span>04:40–04:55</span><b>Cross the seam</b><span>Combine rules</span></div>
+          <div class="beat"><span>04:55–05:00</span><b>Open the cabinet</b><span>Close the loop</span></div>
+        </div>
+        <div class="journey-bottom">
+          <div class="emotion-line"><div class="emotion"><b>Friction</b></div><div class="emotion"><b>Curiosity</b></div><div class="emotion"><b>Agency</b></div><div class="emotion"><b>Trade-off</b></div><div class="emotion"><b>Insight</b></div><div class="emotion"><b>Release</b></div></div>
+          <div class="note"><div class="eyebrow">Portfolio evidence needed</div><p style="font-size:19px;margin-top:14px">Replace this note with a labeled floor plan or a single annotated playthrough strip after the complete route is validated.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page dark" data-page="08 / 08" aria-label="08 Contribution and Reflection">
+      <header class="page-header">
+        <div class="page-index">08</div>
+        <div><div class="eyebrow yellow">Contribution &amp; Reflection</div><h1 style="margin-top:16px">What I owned.<br>What comes next.</h1></div>
+        <p class="question">A clear account of personal responsibility, current evidence and the remaining validation work.</p>
+      </header>
+      <div class="contribution-layout">
+        <div class="profile">
+          <div><div class="eyebrow">Ian Chen</div><div class="name" style="margin-top:20px">TEAM<br>LEAD</div></div>
+          <div class="role">Game Designer<br>Gameplay Programmer</div>
+          <p>Led a four-person rapid-production sprint from July 16–24, 2026. Coordinated scope, design decisions, implementation priorities and integration.</p>
+        </div>
+        <div class="contribution-right">
+          <div class="responsibilities">
+            <div class="responsibility">Game Design</div><div class="responsibility">Gameplay Programming</div><div class="responsibility">Level Design</div>
+            <div class="responsibility">System Design</div><div class="responsibility">Technical Integration</div><div class="responsibility">Project Management</div>
+          </div>
+          <div class="evidence-grid">
+            <div class="evidence-card"><h4>Current implementation evidence</h4><p>Dual control, paper movement, drawing preview/commit/cancel, line resource, body states, multiple drawable surfaces, transitions and menu/audio foundations are present in the current scene and scripts.</p></div>
+            <div class="evidence-card"><h4>Validation still required</h4><p>Complete five-minute route, final cabinet closure, Windows build performance and three uninterrupted playthroughs must be verified before the final admissions export.</p></div>
+            <div class="evidence-card"><h4>Reflection prompt</h4><p>Add one concrete decision you changed after playtesting: what players misunderstood, what you changed and what improved.</p></div>
+            <div class="evidence-card"><h4>Final credits</h4><p>Add teammate names and one-line ownership statements for scene art, concept art and secondary programming support.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

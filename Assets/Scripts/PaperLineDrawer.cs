@@ -213,9 +213,14 @@ public class PaperLineDrawer : MonoBehaviour
             activePlatform = activeObject.AddComponent<PaperLinePlatform>();
         }
 
+        float resolvedLineWidth = brushTemplate != null
+            ? brushTemplate.LineWidth
+            : lineWidth;
+        activePlatform.SetLineWidth(resolvedLineWidth);
+
         if (drawableSurface != null)
         {
-            activePlatform.SetSupportSpace(drawableSurface.transform);
+            activePlatform.SetSupportSpace(drawingSurface);
         }
 
         LineRenderer renderer = activeObject.GetComponent<LineRenderer>();
@@ -223,8 +228,6 @@ public class PaperLineDrawer : MonoBehaviour
         {
             renderer.enabled = true;
             renderer.useWorldSpace = false;
-            renderer.startWidth = lineWidth;
-            renderer.endWidth = lineWidth;
             renderer.sortingOrder = 100;
             renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             renderer.receiveShadows = false;
@@ -245,15 +248,20 @@ public class PaperLineDrawer : MonoBehaviour
             ? new Vector2(Screen.width * 0.5f, Screen.height * 0.5f)
             : Mouse.current.position.ReadValue();
         Ray ray = drawingCamera.ScreenPointToRay(screenPoint);
-        Plane plane = new Plane(drawingSurface.up, drawingSurface.position);
 
-        if (!plane.Raycast(ray, out float distance) || distance < 0f)
+        if (drawableSurface == null ||
+            !drawableSurface.TryRaycastContinuousSurface(
+                ray,
+                drawingCamera.farClipPlane,
+                out Vector3 worldPoint,
+                out _))
         {
             return false;
         }
 
-        return drawableSurface != null &&
-               drawableSurface.TryConvertWorldPoint(ray.GetPoint(distance), out point);
+        Vector3 localPoint = drawingSurface.InverseTransformPoint(worldPoint);
+        point = new Vector2(localPoint.x, localPoint.z);
+        return true;
     }
 
     private void ResolveCamera()
@@ -284,13 +292,29 @@ public class PaperLineDrawer : MonoBehaviour
 
         PaperLinePlatform[] platforms =
             FindObjectsByType<PaperLinePlatform>(FindObjectsSortMode.None);
+        PaperLinePlatform fallback = null;
         foreach (PaperLinePlatform platform in platforms)
         {
-            if (platform != null && platform.name.Contains("StaticPlatform"))
+            if (platform == null || platform.IsRuntimePath)
+            {
+                continue;
+            }
+
+            if (platform.name == "DrawnPlatform_First")
             {
                 brushTemplate = platform;
                 return;
             }
+
+            if (fallback == null)
+            {
+                fallback = platform;
+            }
+        }
+
+        if (fallback != null)
+        {
+            brushTemplate = fallback;
         }
     }
 

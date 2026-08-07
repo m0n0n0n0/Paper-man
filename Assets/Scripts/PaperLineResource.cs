@@ -85,7 +85,7 @@ public class PaperLineResource : MonoBehaviour
                 continue;
             }
 
-            if (platform.name.Contains("StaticPlatform"))
+            if (platform.name == "DrawnPlatform_First")
             {
                 initialPlatform = platform;
                 return;

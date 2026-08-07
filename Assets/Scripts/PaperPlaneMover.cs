@@ -13,6 +13,8 @@ public class PaperPlaneMover : MonoBehaviour
     [SerializeField] private float maximumFallSpeed = -6f;
     [SerializeField] private float footOffset = 0.22f;
     [SerializeField] private float headOffset = 0.22f;
+    [SerializeField, Tooltip("找不到 Visual_LimbModel 时使用的纸面水平碰撞中心偏移。")]
+    private float collisionCenterOffset;
     [SerializeField] private float collisionHalfWidth = 0.08f;
     [SerializeField] private float maximumStepHeight = 0.12f;
     [SerializeField] private float groundSnapDistance = 0.08f;
@@ -40,7 +42,9 @@ public class PaperPlaneMover : MonoBehaviour
     private Transform respawnParent;
     private Transform activeSurfaceParent;
     private PaperSurfaceArea activeSurfaceArea;
+    private Transform collisionVisualRoot;
     private float lastHorizontalInput;
+    private Quaternion initialSurfaceLocalRotation;
 
     public bool InputEnabled => inputEnabled && !transitionLocked && !resourceLocked;
     public float HorizontalLimit => movementHalfExtents.x;
@@ -49,6 +53,7 @@ public class PaperPlaneMover : MonoBehaviour
     public bool IsGrounded => isGrounded;
     public bool IsMoving => InputEnabled && Mathf.Abs(lastHorizontalInput) > 0.01f;
     public Transform ActiveSurface => activeSurfaceParent;
+    public Transform MovementSpace => movementSpace;
     public Vector2 LocalFootPosition
     {
         get
@@ -63,8 +68,13 @@ public class PaperPlaneMover : MonoBehaviour
 
     private void Awake()
     {
+        initialSurfaceLocalRotation = transform.localRotation;
+        collisionVisualRoot = FindChildRecursive(
+            transform,
+            "Visual_LimbModel"
+        );
         movementSpace = transform.parent;
-        activeSurfaceParent = transform.parent;
+        activeSurfaceParent = ResolveSurfaceTransform(movementSpace);
         respawnParent = movementSpace;
         if (spawnPoint != null && respawnParent != null)
         {
@@ -80,7 +90,7 @@ public class PaperPlaneMover : MonoBehaviour
         }
 
         RefreshActiveSurfaceArea(true);
-        surfaceDepth = transform.localPosition.y;
+        surfaceDepth = ToMovementSpace(transform.position).y;
     }
 
     private void Start()
@@ -179,14 +189,16 @@ public class PaperPlaneMover : MonoBehaviour
 
         ClampToDrawableSurface(ref currentPosition);
         transform.position = movementSpace.TransformPoint(currentPosition);
+        RefreshContinuousSurfaceAtWorldPosition();
 
-        if (activeSurfaceArea != null &&
+        bool hasAuthoredDeathZone = activeSurfaceArea != null &&
+            activeSurfaceArea.HasDeathZone;
+        if (hasAuthoredDeathZone &&
             activeSurfaceArea.IsInsideDeathZone(transform.position))
         {
             Respawn();
         }
-        else if (activeSurfaceArea == null &&
-                 currentPosition.z < fallResetY)
+        else if (!hasAuthoredDeathZone && currentPosition.z < fallResetY)
         {
             Respawn();
         }
@@ -240,6 +252,14 @@ public class PaperPlaneMover : MonoBehaviour
 
     public void RefreshSurfaceState()
     {
+        Transform currentParent = transform.parent;
+        if (currentParent != null && currentParent != movementSpace)
+        {
+            movementSpace = currentParent;
+            activeSurfaceParent = ResolveSurfaceTransform(currentParent);
+            activeSurfaceArea = null;
+        }
+
         RefreshActiveSurfaceArea(true);
         if (activeSurfaceArea == null ||
             activeSurfaceArea.SpawnPoint == null)
@@ -254,14 +274,56 @@ public class PaperPlaneMover : MonoBehaviour
         SnapToSupportAtCurrentPosition();
     }
 
-    public void SetActiveSurface(Transform surface)
+    public void EnterSurface(
+        Transform surface,
+        Vector3 worldPosition,
+        bool alignToSurface = false,
+        Vector3 targetLocalEulerAngles = default)
     {
-        if (surface == null || surface == activeSurfaceParent)
+        PaperDrawableSurface drawableSurface = ResolveSurface(surface);
+        if (drawableSurface == null || drawableSurface.SurfaceFrame == null)
         {
             return;
         }
 
-        activeSurfaceParent = surface;
+        movementSpace = drawableSurface.SurfaceFrame;
+        activeSurfaceParent = drawableSurface.transform;
+        transform.SetParent(movementSpace, true);
+        transform.position = worldPosition;
+        if (alignToSurface)
+        {
+            transform.localRotation = Quaternion.Euler(
+                targetLocalEulerAngles
+            ) * initialSurfaceLocalRotation;
+        }
+        activeSurfaceArea = null;
+        surfaceDepth = ToMovementSpace(worldPosition).y;
+        verticalVelocity = 0f;
+        isGrounded = false;
+        lastHorizontalInput = 0f;
+
+        RefreshActiveSurfaceArea(true);
+        if (activeSurfaceArea == null || activeSurfaceArea.SpawnPoint == null)
+        {
+            respawnParent = movementSpace;
+            respawnLocalPosition = ToMovementSpace(worldPosition);
+        }
+
+        SnapToSupportAtCurrentPosition();
+    }
+
+    public void SetActiveSurface(Transform surface)
+    {
+        PaperDrawableSurface drawableSurface = ResolveSurface(surface);
+        Transform resolvedSurface = drawableSurface != null
+            ? drawableSurface.transform
+            : surface;
+        if (resolvedSurface == null || resolvedSurface == activeSurfaceParent)
+        {
+            return;
+        }
+
+        activeSurfaceParent = resolvedSurface;
         activeSurfaceArea = null;
         RefreshActiveSurfaceArea(true);
     }
@@ -270,7 +332,7 @@ public class PaperPlaneMover : MonoBehaviour
     {
         if (activeSurfaceParent == null)
         {
-            activeSurfaceParent = transform.parent;
+            activeSurfaceParent = ResolveSurfaceTransform(transform.parent);
         }
 
         PaperSurfaceArea resolvedArea = activeSurfaceParent != null
@@ -330,27 +392,28 @@ public class PaperPlaneMover : MonoBehaviour
         out float supportHeight)
     {
         supportHeight = float.NegativeInfinity;
+        float collisionCenterX = ResolveCollisionCenterX(localX);
         PaperLinePlatform[] platforms = GetSupportPlatforms();
 
         foreach (PaperLinePlatform platform in platforms)
         {
             TryAccumulateSupport(
                 platform,
-                localX - collisionHalfWidth,
+                collisionCenterX - collisionHalfWidth,
                 minimumHeight,
                 maximumHeight,
                 ref supportHeight
             );
             TryAccumulateSupport(
                 platform,
-                localX,
+                collisionCenterX,
                 minimumHeight,
                 maximumHeight,
                 ref supportHeight
             );
             TryAccumulateSupport(
                 platform,
-                localX + collisionHalfWidth,
+                collisionCenterX + collisionHalfWidth,
                 minimumHeight,
                 maximumHeight,
                 ref supportHeight
@@ -367,27 +430,28 @@ public class PaperPlaneMover : MonoBehaviour
         out float ceilingHeight)
     {
         ceilingHeight = float.PositiveInfinity;
+        float collisionCenterX = ResolveCollisionCenterX(localX);
         PaperLinePlatform[] platforms = GetSupportPlatforms();
 
         foreach (PaperLinePlatform platform in platforms)
         {
             TryAccumulateCeiling(
                 platform,
-                localX - collisionHalfWidth,
+                collisionCenterX - collisionHalfWidth,
                 minimumHeight,
                 maximumHeight,
                 ref ceilingHeight
             );
             TryAccumulateCeiling(
                 platform,
-                localX,
+                collisionCenterX,
                 minimumHeight,
                 maximumHeight,
                 ref ceilingHeight
             );
             TryAccumulateCeiling(
                 platform,
-                localX + collisionHalfWidth,
+                collisionCenterX + collisionHalfWidth,
                 minimumHeight,
                 maximumHeight,
                 ref ceilingHeight
@@ -405,13 +469,14 @@ public class PaperPlaneMover : MonoBehaviour
     {
         downhillDirection = 0f;
         float steepSupportHeight = float.NegativeInfinity;
+        float collisionCenterX = ResolveCollisionCenterX(localX);
         PaperLinePlatform[] platforms = GetSupportPlatforms();
 
         foreach (PaperLinePlatform platform in platforms)
         {
             TryAccumulateSteepSupport(
                 platform,
-                localX - collisionHalfWidth,
+                collisionCenterX - collisionHalfWidth,
                 minimumHeight,
                 maximumHeight,
                 ref steepSupportHeight,
@@ -419,7 +484,7 @@ public class PaperPlaneMover : MonoBehaviour
             );
             TryAccumulateSteepSupport(
                 platform,
-                localX,
+                collisionCenterX,
                 minimumHeight,
                 maximumHeight,
                 ref steepSupportHeight,
@@ -427,7 +492,7 @@ public class PaperPlaneMover : MonoBehaviour
             );
             TryAccumulateSteepSupport(
                 platform,
-                localX + collisionHalfWidth,
+                collisionCenterX + collisionHalfWidth,
                 minimumHeight,
                 maximumHeight,
                 ref steepSupportHeight,
@@ -445,17 +510,31 @@ public class PaperPlaneMover : MonoBehaviour
             return new PaperLinePlatform[0];
         }
 
-        PaperLinePlatform[] localPlatforms =
-            activeSurfaceParent.GetComponentsInChildren<PaperLinePlatform>(true);
-
         List<PaperLinePlatform> result = new List<PaperLinePlatform>();
-        foreach (PaperLinePlatform platform in localPlatforms)
+        PaperDrawableSurface activeSurface =
+            activeSurfaceParent.GetComponent<PaperDrawableSurface>();
+        List<PaperDrawableSurface> surfaces =
+            new List<PaperDrawableSurface>();
+        if (activeSurface != null)
         {
-            if (platform != null && !result.Contains(platform))
-            {
-                platform.SetSupportSpace(movementSpace);
-                result.Add(platform);
-            }
+            activeSurface.CollectContinuousSurfaces(surfaces);
+        }
+
+        if (surfaces.Count == 0)
+        {
+            PaperLinePlatform[] fallbackPlatforms =
+                activeSurfaceParent.GetComponentsInChildren<PaperLinePlatform>(
+                    true
+                );
+            AddSupportPlatforms(fallbackPlatforms, result);
+            return result.ToArray();
+        }
+
+        foreach (PaperDrawableSurface surface in surfaces)
+        {
+            PaperLinePlatform[] localPlatforms =
+                surface.GetComponentsInChildren<PaperLinePlatform>(true);
+            AddSupportPlatforms(localPlatforms, result);
         }
 
         return result.ToArray();
@@ -476,8 +555,64 @@ public class PaperPlaneMover : MonoBehaviour
         }
 
         Vector3 worldPoint = movementSpace.TransformPoint(localPosition);
-        Vector3 clampedWorldPoint = surface.ClampWorldPoint(worldPoint);
+        Vector3 clampedWorldPoint =
+            surface.ClampWorldPointToContinuousGroup(worldPoint);
         localPosition = movementSpace.InverseTransformPoint(clampedWorldPoint);
+    }
+
+    private void AddSupportPlatforms(
+        PaperLinePlatform[] platforms,
+        List<PaperLinePlatform> result)
+    {
+        foreach (PaperLinePlatform platform in platforms)
+        {
+            if (platform == null || result.Contains(platform))
+            {
+                continue;
+            }
+
+            platform.SetSupportSpace(movementSpace);
+            result.Add(platform);
+        }
+    }
+
+    private void RefreshContinuousSurfaceAtWorldPosition()
+    {
+        if (activeSurfaceParent == null)
+        {
+            return;
+        }
+
+        PaperDrawableSurface activeSurface =
+            activeSurfaceParent.GetComponent<PaperDrawableSurface>();
+        if (activeSurface == null ||
+            activeSurface.ContainsWorldProjection(transform.position))
+        {
+            return;
+        }
+
+        List<PaperDrawableSurface> surfaces =
+            new List<PaperDrawableSurface>();
+        activeSurface.CollectContinuousSurfaces(surfaces);
+        foreach (PaperDrawableSurface surface in surfaces)
+        {
+            if (surface == null || surface == activeSurface ||
+                surface.SurfaceFrame == null ||
+                !surface.ContainsWorldProjection(transform.position))
+            {
+                continue;
+            }
+
+            Vector3 worldPosition = transform.position;
+            movementSpace = surface.SurfaceFrame;
+            activeSurfaceParent = surface.transform;
+            transform.SetParent(movementSpace, true);
+            transform.position = worldPosition;
+            surfaceDepth = ToMovementSpace(worldPosition).y;
+            activeSurfaceArea = null;
+            RefreshActiveSurfaceArea(true);
+            return;
+        }
     }
 
     private void TryAccumulateSupport(
@@ -493,7 +628,7 @@ public class PaperPlaneMover : MonoBehaviour
                 out float candidateHeight,
                 out float slopeAngle,
                 out _) ||
-            (!platform.IsRuntimePath &&
+            (!platform.UsesFreeDrawnSupport &&
              slopeAngle > maximumWalkableSlopeAngle) ||
             candidateHeight < minimumHeight ||
             candidateHeight > maximumHeight)
@@ -512,7 +647,7 @@ public class PaperPlaneMover : MonoBehaviour
         ref float steepSupportHeight,
         ref float downhillDirection)
     {
-        if (platform.IsRuntimePath ||
+        if (platform.UsesFreeDrawnSupport ||
             !platform.TryGetSupportAtX(
                 localX,
                 (minimumHeight + maximumHeight) * 0.5f,
@@ -614,6 +749,54 @@ public class PaperPlaneMover : MonoBehaviour
         return movementSpace != null
             ? movementSpace.InverseTransformPoint(worldPosition)
             : transform.localPosition;
+    }
+
+    private float ResolveCollisionCenterX(float requestedRootX)
+    {
+        if (collisionVisualRoot == null || movementSpace == null)
+        {
+            return requestedRootX + collisionCenterOffset;
+        }
+
+        float currentRootX = ToMovementSpace(transform.position).x;
+        float currentVisualX = ToMovementSpace(collisionVisualRoot.position).x;
+        return requestedRootX + currentVisualX - currentRootX;
+    }
+
+    private static Transform FindChildRecursive(
+        Transform parent,
+        string childName)
+    {
+        Transform[] children = parent.GetComponentsInChildren<Transform>(true);
+        foreach (Transform child in children)
+        {
+            if (child != null && child.name == childName)
+            {
+                return child;
+            }
+        }
+
+        return null;
+    }
+
+    private static Transform ResolveSurfaceTransform(Transform candidate)
+    {
+        PaperDrawableSurface surface = ResolveSurface(candidate);
+        return surface != null ? surface.transform : candidate;
+    }
+
+    private static PaperDrawableSurface ResolveSurface(Transform candidate)
+    {
+        if (candidate == null)
+        {
+            return null;
+        }
+
+        PaperDrawableSurface direct =
+            candidate.GetComponent<PaperDrawableSurface>();
+        return direct != null
+            ? direct
+            : candidate.GetComponentInParent<PaperDrawableSurface>();
     }
 
 }

@@ -12,7 +12,7 @@ public static class PaperScenePlatformPainter
 {
     private const string MenuPath = "Tools/Paper Man/Scene Platform Painter";
     private const string TemplatePath =
-        "Assets/PaperScene/Arts/Prefab/StaticPlatform_Template.prefab";
+        "Assets/PaperScene/Arts/Prefab/PaperPlatform_Template.prefab";
     private const float RayDistance = 10000f;
     private const string SampleSpacingKey =
         "PaperMan.ScenePlatformPainter.SampleSpacing";
@@ -290,7 +290,13 @@ public static class PaperScenePlatformPainter
 
         GameObject template = AssetDatabase.LoadAssetAtPath<GameObject>(
             TemplatePath);
-        float templateDepth = ResolveSurfaceDepth(activeSurface, 0f);
+        float fallbackDepth = template != null
+            ? template.transform.localPosition.y
+            : 0f;
+        float templateDepth = ResolveSurfaceDepth(
+            activeSurface,
+            fallbackDepth
+        );
         activeObject = template != null
             ? (GameObject)PrefabUtility.InstantiatePrefab(template)
             : CreateFallbackObject();
@@ -313,6 +319,7 @@ public static class PaperScenePlatformPainter
             activePlatform = activeObject.AddComponent<PaperLinePlatform>();
         }
 
+        activePlatform.SetFreeDrawnPath(true);
         activePlatform.SetSupportSpace(frame);
         points.Add(surfacePoint);
         RefreshPreview();
@@ -467,13 +474,9 @@ public static class PaperScenePlatformPainter
 
     private static PaperDrawableSurface GetSelectedSurface()
     {
-        GameObject selectedObject = Selection.activeGameObject;
-        if (selectedObject == null)
-        {
-            return null;
-        }
-
-        return selectedObject.GetComponent<PaperDrawableSurface>();
+        return PaperDrawableSurface.ResolveFromObject(
+            Selection.activeGameObject
+        );
     }
 
     private static List<Vector3> GetPlatformWorldPoints(
@@ -587,14 +590,29 @@ public static class PaperScenePlatformPainter
 
         PaperLinePlatform[] platforms = surface.SurfaceFrame
             .GetComponentsInChildren<PaperLinePlatform>(true);
+        PaperLinePlatform fallbackPlatform = null;
         foreach (PaperLinePlatform platform in platforms)
         {
-            if (platform != null &&
-                platform.transform.parent == surface.SurfaceFrame &&
-                platform.name.Contains("StaticPlatform"))
+            if (platform == null ||
+                platform.transform.parent != surface.SurfaceFrame)
+            {
+                continue;
+            }
+
+            if (platform.name == "DrawnPlatform_First")
             {
                 return platform.transform.localPosition.y;
             }
+
+            if (fallbackPlatform == null)
+            {
+                fallbackPlatform = platform;
+            }
+        }
+
+        if (fallbackPlatform != null)
+        {
+            return fallbackPlatform.transform.localPosition.y;
         }
 
         return fallback;

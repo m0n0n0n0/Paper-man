@@ -39,11 +39,14 @@ public class PaperSurfaceTransition : MonoBehaviour
 
     private void SynchronizeCurrentSurfaceFromParent()
     {
-        if (transform.parent == rightSurface)
+        Transform activeSurface = paperMover != null
+            ? paperMover.ActiveSurface
+            : transform.parent;
+        if (activeSurface == rightSurface)
         {
             currentSurface = SurfaceSide.Right;
         }
-        else if (transform.parent == leftSurface)
+        else if (activeSurface == leftSurface)
         {
             currentSurface = SurfaceSide.Left;
         }
@@ -113,11 +116,12 @@ public class PaperSurfaceTransition : MonoBehaviour
             return false;
         }
 
-        for (int index = 0; index < activeSurface.childCount; index++)
+        PaperSurfaceTransitionZone[] zones =
+            activeSurface.GetComponentsInChildren<PaperSurfaceTransitionZone>(
+                true
+            );
+        foreach (PaperSurfaceTransitionZone zone in zones)
         {
-            PaperSurfaceTransitionZone zone = activeSurface
-                .GetChild(index)
-                .GetComponent<PaperSurfaceTransitionZone>();
             if (zone != null && zone.PairedZone != null)
             {
                 return true;
@@ -165,11 +169,12 @@ public class PaperSurfaceTransition : MonoBehaviour
         Transform activeSurface = paperMover.ActiveSurface;
         if (activeSurface != null)
         {
-            for (int index = 0; index < activeSurface.childCount; index++)
+            PaperSurfaceTransitionZone[] zones =
+                activeSurface.GetComponentsInChildren<PaperSurfaceTransitionZone>(
+                    true
+                );
+            foreach (PaperSurfaceTransitionZone zone in zones)
             {
-                PaperSurfaceTransitionZone zone = activeSurface
-                    .GetChild(index)
-                    .GetComponent<PaperSurfaceTransitionZone>();
                 if (zone == null ||
                     zone.PairedZone == null ||
                     zone.PairedZone.Surface == null ||
@@ -180,12 +185,37 @@ public class PaperSurfaceTransition : MonoBehaviour
 
                 bool wasInside = zone.Contains(previousWorldPosition);
                 bool isInside = zone.Contains(currentWorldPosition);
-                if (wasInside || !isInside)
+                Transform targetSurface = zone.PairedZone.Surface;
+                bool usesPhysicalPair = IsPhysicalSurfacePair(
+                    activeSurface,
+                    targetSurface
+                );
+                bool crossedZone = usesPhysicalPair
+                    ? zone.IntersectsMovement(
+                        previousWorldPosition,
+                        currentWorldPosition)
+                    : isInside;
+                if (wasInside || !crossedZone)
                 {
                     continue;
                 }
 
-                Transform targetSurface = zone.PairedZone.Surface;
+                if (usesPhysicalPair &&
+                    zone.TryGetPairedLandingPoint(
+                        currentWorldPosition,
+                        out Vector3 targetWorldPosition))
+                {
+                    lockedSeamZone = zone;
+                    StartCoroutine(
+                        TransferThroughPairedZoneRoutine(
+                            activeSurface,
+                            targetSurface,
+                            targetWorldPosition
+                        )
+                    );
+                    break;
+                }
+
                 paperMover.SetActiveSurface(targetSurface);
                 lockedSeamZone = zone;
                 automaticTransferStatus =
@@ -196,6 +226,79 @@ public class PaperSurfaceTransition : MonoBehaviour
         }
 
         previousWorldPosition = currentWorldPosition;
+    }
+
+    private static bool IsPhysicalSurfacePair(
+        Transform sourceSurface,
+        Transform targetSurface)
+    {
+        PaperDrawableSurface source = sourceSurface != null
+            ? sourceSurface.GetComponent<PaperDrawableSurface>()
+            : null;
+        PaperDrawableSurface target = targetSurface != null
+            ? targetSurface.GetComponent<PaperDrawableSurface>()
+            : null;
+        return source != null && source.UsesPhysicalSurface &&
+               target != null && target.UsesPhysicalSurface;
+    }
+
+    private IEnumerator TransferThroughPairedZoneRoutine(
+        Transform sourceSurface,
+        Transform targetSurface,
+        Vector3 targetWorldPosition)
+    {
+        isTransitioning = true;
+        paperMover.SetMovementLocked(true);
+
+        Vector3 startWorldPosition = transform.position;
+        Quaternion startWorldRotation = transform.rotation;
+        PaperSurfaceArea targetArea =
+            targetSurface.GetComponent<PaperSurfaceArea>();
+        bool rotateOnEnter =
+            targetArea != null && targetArea.RotatePaperOnEnter;
+        Transform targetFrame = ResolveSurfaceFrame(targetSurface);
+        Quaternion targetWorldRotation = rotateOnEnter
+            ? targetFrame.rotation
+            : startWorldRotation;
+        transform.SetParent(null, true);
+
+        float elapsed = 0f;
+        float duration = Mathf.Max(0.01f, transitionDuration);
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float normalizedTime = Mathf.Clamp01(elapsed / duration);
+            float easedTime = Mathf.SmoothStep(0f, 1f, normalizedTime);
+            transform.position = Vector3.Lerp(
+                startWorldPosition,
+                targetWorldPosition,
+                easedTime
+            );
+            transform.rotation = Quaternion.Slerp(
+                startWorldRotation,
+                targetWorldRotation,
+                easedTime
+            );
+            yield return null;
+        }
+
+        paperMover.EnterSurface(targetSurface, targetWorldPosition);
+        if (rotateOnEnter)
+        {
+            transform.localRotation = Quaternion.identity;
+        }
+        else
+        {
+            transform.rotation = startWorldRotation;
+        }
+
+        SynchronizeCurrentSurfaceFromParent();
+        paperMover.SetMovementLocked(false);
+        isTransitioning = false;
+        previousWorldPosition = transform.position;
+        automaticTransferStatus =
+            $"Physical seam crossed: {sourceSurface.name} -> " +
+            $"{targetSurface.name}. Movement space and landing updated.";
     }
 
     private void BeginTransfer(
@@ -235,7 +338,8 @@ public class PaperSurfaceTransition : MonoBehaviour
 
         Vector3 startWorldPosition = transform.position;
         Quaternion startWorldRotation = transform.rotation;
-        Vector3 targetWorldPosition = targetSurface.TransformPoint(
+        Transform targetFrame = ResolveSurfaceFrame(targetSurface);
+        Vector3 targetWorldPosition = targetFrame.TransformPoint(
             targetLocalPosition
         );
         PaperSurfaceArea targetArea =
@@ -243,7 +347,7 @@ public class PaperSurfaceTransition : MonoBehaviour
         bool rotateOnEnter =
             targetArea != null && targetArea.RotatePaperOnEnter;
         Quaternion targetWorldRotation = rotateOnEnter
-            ? targetSurface.rotation
+            ? targetFrame.rotation
             : startWorldRotation;
 
         transform.SetParent(null, true);
@@ -271,8 +375,7 @@ public class PaperSurfaceTransition : MonoBehaviour
             yield return null;
         }
 
-        transform.SetParent(targetSurface, true);
-        transform.localPosition = targetLocalPosition;
+        paperMover.EnterSurface(targetSurface, targetWorldPosition);
         if (rotateOnEnter)
         {
             transform.localRotation = Quaternion.identity;
@@ -283,10 +386,19 @@ public class PaperSurfaceTransition : MonoBehaviour
         }
         currentSurface = targetSide;
 
-        paperMover.RefreshSurfaceState();
         paperMover.SetMovementLocked(false);
         isTransitioning = false;
         automaticTransferStatus =
             $"Completed: PaperPlayer parent is {targetSurface.name}.";
+    }
+
+    private static Transform ResolveSurfaceFrame(Transform surfaceTransform)
+    {
+        PaperDrawableSurface surface = surfaceTransform != null
+            ? surfaceTransform.GetComponent<PaperDrawableSurface>()
+            : null;
+        return surface != null && surface.SurfaceFrame != null
+            ? surface.SurfaceFrame
+            : surfaceTransform;
     }
 }

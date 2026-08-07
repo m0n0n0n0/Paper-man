@@ -1,9 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// A paper-plane gate that blocks crossing without relying on Unity physics.
-/// Entering the configured unlock zone once permanently opens the gate.
-/// This component does not change PaperPlaneMover or Surface transitions.
+/// Unlocks a seam and transfers the paper player between separate physical papers.
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class PaperSeamGate : MonoBehaviour
@@ -12,10 +10,16 @@ public sealed class PaperSeamGate : MonoBehaviour
     [SerializeField] private Transform paperRoot;
     [SerializeField] private Transform surfaceFrame;
     [SerializeField] private Transform unlockZoneCenter;
-
-    [Header("Air Wall")]
-    [SerializeField] private Vector2 wallSize = new Vector2(0.02f, 0.4f);
-    [SerializeField] private float blockingInset = 0.001f;
+    [SerializeField, Tooltip("A reachable point inside the source paper that starts the transfer after unlock.")]
+    private Transform unlockedTransferEntry;
+    [SerializeField, Tooltip("Optional one-way landing point used after this seam unlocks.")]
+    private Transform unlockedTransferExit;
+    [SerializeField, Tooltip("Align the paper root to the target surface frame. Enable for a 90-degree corner transfer.")]
+    private bool alignPaperToTargetSurface;
+    [SerializeField, Tooltip("Target-surface-local Euler offset added before the paper model's original flat-on-surface rotation. Y rotates around the paper normal; adjust this only on the corner gate that should turn the model.")]
+    private Vector3 paperTurnLocalEulerAngles;
+    [SerializeField, Tooltip("Optional camera pose used after this transfer. Leave empty to keep normal surface-follow camera behavior.")]
+    private Transform cameraPoseAnchor;
 
     [Header("Unlock Zone")]
     [SerializeField] private Vector2 unlockZoneSize =
@@ -25,6 +29,10 @@ public sealed class PaperSeamGate : MonoBehaviour
     [SerializeField] private bool startsLocked = true;
     [SerializeField] private bool isLocked;
 
+    [Header("Unlocked Transfer Entry")]
+    [SerializeField] private Vector2 transferEntrySize =
+        new Vector2(0.05f, 0.05f);
+
     [Header("Unlock Zone Audio")]
     [SerializeField] private AudioClip zoneEnteredClip;
     [SerializeField, Range(0f, 1f)] private float zoneEnteredVolume = 1f;
@@ -33,12 +41,15 @@ public sealed class PaperSeamGate : MonoBehaviour
     private bool hasPreviousPosition;
     private AudioSource zoneAudioSource;
     private bool hasPlayedZoneEnteredAudio;
+    private Transform paperProbe;
+    private PaperPlaneMover paperMover;
 
     public bool IsLocked => isLocked;
 
     private void Awake()
     {
         isLocked = startsLocked;
+        ResolvePaperProbe();
         zoneAudioSource = gameObject.AddComponent<AudioSource>();
         zoneAudioSource.playOnAwake = false;
         zoneAudioSource.loop = false;
@@ -58,7 +69,7 @@ public sealed class PaperSeamGate : MonoBehaviour
             return;
         }
 
-        Vector3 currentWorldPosition = paperRoot.position;
+        Vector3 currentWorldPosition = GetPaperProbeWorldPosition();
         bool isInsideUnlockZone = ContainsUnlockZone(currentWorldPosition);
         if (isLocked && isInsideUnlockZone)
         {
@@ -66,15 +77,13 @@ public sealed class PaperSeamGate : MonoBehaviour
             Unlock();
         }
 
-        if (isLocked &&
-            hasPreviousPosition &&
-            TryBlockCrossing(
-                previousPaperWorldPosition,
-                currentWorldPosition,
-                out Vector3 correctedWorldPosition))
+        if (!isLocked &&
+                 hasPreviousPosition &&
+                 TryTransferThroughUnlockedSeam(
+                     previousPaperWorldPosition,
+                     currentWorldPosition))
         {
-            paperRoot.position = correctedWorldPosition;
-            currentWorldPosition = correctedWorldPosition;
+            currentWorldPosition = GetPaperProbeWorldPosition();
         }
 
         previousPaperWorldPosition = currentWorldPosition;
@@ -114,57 +123,157 @@ public sealed class PaperSeamGate : MonoBehaviour
             return;
         }
 
-        previousPaperWorldPosition = paperRoot.position;
+        previousPaperWorldPosition = GetPaperProbeWorldPosition();
     }
 
-    private bool TryBlockCrossing(
-        Vector3 previousWorldPosition,
-        Vector3 currentWorldPosition,
-        out Vector3 correctedWorldPosition)
+    private Vector3 GetPaperProbeWorldPosition()
     {
-        correctedWorldPosition = currentWorldPosition;
+        if (paperProbe == null)
+        {
+            ResolvePaperProbe();
+        }
 
-        Vector3 wallCenter = surfaceFrame.InverseTransformPoint(
-            transform.position
+        return paperProbe != null ? paperProbe.position : paperRoot.position;
+    }
+
+    private void ResolvePaperProbe()
+    {
+        paperProbe = null;
+        if (paperRoot == null)
+        {
+            return;
+        }
+
+        foreach (Transform child in paperRoot.GetComponentsInChildren<Transform>(true))
+        {
+            if (child.name == "Visual_LimbModel")
+            {
+                paperProbe = child;
+                return;
+            }
+        }
+    }
+
+    private bool TryTransferThroughUnlockedSeam(
+        Vector3 previousWorldPosition,
+        Vector3 currentWorldPosition)
+    {
+        if (unlockedTransferEntry == null || unlockedTransferExit == null ||
+            paperRoot == null)
+        {
+            return false;
+        }
+
+        if (paperMover == null)
+        {
+            paperMover = paperRoot.GetComponent<PaperPlaneMover>();
+        }
+
+        PaperDrawableSurface sourceSurface = surfaceFrame != null
+            ? surfaceFrame.GetComponentInParent<PaperDrawableSurface>()
+            : null;
+        PaperDrawableSurface targetSurface = unlockedTransferExit
+            .GetComponentInParent<PaperDrawableSurface>();
+        if (paperMover == null || sourceSurface == null ||
+            targetSurface == null || paperMover.ActiveSurface != sourceSurface.transform)
+        {
+            return false;
+        }
+
+        if (!IntersectsTransferEntry(
+                previousWorldPosition,
+                currentWorldPosition))
+        {
+            return false;
+        }
+
+        paperMover.SetMovementLocked(true);
+        paperMover.EnterSurface(
+            targetSurface.transform,
+            unlockedTransferExit.position,
+            alignPaperToTargetSurface,
+            paperTurnLocalEulerAngles
         );
+        PaperCameraController cameraController =
+            FindFirstObjectByType<PaperCameraController>();
+        if (cameraController != null)
+        {
+            cameraController.SetPoseAnchor(cameraPoseAnchor);
+        }
+        paperMover.SetMovementLocked(false);
+        return true;
+    }
+
+    private bool IntersectsTransferEntry(
+        Vector3 previousWorldPosition,
+        Vector3 currentWorldPosition)
+    {
+        if (surfaceFrame == null || unlockedTransferEntry == null)
+        {
+            return false;
+        }
+
         Vector3 previous = surfaceFrame.InverseTransformPoint(
             previousWorldPosition
         );
         Vector3 current = surfaceFrame.InverseTransformPoint(
             currentWorldPosition
         );
+        Vector3 center = surfaceFrame.InverseTransformPoint(
+            unlockedTransferEntry.position
+        );
+        Vector2 halfSize = new Vector2(
+            Mathf.Max(0f, transferEntrySize.x) * 0.5f +
+                Mathf.Max(0f, paperProbeHalfSize.x),
+            Mathf.Max(0f, transferEntrySize.y) * 0.5f +
+                Mathf.Max(0f, paperProbeHalfSize.y)
+        );
+        Vector2 start = new Vector2(previous.x, previous.z);
+        Vector2 delta = new Vector2(
+            current.x - previous.x,
+            current.z - previous.z
+        );
+        float minimumTime = 0f;
+        float maximumTime = 1f;
+        return ClipAxis(
+                   start.x,
+                   delta.x,
+                   center.x - halfSize.x,
+                   center.x + halfSize.x,
+                   ref minimumTime,
+                   ref maximumTime) &&
+               ClipAxis(
+                   start.y,
+                   delta.y,
+                   center.z - halfSize.y,
+                   center.z + halfSize.y,
+                   ref minimumTime,
+                   ref maximumTime);
+    }
 
-        float previousSide = previous.x - wallCenter.x;
-        float currentSide = current.x - wallCenter.x;
-        float horizontalTravel = current.x - previous.x;
-        if (Mathf.Abs(horizontalTravel) <= 0.000001f ||
-            previousSide * currentSide > 0f)
+    private static bool ClipAxis(
+        float start,
+        float delta,
+        float minimum,
+        float maximum,
+        ref float minimumTime,
+        ref float maximumTime)
+    {
+        if (Mathf.Abs(delta) < 0.000001f)
         {
-            return false;
+            return start >= minimum && start <= maximum;
         }
 
-        float crossingTime = Mathf.Clamp01(
-            (wallCenter.x - previous.x) / horizontalTravel
-        );
-        float crossingHeight = Mathf.Lerp(
-            previous.z,
-            current.z,
-            crossingTime
-        );
-        float halfHeight = Mathf.Max(0f, wallSize.y) * 0.5f;
-        if (Mathf.Abs(crossingHeight - wallCenter.z) > halfHeight)
+        float firstTime = (minimum - start) / delta;
+        float secondTime = (maximum - start) / delta;
+        if (firstTime > secondTime)
         {
-            return false;
+            (firstTime, secondTime) = (secondTime, firstTime);
         }
 
-        float previousDirection = Mathf.Approximately(previousSide, 0f)
-            ? -Mathf.Sign(horizontalTravel)
-            : Mathf.Sign(previousSide);
-        float halfThickness = Mathf.Max(0f, wallSize.x) * 0.5f;
-        current.x = wallCenter.x +
-            previousDirection * (halfThickness + blockingInset);
-        correctedWorldPosition = surfaceFrame.TransformPoint(current);
-        return true;
+        minimumTime = Mathf.Max(minimumTime, firstTime);
+        maximumTime = Mathf.Min(maximumTime, secondTime);
+        return minimumTime <= maximumTime;
     }
 
     private bool ContainsUnlockZone(Vector3 worldPosition)
@@ -203,15 +312,6 @@ public sealed class PaperSeamGate : MonoBehaviour
         Color previousColor = Gizmos.color;
         Gizmos.matrix = frame.localToWorldMatrix;
 
-        Vector3 wallCenter = frame.InverseTransformPoint(transform.position);
-        Gizmos.color = isLocked
-            ? new Color(1f, 0.2f, 0.2f, 0.95f)
-            : new Color(0.2f, 1f, 0.4f, 0.6f);
-        Gizmos.DrawWireCube(
-            wallCenter,
-            new Vector3(wallSize.x, 0.002f, wallSize.y)
-        );
-
         if (unlockZoneCenter != null)
         {
             Vector3 unlockCenter = frame.InverseTransformPoint(
@@ -224,6 +324,24 @@ public sealed class PaperSeamGate : MonoBehaviour
                     unlockZoneSize.x,
                     0.002f,
                     unlockZoneSize.y
+                )
+            );
+        }
+
+        if (unlockedTransferEntry != null)
+        {
+            Vector3 entryCenter = frame.InverseTransformPoint(
+                unlockedTransferEntry.position
+            );
+            Gizmos.color = isLocked
+                ? new Color(0.45f, 0.45f, 0.45f, 0.6f)
+                : new Color(0.2f, 0.8f, 1f, 0.95f);
+            Gizmos.DrawWireCube(
+                entryCenter,
+                new Vector3(
+                    transferEntrySize.x,
+                    0.002f,
+                    transferEntrySize.y
                 )
             );
         }

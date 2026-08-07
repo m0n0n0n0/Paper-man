@@ -260,11 +260,12 @@ public class WorldLineDrawer : MonoBehaviour
         float depthSign = 1f;
         if (drawingCamera != null)
         {
+            Transform surfaceFrame = drawingSurface.SurfaceFrame;
             Vector3 toCamera = drawingCamera.transform.position -
-                drawingSurface.transform.position;
+                surfaceFrame.position;
             depthSign = Vector3.Dot(
                 toCamera,
-                drawingSurface.transform.up
+                surfaceFrame.up
             ) >= 0f ? 1f : -1f;
         }
         segmentObject.transform.localPosition = new Vector3(
@@ -281,6 +282,10 @@ public class WorldLineDrawer : MonoBehaviour
         {
             platform = segmentObject.AddComponent<PaperLinePlatform>();
         }
+        platform.SetLineWidth(
+            brushTemplate != null ? brushTemplate.LineWidth : 0.004f
+        );
+        platform.SetSupportSpace(drawingSurface.SurfaceFrame);
         drawnSegments.Add(segmentObject);
 
         activeSegmentObject = segmentObject;
@@ -298,13 +303,29 @@ public class WorldLineDrawer : MonoBehaviour
 
         PaperLinePlatform[] platforms =
             FindObjectsByType<PaperLinePlatform>(FindObjectsSortMode.None);
+        PaperLinePlatform fallback = null;
         foreach (PaperLinePlatform candidate in platforms)
         {
-            if (candidate != null && candidate.name.Contains("StaticPlatform"))
+            if (candidate == null || candidate.IsRuntimePath)
+            {
+                continue;
+            }
+
+            if (candidate.name == "DrawnPlatform_First")
             {
                 brushTemplate = candidate;
                 return;
             }
+
+            if (fallback == null)
+            {
+                fallback = candidate;
+            }
+        }
+
+        if (fallback != null)
+        {
+            brushTemplate = fallback;
         }
     }
 
